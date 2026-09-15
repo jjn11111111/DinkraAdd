@@ -3,9 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { createClient } from "@/lib/supabase/client";
-import { createImplicitRecoveryClient } from "@/lib/supabase/recovery-email-client";
-import { getBaseUrl } from "@/lib/site-config";
+import { mapNetworkAuthError } from "@/lib/auth/map-network-error";
 import {
   AUTH_UNAVAILABLE_MESSAGE,
 } from "@/lib/auth-copy";
@@ -14,7 +12,6 @@ import { useSupabaseReady } from "@/hooks/use-supabase-ready";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { isAuthError } from "@supabase/supabase-js";
 import { Sparkles, ArrowLeft } from "lucide-react";
 
 /** Supabase returns e.g. "…after 11 seconds" or code over_email_send_rate_limit. */
@@ -160,39 +157,36 @@ export default function ForgotPasswordPage() {
     setLastRedirectTo(null);
     setLoading(true);
 
-    const supabase = createImplicitRecoveryClient() ?? createClient();
-    if (!supabase) {
-      setError(AUTH_UNAVAILABLE_MESSAGE);
-      setLoading(false);
-      return;
-    }
+    try {
+      const res = await fetch("/api/auth/recover", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim().toLowerCase() }),
+      });
 
-    // Must match Redirect URLs (e.g. https://*.vercel.app/** for previews).
-    // next= forces update-password when JWT amr omits recovery (common); amr still used as fallback.
-    const base = getBaseUrl().replace(/\/$/, "");
-    const redirectTo = `${base}/auth/callback?next=${encodeURIComponent("/auth/update-password")}`;
-    setLastRedirectTo(redirectTo);
+      const payload = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        redirectTo?: string;
+      };
 
-    const { error: resetError } = await supabase.auth.resetPasswordForEmail(
-      email.trim().toLowerCase(),
-      { redirectTo }
-    );
+      if (payload.redirectTo) {
+        setLastRedirectTo(payload.redirectTo);
+      }
 
-    if (resetError) {
-      let msg = resetError.message;
-      if (isAuthError(resetError)) {
-        const bits = [resetError.status, resetError.code].filter(Boolean);
-        if (bits.length) {
-          msg = `${msg} (${bits.join(" · ")})`;
+      if (!res.ok) {
+        const msg = mapNetworkAuthError(payload.error ?? "Could not send reset email.");
+        setLoading(false);
+        setError(msg);
+        const wait = parseRateLimitCooldownSeconds(msg);
+        if (wait != null) {
+          setCooldownUntil(Date.now() + wait * 1000);
         }
+        return;
       }
-
+    } catch (err) {
+      const raw = err instanceof Error ? err.message : "Could not send reset email.";
       setLoading(false);
-      setError(msg);
-      const wait = parseRateLimitCooldownSeconds(msg);
-      if (wait != null) {
-        setCooldownUntil(Date.now() + wait * 1000);
-      }
+      setError(mapNetworkAuthError(raw));
       return;
     }
 
