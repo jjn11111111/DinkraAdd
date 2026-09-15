@@ -34,6 +34,17 @@ The app callback path is `/auth/callback` (wildcards above cover query strings).
 
 Forgot password uses `/auth/callback?next=/auth/update-password` — wildcard preview URLs cover query strings.
 
+## 2b. “Failed to fetch” on Forgot password
+
+If the browser shows **Failed to fetch** (or the app says it cannot reach the authentication server):
+
+1. **Supabase project must exist and be active** — Dashboard → your project. Paused or deleted projects have **no DNS** (`Could not resolve host …supabase.co`).
+2. **Vercel env must match** — `NEXT_PUBLIC_SUPABASE_URL` = Project Settings → API → **Project URL** (`https://xxxxx.supabase.co`, ends in `.co`).
+3. **Redeploy** after any env change.
+4. If the project was deleted, create a new Supabase project, re-run migrations, update all three keys on Vercel, then set auth URLs in §2.
+
+Password reset uses `POST /api/auth/recover` on the app, which calls Supabase server-side and returns a clearer error when the host is unreachable.
+
 ## 3. Custom SMTP (Authentication → Emails)
 
 Use this when built-in email is unreliable or you see **`535 Authentication credentials invalid`** in **Logs → Auth**.
