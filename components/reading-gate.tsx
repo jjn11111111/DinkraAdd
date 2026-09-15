@@ -83,7 +83,7 @@ export function ReadingGate({ children, spreadType = "single" }: ReadingGateProp
                 <span className="text-xs px-2 py-0.5 rounded-full bg-primary/20 text-primary">$2.22/month</span>
               </div>
               <p className="text-sm text-muted-foreground">
-                Daily readings, all spreads, AI Oracle, reading journal
+                Full spreads, KaiRis Collaborator, Spin Cycle, reading journal
               </p>
             </div>
           </div>
@@ -137,7 +137,7 @@ export function ReadingGate({ children, spreadType = "single" }: ReadingGateProp
               <li>- Daily readings (vs. 7/year)</li>
               <li>- All spread types including Celtic Cross</li>
               <li>- Custom spread creation</li>
-              <li>- AI Oracle wisdom</li>
+              <li>- KaiRis Collaborator readings</li>
               <li>- Reading journal and history</li>
             </ul>
           </div>

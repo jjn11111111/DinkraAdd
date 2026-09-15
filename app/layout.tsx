@@ -6,7 +6,8 @@ import './globals.css'
 import { AuthProvider } from '@/components/auth-provider'
 import { AuthReturnRedirect } from '@/components/auth-return-redirect'
 import { SupabaseRuntimeConfig } from '@/components/supabase-runtime-config'
-import { getConfiguredSiteOrigin } from '@/lib/site-config'
+import { CANONICAL_SITE_URL, FUSION_HEADLINE, SITE_NAME } from '@/lib/site-brand'
+import { getConfiguredSiteOrigin, getCanonicalSiteOrigin } from '@/lib/site-config'
 
 const bebasNeue = Bebas_Neue({ 
   subsets: ["latin"],
@@ -29,14 +30,25 @@ const jost = Jost({
 
 const siteUrl =
   getConfiguredSiteOrigin() ||
-  (process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : "http://localhost:3000");
+  (process.env.NODE_ENV === "development"
+    ? "http://localhost:3000"
+    : getCanonicalSiteOrigin());
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'ADINKRAROTA | Fusion of Tarot & Adinkra',
-  description: 'An immersive journey through the fusion of traditional Tarot archetypes and West African Adinkra symbols. Explore 78 cards of cosmic wisdom.',
+  title: `${SITE_NAME} | ${FUSION_HEADLINE}`,
+  description:
+    "78 cards fusing Tarot archetypes with Akan Adinkra symbols—a redundant wisdom system for clearer insight. Free to explore; membership unlocks KaiRis readings and Spin Cycle.",
+  alternates: {
+    canonical: CANONICAL_SITE_URL,
+  },
+  openGraph: {
+    title: `${SITE_NAME} | Tarot + Adinkra`,
+    description: FUSION_HEADLINE,
+    url: CANONICAL_SITE_URL,
+    siteName: SITE_NAME,
+    type: "website",
+  },
   generator: 'v0.app',
   icons: {
     icon: [

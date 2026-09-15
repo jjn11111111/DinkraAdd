@@ -1,3 +1,5 @@
+import { KAIRIS_DIFFERENTIATOR, MEMBER_PROMISE } from "@/lib/site-brand";
+
 export interface Product {
   id: string;
   name: string;
@@ -6,45 +8,39 @@ export interface Product {
   features: string[];
 }
 
-// Adinkrarota Economy Offerings
 export const PRODUCTS: Product[] = [
   {
     id: "monthly-membership",
     name: "Monthly Membership",
-    description: "Full access to the Adinkrarota Oracle - renews monthly",
-    priceInCents: 222, // $2.22 per month
+    description: MEMBER_PROMISE,
+    priceInCents: 222,
     features: [
-      "Daily single card readings (unlimited)",
-      "Access to all extended spreads (Celtic Cross, 5+ cards)",
-      "AI Oracle Universal Wisdom interpretations",
-      "Reading journal with full history",
-      "Custom spread creation and saving",
-      "Astrological birth chart integration",
-      "Synastry readings with others",
-      "Priority access to new features",
-      "Your data protected with strictest security",
-      "Cancel anytime",
+      "Unlimited readings and extended spreads (Celtic Cross, 5+ cards)",
+      "KaiRis Collaborator — interpretations woven from this deck's Adinkra + Tarot fusion",
+      "Spin Cycle — polarity, birth-key context, and weekly strategy",
+      "Reading journal with saved AI interpretations",
+      "Custom spread builder",
+      "Daily wisdom without guest rate limits",
+      "Cancel anytime — your data never sold (see pledge below)",
     ],
   },
 ];
 
-// Premium feature flags
-export type PremiumFeature = 
-  | "extended_spreads"      // Celtic Cross and 5+ card spreads
-  | "ai_oracle"             // AI interpretation
-  | "reading_journal"       // Save and review readings
-  | "custom_spreads"        // Create custom spreads
-  | "spin_cycle"            // Spin Cycle interactive mode
-  | "astro_integration"     // Birth chart features
-  | "synastry"              // Relationship readings
-  | "unlimited_daily";      // Daily reading (vs 7/year for guests)
+export type PremiumFeature =
+  | "extended_spreads"
+  | "ai_oracle"
+  | "reading_journal"
+  | "custom_spreads"
+  | "spin_cycle"
+  | "astro_integration"
+  | "synastry"
+  | "unlimited_daily";
 
-// Features available to each tier
 export const GUEST_FEATURES: PremiumFeature[] = [];
 
 export const MEMBER_FEATURES: PremiumFeature[] = [
   "extended_spreads",
-  "ai_oracle", 
+  "ai_oracle",
   "reading_journal",
   "custom_spreads",
   "spin_cycle",
@@ -53,11 +49,9 @@ export const MEMBER_FEATURES: PremiumFeature[] = [
   "unlimited_daily",
 ];
 
-// Reading limits
 export const GUEST_YEARLY_READINGS = 7;
-export const MEMBER_DAILY_READINGS = 1; // Per day, unlimited over time
+export const MEMBER_DAILY_READINGS = 1;
 
-// Data protection pledge
 export const DATA_PLEDGE = `
 ADINKRAROTA DATA PROTECTION PLEDGE
 
@@ -80,3 +74,6 @@ Your information is protected. We pledge:
 
 This is not merely policy. This is our covenant with you.
 `;
+
+/** Shown on pricing / checkout as differentiator footnote. */
+export const MEMBER_AI_FOOTNOTE = KAIRIS_DIFFERENTIATOR;

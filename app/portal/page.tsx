@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/components/auth-provider";
 import { syncMembershipFromStripe } from "@/app/actions/membership-sync";
+import { MEMBER_UPSELL } from "@/lib/site-brand";
 import { DailyWisdom } from "@/components/daily-wisdom";
 import { Button } from "@/components/ui/button";
 import {
@@ -518,9 +519,8 @@ export default function PortalPage() {
             <h3 className="text-lg font-bold text-foreground mb-2">
               Unlock More with Monthly Membership
             </h3>
-            <p className="text-sm text-muted-foreground mb-4 max-w-md mx-auto">
-              Daily readings, Celtic Cross spread, AI Oracle, reading journal, custom spreads,
-              and birth chart integration -- all for $2.22/month. Cancel anytime.
+            <p className="text-sm text-muted-foreground mb-4 max-w-md mx-auto font-serif">
+              {MEMBER_UPSELL}
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link href="/membership/checkout">

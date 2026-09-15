@@ -255,17 +255,19 @@ export function HeroSection({ onExplore, onReading, onSpinCycle }: HeroSectionPr
           transition={{ delay: 0.6 }}
           className="text-xl md:text-2xl text-muted-foreground font-serif mb-4 italic"
         >
-          TAROT + ADINKRA
+          Error-correcting wisdom
         </motion.p>
 
-        {/* Description */}
+        {/* Description — fusion first, not features */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8 }}
           className="text-base md:text-lg text-muted-foreground/80 font-serif max-w-2xl mx-auto mb-12 leading-relaxed"
         >
-          ADINKRAROTA pairs two distinct wisdom systems. This union surfaces clearer insight and mirrors the marriage of natural and artificial intelligence in the present moment.
+          Two symbol systems—Akan Adinkra and traditional Tarot—carry the same message twice,
+          like redundant codes in physics. The overlap clarifies what either alone might miss.
+          Explore free; membership unlocks KaiRis readings and Spin Cycle strategy.
         </motion.p>
 
         {/* CTA Buttons */}

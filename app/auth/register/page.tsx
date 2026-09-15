@@ -252,7 +252,7 @@ function RegisterContent() {
               </li>
               <li className="flex items-center gap-1">
                 <Check className="w-3 h-3 text-primary" />
-                AI Oracle interpretations
+                KaiRis Collaborator readings
               </li>
               <li className="flex items-center gap-1">
                 <Check className="w-3 h-3 text-primary" />

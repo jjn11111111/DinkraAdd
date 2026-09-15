@@ -4,7 +4,19 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft, Check, Sparkles, Star, Shield, Crown, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PRODUCTS, GUEST_YEARLY_READINGS, DATA_PLEDGE } from "@/lib/products";
+import {
+  PRODUCTS,
+  GUEST_YEARLY_READINGS,
+  DATA_PLEDGE,
+  MEMBER_AI_FOOTNOTE,
+} from "@/lib/products";
+import {
+  FUSION_HEADLINE,
+  FUSION_SUBHEAD,
+  FUTURE_OFFERINGS,
+  GUEST_PITCH,
+  MEMBER_PROMISE,
+} from "@/lib/site-brand";
 import { useMouseParallax } from "@/hooks/use-parallax";
 
 export default function PricingPage() {
@@ -12,11 +24,11 @@ export default function PricingPage() {
   const mousePosition = useMouseParallax({ strength: 20, easing: 0.04 });
 
   const guestFeatures = [
-    `${GUEST_YEARLY_READINGS} readings per year`,
-    "Single card draws",
-    "3-card spreads",
-    "Basic card meanings",
-    "Access to the Guidebook",
+    "Full 78-card gallery and guidebook",
+    "Daily wisdom (public)",
+    `${GUEST_YEARLY_READINGS} saved readings per year`,
+    "Single-card and 3-card spreads",
+    "Explore the fusion free — no credit card",
   ];
 
   return (
@@ -79,10 +91,13 @@ export default function PricingPage() {
             <Star className="w-8 h-8 text-primary" />
           </div>
           <h1 className="text-4xl font-bold text-gold-gradient mb-3">
-            Membership
+            {FUSION_HEADLINE}
           </h1>
-          <p className="text-muted-foreground font-serif text-lg max-w-2xl mx-auto">
-            Unlock the full wisdom of the Adinkrarota deck with monthly access
+          <p className="text-muted-foreground font-serif text-lg max-w-2xl mx-auto mb-4">
+            {FUSION_SUBHEAD}
+          </p>
+          <p className="text-foreground font-serif text-base max-w-xl mx-auto font-medium">
+            {MEMBER_PROMISE}
           </p>
         </motion.div>
 
@@ -113,7 +128,7 @@ export default function PricingPage() {
             </div>
 
             <p className="text-muted-foreground mb-6 font-serif">
-              Begin your journey with limited access to the deck
+              {GUEST_PITCH}
             </p>
 
             <div className="space-y-3 mb-8">
@@ -202,8 +217,41 @@ export default function PricingPage() {
                 Become a Member
               </Button>
             </Link>
+            <p className="text-xs text-muted-foreground mt-4 leading-relaxed">
+              {MEMBER_AI_FOOTNOTE}
+            </p>
           </motion.div>
         </div>
+
+        {/* Future offerings */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25 }}
+          className="mb-16"
+        >
+          <h3 className="text-lg font-semibold text-foreground text-center mb-6">
+            On the horizon
+          </h3>
+          <div className="grid md:grid-cols-3 gap-4">
+            {FUTURE_OFFERINGS.map((item) => (
+              <div
+                key={item.id}
+                className="p-5 rounded-xl bg-card/50 border border-border/80"
+              >
+                <span className="text-xs uppercase tracking-wider text-primary font-medium">
+                  {item.status}
+                </span>
+                <h4 className="text-base font-semibold text-foreground mt-2 mb-2">
+                  {item.name}
+                </h4>
+                <p className="text-sm text-muted-foreground font-serif leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
 
         {/* Data Protection Section */}
         <motion.div

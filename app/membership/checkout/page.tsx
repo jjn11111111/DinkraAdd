@@ -8,7 +8,8 @@ import {
 } from "@stripe/react-stripe-js";
 import { motion } from "framer-motion";
 import { createCheckoutSession } from "@/app/actions/stripe";
-import { PRODUCTS } from "@/lib/products";
+import { MEMBER_AI_FOOTNOTE, PRODUCTS } from "@/lib/products";
+import { MEMBER_PROMISE } from "@/lib/site-brand";
 import { PAYMENT_UNAVAILABLE_MESSAGE } from "@/lib/auth-copy";
 import { Sparkles, Shield, Star, Check } from "lucide-react";
 
@@ -97,9 +98,11 @@ export default function MembershipCheckoutPage() {
           <p className="text-muted-foreground font-serif mb-4">
             Monthly subscription - cancel anytime
           </p>
-          <p className="text-sm text-muted-foreground max-w-lg mx-auto">
-            Thank you for choosing to support Adinkrarota. Your membership helps us continue 
-            developing this fusion of Tarot and Adinkra wisdom for seekers around the world.
+          <p className="text-sm text-muted-foreground max-w-lg mx-auto font-serif">
+            {MEMBER_PROMISE}
+          </p>
+          <p className="text-xs text-muted-foreground max-w-md mx-auto mt-3">
+            {MEMBER_AI_FOOTNOTE}
           </p>
         </div>
 
