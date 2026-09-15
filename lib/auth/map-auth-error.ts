@@ -1,4 +1,13 @@
 /** Maps Supabase/auth errors to messages suitable for end users (no internal jargon). */
+export function isEmailNotConfirmedMessage(raw: string): boolean {
+  const lower = raw.toLowerCase();
+  return (
+    lower.includes("email not confirmed") ||
+    lower.includes("confirm your email") ||
+    lower.includes("email address not confirmed")
+  );
+}
+
 export function mapAuthErrorMessage(raw: string): string {
   const lower = raw.toLowerCase();
 

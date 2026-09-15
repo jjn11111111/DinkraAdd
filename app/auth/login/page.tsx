@@ -16,7 +16,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Eye, EyeOff, Sparkles, ArrowLeft } from "lucide-react";
-import { mapAuthErrorMessage } from "@/lib/auth/map-auth-error";
+import {
+  isEmailNotConfirmedMessage,
+  mapAuthErrorMessage,
+} from "@/lib/auth/map-auth-error";
+import { mapNetworkAuthError } from "@/lib/auth/map-network-error";
 
 /** Internal paths only — avoids open redirects from ?next= */
 function safeNextPath(raw: string | null): string | null {
@@ -78,28 +82,8 @@ export default function LoginPage() {
     setLoading(true);
     setError(null);
 
-    const supabase = createClient();
-    if (!supabase) {
+    if (supabaseReady === false) {
       setError(AUTH_UNAVAILABLE_MESSAGE);
-      setLoading(false);
-      return;
-    }
-
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-
-    if (error) {
-      setError(mapAuthErrorMessage(error.message));
-      setLoading(false);
-      return;
-    }
-
-    // Wait until the session cookie exists before navigating — avoids portal bounce loop.
-    const { data: sessionData } = await supabase.auth.getSession();
-    if (!sessionData.session) {
-      setError("Sign-in succeeded but the session did not start. Please try again.");
       setLoading(false);
       return;
     }
@@ -109,8 +93,30 @@ export default function LoginPage() {
         ? new URLSearchParams(window.location.search).get("next")
         : null,
     );
-    setLoading(false);
-    window.location.assign(next ?? "/portal");
+
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim().toLowerCase(), password }),
+      });
+      const payload = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        code?: string;
+      };
+
+      if (!res.ok) {
+        setError(mapNetworkAuthError(payload.error ?? "Could not sign in."));
+        setLoading(false);
+        return;
+      }
+
+      window.location.assign(next ?? "/portal");
+    } catch (err) {
+      const raw = err instanceof Error ? err.message : "Could not sign in.";
+      setError(mapNetworkAuthError(raw));
+      setLoading(false);
+    }
   };
 
   return (
@@ -199,15 +205,21 @@ export default function LoginPage() {
               <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/30 text-destructive text-sm">
                 {displayError}
                 {displayError === AUTH_UNAVAILABLE_MESSAGE && <AuthDeployerHint />}
-                {error?.includes("Email not confirmed") && (
-                  <button
-                    type="button"
-                    onClick={handleResendConfirmation}
-                    disabled={resendStatus === "sending"}
-                    className="block mt-2 text-primary hover:underline"
-                  >
-                    {resendStatus === "sending" ? "Sending..." : "Resend confirmation email"}
-                  </button>
+                {(error && isEmailNotConfirmedMessage(error)) && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={handleResendConfirmation}
+                      disabled={resendStatus === "sending"}
+                      className="block mt-2 text-primary hover:underline"
+                    >
+                      {resendStatus === "sending" ? "Sending..." : "Resend confirmation email"}
+                    </button>
+                    <p className="mt-2 text-xs text-muted-foreground font-normal">
+                      Until SMTP is configured, you can confirm the account in Supabase →
+                      Authentication → Users → select your email → Confirm user.
+                    </p>
+                  </>
                 )}
               </div>
             )}

@@ -45,6 +45,18 @@ If the browser shows **Failed to fetch** (or the app says it cannot reach the au
 
 Password reset uses `POST /api/auth/recover` on the app, which calls Supabase server-side and returns a clearer error when the host is unreachable.
 
+## 2c. Can’t log in until SMTP is fixed
+
+If **Confirm email** is ON and mail is not sending yet, sign-in returns “confirm your email” and reset/resend will fail.
+
+**Immediate workaround (both apps):**
+
+1. Supabase → **Authentication** → **Users**
+2. Find the account email → open the row
+3. **Confirm user** (or disable **Confirm email** under Providers → Email until SMTP works)
+
+Sign-in uses `POST /api/auth/login` so session cookies are set server-side (more reliable than browser-only login).
+
 ## 3. Custom SMTP (Authentication → Emails)
 
 Use this when built-in email is unreliable or you see **`535 Authentication credentials invalid`** in **Logs → Auth**.
