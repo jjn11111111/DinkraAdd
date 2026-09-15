@@ -18,6 +18,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { DEFAULT_MODEL_ID, getAISettings } from "@/lib/ai-settings";
+import { MEMBER_UPSELL, SPIN_CYCLE_INTRO, SPIN_CYCLE_PUBLIC_GATE } from "@/lib/site-brand";
 
 const STEPS = [
   { id: 0, label: "Situation" },
@@ -422,9 +423,7 @@ export function SpinCycle({ accessState }: SpinCycleProps) {
         </motion.div>
         <h1 className="text-4xl font-bold text-gold-gradient mb-4">Spin Cycle</h1>
         <p className="text-muted-foreground font-serif leading-relaxed max-w-2xl mx-auto">
-          Clarify a situation, focus, or problem you want to explore. Map the two poles of your
-          intention—like the Wheel of Fortune—then layer in natal tone and current transits to find a
-          neutral, workable center you can actually use.
+          {SPIN_CYCLE_INTRO}
         </p>
       </header>
 
@@ -436,8 +435,7 @@ export function SpinCycle({ accessState }: SpinCycleProps) {
 
       {accessState === "public" && (
         <div className="mb-8 rounded-lg border border-primary/30 bg-primary/10 px-4 py-3 text-sm font-serif text-muted-foreground">
-          Interactive Spin Cycle is a Membership feature ($2.22). You can explore the full method below
-          with this in-depth case study.
+          {SPIN_CYCLE_PUBLIC_GATE}
         </div>
       )}
 
@@ -650,11 +648,8 @@ export function SpinCycle({ accessState }: SpinCycleProps) {
                     Free sky snapshot (this app)
                   </h3>
                   <p className="text-xs text-muted-foreground font-serif leading-relaxed">
-                    Tropical geocentric longitudes via the open-source{" "}
-                    <span className="text-foreground/90">astronomy-engine</span> (MIT) on your
-                    Vercel function — no paid astrology API. Optional birth moment adds a second
-                    table for comparison. Not for precision house work; fine for synoptic Spin
-                    Cycle notes.
+                    Tropical geocentric longitudes via open-source astronomy-engine. Optional birth
+                    moment adds a comparison table. For Spin Cycle notes — not precision house work.
                   </p>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -857,9 +852,7 @@ export function SpinCycle({ accessState }: SpinCycleProps) {
           <div className="rounded-xl border border-primary/30 bg-card/60 p-5 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
             <div>
               <p className="font-serif text-foreground">Want to run your own Spin Cycle live?</p>
-              <p className="text-sm text-muted-foreground font-serif">
-                Membership unlocks the interactive workflow plus in-app ephemeris snapshot.
-              </p>
+              <p className="text-sm text-muted-foreground font-serif">{MEMBER_UPSELL}</p>
             </div>
             <div className="flex gap-2">
               <Link href="/auth/login">

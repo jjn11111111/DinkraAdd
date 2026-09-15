@@ -13,6 +13,14 @@ import { SpreadBuilder, type CustomSpread } from "@/components/spread-builder";
 import { SpinCycle } from "@/components/spin-cycle";
 import { useAuth } from "@/components/auth-provider";
 import { ParallaxStarfield, CosmicOrbs, RevealOnScroll, ParallaxSection } from "@/components/parallax-layers";
+import {
+  FOOTER_LINE,
+  HOME_FEATURES,
+  HOME_GUIDEBOOK_CTA,
+  HOME_WHY_BODY,
+  HOME_WHY_QUOTE,
+  HOME_WHY_TITLE,
+} from "@/lib/site-brand";
 
 type View = "home" | "gallery" | "reading" | "guidebook" | "spread-builder" | "spin-cycle";
 
@@ -150,46 +158,21 @@ export default function AdinkrarotaApp() {
                 <div className="max-w-6xl mx-auto">
                   <RevealOnScroll>
                     <h2 className="text-3xl font-bold text-center text-gold-gradient mb-12">
-                      The Fusion
+                      What you get
                     </h2>
                   </RevealOnScroll>
                   <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    <RevealOnScroll delay={0}>
-                      <ParallaxSection speed={0.1}>
-                        <FeatureCard
-                          title="78 Cards"
-                          description="Complete Major and Minor Arcana, each paired with an Adinkra symbol from Akan tradition."
-                          symbol="A"
-                        />
-                      </ParallaxSection>
-                    </RevealOnScroll>
-                    <RevealOnScroll delay={0.1}>
-                      <ParallaxSection speed={0.15}>
-                        <FeatureCard
-                          title="Layered Wisdom"
-                          description="Every card weaves Tarot archetype meanings with Adinkra philosophical concepts."
-                          symbol="N"
-                        />
-                      </ParallaxSection>
-                    </RevealOnScroll>
-                    <RevealOnScroll delay={0.2}>
-                      <ParallaxSection speed={0.2}>
-                        <FeatureCard
-                          title="Divine Readings"
-                          description="Multiple spread options from single card guidance to the full Celtic Cross."
-                          symbol="S"
-                        />
-                      </ParallaxSection>
-                    </RevealOnScroll>
-                    <RevealOnScroll delay={0.3}>
-                      <ParallaxSection speed={0.25}>
-                        <FeatureCard
-                          title="Create Your Spread"
-                          description="Design custom spreads with up to 10 positions for personalized readings."
-                          symbol="+"
-                        />
-                      </ParallaxSection>
-                    </RevealOnScroll>
+                    {HOME_FEATURES.map((feature, i) => (
+                      <RevealOnScroll key={feature.title} delay={i * 0.1}>
+                        <ParallaxSection speed={0.1 + i * 0.05}>
+                          <FeatureCard
+                            title={feature.title}
+                            description={feature.description}
+                            symbol={feature.symbol}
+                          />
+                        </ParallaxSection>
+                      </RevealOnScroll>
+                    ))}
                   </div>
                 </div>
               </section>
@@ -212,45 +195,35 @@ export default function AdinkrarotaApp() {
                 <div className="max-w-4xl mx-auto text-center relative z-10">
                   <RevealOnScroll>
                     <h2 className="text-3xl font-bold text-gold-gradient mb-6">
-                      The Mathematics
+                      {HOME_WHY_TITLE}
                     </h2>
                   </RevealOnScroll>
                   <RevealOnScroll delay={0.1}>
                     <ParallaxSection speed={0.08}>
                       <p className="text-muted-foreground font-serif leading-relaxed mb-6">
-                        In 2010, physicist Dr. Sylvester James Gates Jr. discovered something remarkable: 
-                        the mathematical equations of supersymmetry contain embedded <span className="text-primary font-semibold">error-correcting codes</span>—the 
-                        same codes used in computer science to ensure data integrity.
+                        {HOME_WHY_BODY}
                       </p>
                     </ParallaxSection>
                   </RevealOnScroll>
                   <RevealOnScroll delay={0.2}>
                     <ParallaxSection speed={0.12}>
-                      <p className="text-muted-foreground font-serif leading-relaxed mb-6">
-                        These mathematical structures are called <span className="text-primary font-semibold">{'"'}Adinkra{'"'}</span> in physics 
-                        because of their resemblance to the traditional Akan symbols. This convergence suggests 
-                        that ancestral African wisdom may have been encoding truths about reality{"'"}s fundamental 
-                        structure—truths that modern physics is only now recognizing.
-                      </p>
-                    </ParallaxSection>
-                  </RevealOnScroll>
-                  <RevealOnScroll delay={0.3}>
-                    <ParallaxSection speed={0.15}>
                       <div className="p-6 rounded-xl bg-card/50 border border-primary/30 mb-6 backdrop-blur-sm">
                         <p className="text-foreground font-serif leading-relaxed italic">
-                          {'"'}By pairing Tarot archetypes with Adinkra symbols, Adinkrarota creates a 
-                          <span className="text-primary font-semibold"> redundant wisdom system</span>—like 
-                          error-correcting codes, the combined message is more robust and clear than either 
-                          system alone.{'"'}
+                          {HOME_WHY_QUOTE}
                         </p>
                       </div>
                     </ParallaxSection>
                   </RevealOnScroll>
-                  <RevealOnScroll delay={0.4}>
-                    <p className="text-muted-foreground font-serif leading-relaxed">
-                      This is not metaphor. This is the convergence of ancestral wisdom, geometry, 
-                      and mathematical truth—three streams of knowledge flowing into one powerful tool for 
-                      guidance and self-discovery.
+                  <RevealOnScroll delay={0.3}>
+                    <p className="text-muted-foreground font-serif text-sm leading-relaxed">
+                      {HOME_GUIDEBOOK_CTA}{" "}
+                      <button
+                        type="button"
+                        onClick={() => handleNavigate("guidebook")}
+                        className="text-primary hover:underline font-medium"
+                      >
+                        Open Guidebook →
+                      </button>
                     </p>
                   </RevealOnScroll>
                 </div>
@@ -272,8 +245,7 @@ export default function AdinkrarotaApp() {
                     The Deck
                   </h1>
                   <p className="text-muted-foreground font-serif max-w-2xl mx-auto">
-                    Explore all 78 cards of Adinkrarota. Click any card to examine it 
-                    in immersive 360-degree detail.
+                    All 78 fusions—click a card for detail.
                   </p>
                 </div>
                 <CardGallery />
@@ -360,12 +332,7 @@ export default function AdinkrarotaApp() {
       {/* Footer */}
       <footer className="relative z-10 py-8 px-6 border-t border-border bg-background/50">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-sm text-muted-foreground font-serif">
-            ADINKRAROTA — Where ancestral wisdom, geometry, and mathematical truth converge
-          </p>
-          <p className="text-xs text-muted-foreground/60 mt-2 font-serif">
-            Honoring the Akan people of Ghana and Cote d{"'"}Ivoire, whose Adinkra symbols encode the universe{"'"}s error-correcting wisdom
-          </p>
+          <p className="text-sm text-muted-foreground font-serif">{FOOTER_LINE}</p>
         </div>
       </footer>
     </div>

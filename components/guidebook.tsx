@@ -8,6 +8,7 @@ import { allCards as cards, type CardType as Card } from "@/lib/card-data";
 import { getGuidebookEntry } from "@/lib/guidebook-data";
 import Image from "next/image";
 import { useMouseParallax } from "@/hooks/use-parallax";
+import { GUIDEBOOK_INDEX_BLURB } from "@/lib/site-brand";
 
 type GuidebookView = "index" | "introduction" | "symbols" | "card-detail";
 
@@ -109,8 +110,7 @@ export function Guidebook({ initialCardId }: GuidebookProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
               >
-                Explore the wisdom of Adinkrarota. Each card weaves together Tarot archetypes 
-                with the philosophical depth of Akan Adinkra symbols.
+                {GUIDEBOOK_INDEX_BLURB}
               </motion.p>
             </motion.div>
 

@@ -6,6 +6,11 @@ import { Button } from "@/components/ui/button";
 import { useMouseParallax } from "@/hooks/use-parallax";
 import { FloatingElement } from "@/components/parallax-layers";
 import { useRef } from "react";
+import {
+  CULTURAL_ATTRIBUTION,
+  FUSION_TAGLINE,
+  GUEST_PITCH,
+} from "@/lib/site-brand";
 
 interface HeroSectionProps {
   onExplore: () => void;
@@ -258,16 +263,13 @@ export function HeroSection({ onExplore, onReading, onSpinCycle }: HeroSectionPr
           Error-correcting wisdom
         </motion.p>
 
-        {/* Description — fusion first, not features */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8 }}
           className="text-base md:text-lg text-muted-foreground/80 font-serif max-w-2xl mx-auto mb-12 leading-relaxed"
         >
-          Two symbol systems—Akan Adinkra and traditional Tarot—carry the same message twice,
-          like redundant codes in physics. The overlap clarifies what either alone might miss.
-          Explore free; membership unlocks KaiRis readings and Spin Cycle strategy.
+          {FUSION_TAGLINE} {GUEST_PITCH}
         </motion.p>
 
         {/* CTA Buttons */}
@@ -316,10 +318,7 @@ export function HeroSection({ onExplore, onReading, onSpinCycle }: HeroSectionPr
           transition={{ delay: 1.2 }}
           className="mt-16 text-sm text-muted-foreground/60 font-serif max-w-lg mx-auto"
         >
-          <p>
-            Adinkra symbols originate from the Akan people of Ghana and Cote d{"'"}Ivoire, 
-            carrying centuries of wisdom and cultural heritage.
-          </p>
+          <p>{CULTURAL_ATTRIBUTION}</p>
         </motion.div>
       </motion.div>
 

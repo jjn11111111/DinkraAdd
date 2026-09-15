@@ -52,6 +52,9 @@ function cardPassage(card: ParsedCardPosition, depth: boolean): string {
   ];
 
   if (depth) {
+    if (card.fullDescription) {
+      lines.push("", "From the guidebook:", "", card.fullDescription);
+    }
     if (card.polarityAspect) {
       lines.push("", `For this position: ${card.polarityAspect}`);
     }
@@ -62,7 +65,7 @@ function cardPassage(card: ParsedCardPosition, depth: boolean): string {
       lines.push(`Words to sit with: ${card.keywords.join(", ")}.`);
     }
     if (card.inReadings) {
-      lines.push("", card.inReadings);
+      lines.push("", "In readings:", "", card.inReadings);
     }
   }
 
@@ -255,7 +258,10 @@ export function composeFollowUp(
           "",
           c.fusedInterpretation,
         ];
-        if (c.inReadings) lines.push("", c.inReadings);
+        if (depth && c.fullDescription) {
+          lines.push("", "From the guidebook:", "", c.fullDescription);
+        }
+        if (c.inReadings) lines.push("", "In readings:", "", c.inReadings);
         return lines.join("\n");
       })
       .join("\n\n–––\n\n");

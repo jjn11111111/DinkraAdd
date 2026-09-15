@@ -9,6 +9,8 @@ import { syncMembershipFromStripe } from "@/app/actions/membership-sync";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { CheckCircle, Sparkles, Star, ArrowRight } from "lucide-react";
+import { PRODUCTS } from "@/lib/products";
+import { MEMBER_PROMISE } from "@/lib/site-brand";
 
 function checkoutSessionIsSuccessful(session: {
   status?: string | null;
@@ -232,50 +234,35 @@ function SuccessContent() {
 
             {/* What's Unlocked */}
             <div className="bg-secondary/30 rounded-xl p-5 mb-6 text-left">
-              <h3 className="font-semibold text-foreground mb-3 text-sm text-center">
-                What you have unlocked:
+              <h3 className="font-semibold text-foreground mb-2 text-sm text-center">
+                What you have unlocked
               </h3>
+              <p className="text-xs text-muted-foreground text-center font-serif mb-4">
+                {MEMBER_PROMISE}
+              </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                <div className="flex items-start gap-2">
-                  <CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">Daily readings (1 per day)</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">AI-powered interpretations</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">Reading history and journaling</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">Custom spread builder</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">Birth chart integration</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">Cancel anytime</span>
-                </div>
+                {(PRODUCTS.find((p) => p.id === "monthly-membership")?.features ?? []).map(
+                  (feature) => (
+                    <div key={feature} className="flex items-start gap-2">
+                      <CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
+                      <span className="text-muted-foreground">{feature}</span>
+                    </div>
+                  ),
+                )}
               </div>
             </div>
 
             <div className="space-y-3">
               <Button asChild className="w-full gap-2">
-                <Link href="/portal">
-                  Enter Your Portal
+                <Link href="/reading">
+                  <Sparkles className="w-4 h-4" />
+                  Begin Your First Reading
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </Button>
 
               <Button asChild variant="outline" className="w-full bg-transparent gap-2">
-                <Link href="/reading">
-                  <Sparkles className="w-4 h-4" />
-                  Begin Your First Reading
-                </Link>
+                <Link href="/portal">Enter Your Portal</Link>
               </Button>
             </div>
           </motion.div>

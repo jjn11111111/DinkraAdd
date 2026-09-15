@@ -1,4 +1,4 @@
-import { KAIRIS_DIFFERENTIATOR, MEMBER_PROMISE } from "@/lib/site-brand";
+import { KAIRIS_ONE_LINER, MEMBER_PROMISE } from "@/lib/site-brand";
 
 export interface Product {
   id: string;
@@ -15,13 +15,11 @@ export const PRODUCTS: Product[] = [
     description: MEMBER_PROMISE,
     priceInCents: 222,
     features: [
-      "Unlimited readings and extended spreads (Celtic Cross, 5+ cards)",
-      "KaiRis Collaborator — interpretations woven from this deck's Adinkra + Tarot fusion",
-      "Spin Cycle — polarity, birth-key context, and weekly strategy",
-      "Reading journal with saved AI interpretations",
-      "Custom spread builder",
-      "Daily wisdom without guest rate limits",
-      "Cancel anytime — your data never sold (see pledge below)",
+      "All spreads + reading journal",
+      "KaiRis Collaborator (this deck's guidebook, not generic AI)",
+      "Spin Cycle strategy",
+      "Custom spreads",
+      "Cancel anytime",
     ],
   },
 ];
@@ -45,7 +43,6 @@ export const MEMBER_FEATURES: PremiumFeature[] = [
   "custom_spreads",
   "spin_cycle",
   "astro_integration",
-  "synastry",
   "unlimited_daily",
 ];
 
@@ -76,4 +73,4 @@ This is not merely policy. This is our covenant with you.
 `;
 
 /** Shown on pricing / checkout as differentiator footnote. */
-export const MEMBER_AI_FOOTNOTE = KAIRIS_DIFFERENTIATOR;
+export const MEMBER_AI_FOOTNOTE = KAIRIS_ONE_LINER;

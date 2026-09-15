@@ -116,7 +116,7 @@ export function Navigation({ currentView, onNavigate }: NavigationProps) {
           {profile?.accountType !== "member" && (
             <Link href="/pricing" className="hidden md:block">
               <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-primary">
-                Pricing
+                Membership
               </Button>
             </Link>
           )}
@@ -202,7 +202,7 @@ export function Navigation({ currentView, onNavigate }: NavigationProps) {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="block w-full text-left px-4 py-2 rounded-md font-serif text-muted-foreground hover:bg-accent"
               >
-                Pricing
+                Membership
               </Link>
             )}
             <button

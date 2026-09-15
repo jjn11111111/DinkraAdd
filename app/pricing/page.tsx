@@ -11,8 +11,9 @@ import {
   MEMBER_AI_FOOTNOTE,
 } from "@/lib/products";
 import {
+  DECK_WAITLIST_EMAIL,
+  FUSION_BLURB,
   FUSION_HEADLINE,
-  FUSION_SUBHEAD,
   FUTURE_OFFERINGS,
   GUEST_PITCH,
   MEMBER_PROMISE,
@@ -93,12 +94,25 @@ export default function PricingPage() {
           <h1 className="text-4xl font-bold text-gold-gradient mb-3">
             {FUSION_HEADLINE}
           </h1>
-          <p className="text-muted-foreground font-serif text-lg max-w-2xl mx-auto mb-4">
-            {FUSION_SUBHEAD}
+          <p className="text-muted-foreground font-serif text-base max-w-xl mx-auto mb-3">
+            {FUSION_BLURB}
           </p>
-          <p className="text-foreground font-serif text-base max-w-xl mx-auto font-medium">
+          <p className="text-foreground font-serif text-sm max-w-lg mx-auto font-medium">
             {MEMBER_PROMISE}
           </p>
+          <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+            <Link href="/membership/checkout">
+              <Button size="lg" className="gap-2 w-full sm:w-auto">
+                <Crown className="w-4 h-4" />
+                Become a member — $2.22/mo
+              </Button>
+            </Link>
+            <Link href="/auth/register">
+              <Button variant="outline" size="lg" className="w-full sm:w-auto bg-transparent">
+                Register free
+              </Button>
+            </Link>
+          </div>
         </motion.div>
 
         {/* Pricing Cards */}
@@ -246,7 +260,19 @@ export default function PricingPage() {
                   {item.name}
                 </h4>
                 <p className="text-sm text-muted-foreground font-serif leading-relaxed">
-                  {item.description}
+                  {item.id === "physical-deck" ? (
+                    <>
+                      Join the waitlist:{" "}
+                      <a
+                        href={`mailto:${DECK_WAITLIST_EMAIL}?subject=Physical%20deck%20waitlist`}
+                        className="text-primary hover:underline"
+                      >
+                        {DECK_WAITLIST_EMAIL}
+                      </a>
+                    </>
+                  ) : (
+                    item.description
+                  )}
                 </p>
               </div>
             ))}

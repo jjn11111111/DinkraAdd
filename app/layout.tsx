@@ -6,7 +6,7 @@ import './globals.css'
 import { AuthProvider } from '@/components/auth-provider'
 import { AuthReturnRedirect } from '@/components/auth-return-redirect'
 import { SupabaseRuntimeConfig } from '@/components/supabase-runtime-config'
-import { CANONICAL_SITE_URL, FUSION_HEADLINE, SITE_NAME } from '@/lib/site-brand'
+import { CANONICAL_SITE_URL, FUSION_HEADLINE, FUSION_TAGLINE, SITE_NAME } from '@/lib/site-brand'
 import { getConfiguredSiteOrigin, getCanonicalSiteOrigin } from '@/lib/site-config'
 
 const bebasNeue = Bebas_Neue({ 
@@ -37,8 +37,7 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: `${SITE_NAME} | ${FUSION_HEADLINE}`,
-  description:
-    "78 cards fusing Tarot archetypes with Akan Adinkra symbols—a redundant wisdom system for clearer insight. Free to explore; membership unlocks KaiRis readings and Spin Cycle.",
+  description: FUSION_TAGLINE,
   alternates: {
     canonical: CANONICAL_SITE_URL,
   },

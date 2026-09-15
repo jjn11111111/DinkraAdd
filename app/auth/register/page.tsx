@@ -33,7 +33,8 @@ import {
   Check,
   Info,
 } from "lucide-react";
-import { DATA_PLEDGE, GUEST_YEARLY_READINGS } from "@/lib/products";
+import { DATA_PLEDGE, GUEST_YEARLY_READINGS, PRODUCTS } from "@/lib/products";
+import { GUEST_PITCH, MEMBER_PROMISE } from "@/lib/site-brand";
 import { mapAuthErrorMessage } from "@/lib/auth/map-auth-error";
 import { REGISTRATION_INTENT_MEMBER } from "@/lib/auth/registration-intent";
 
@@ -216,54 +217,30 @@ function RegisterContent() {
           </Button>
         </div>
 
-        {/* Benefits comparison */}
-        <div className="grid grid-cols-2 gap-4 mb-6">
-          <div className={`p-4 rounded-xl border ${!isMembership ? "bg-primary/5 border-primary/30" : "bg-card border-border"}`}>
-            <h3 className="font-semibold text-sm mb-2">Guest Access</h3>
-            <ul className="text-xs text-muted-foreground space-y-1">
-              <li className="flex items-center gap-1">
-                <Check className="w-3 h-3 text-primary" />
-                {GUEST_YEARLY_READINGS} readings per year
+        {/* Benefits */}
+        <div
+          className={`p-4 rounded-xl border mb-6 ${
+            isMembership ? "bg-primary/5 border-primary/30" : "bg-card border-border"
+          }`}
+        >
+          <p className="text-sm text-muted-foreground font-serif mb-3">
+            {isMembership ? MEMBER_PROMISE : GUEST_PITCH}
+          </p>
+          <ul className="text-xs text-muted-foreground space-y-1">
+            {(isMembership
+              ? (PRODUCTS.find((p) => p.id === "monthly-membership")?.features ?? [])
+              : [
+                  `${GUEST_YEARLY_READINGS} saved readings per year`,
+                  "Single & three-card spreads",
+                  "Full guidebook & gallery",
+                ]
+            ).map((item) => (
+              <li key={item} className="flex items-center gap-1">
+                <Check className="w-3 h-3 text-primary flex-shrink-0" />
+                {item}
               </li>
-              <li className="flex items-center gap-1">
-                <Check className="w-3 h-3 text-primary" />
-                Single & Three Card spreads
-              </li>
-              <li className="flex items-center gap-1">
-                <Check className="w-3 h-3 text-primary" />
-                Full Guidebook access
-              </li>
-              <li className="flex items-center gap-1">
-                <Check className="w-3 h-3 text-primary" />
-                Deck exploration
-              </li>
-            </ul>
-          </div>
-          <div className={`p-4 rounded-xl border ${isMembership ? "bg-primary/5 border-primary/30" : "bg-card border-border"}`}>
-            <h3 className="font-semibold text-sm mb-2">Monthly Member</h3>
-            <ul className="text-xs text-muted-foreground space-y-1">
-              <li className="flex items-center gap-1">
-                <Check className="w-3 h-3 text-primary" />
-                Daily readings (1 per day)
-              </li>
-              <li className="flex items-center gap-1">
-                <Check className="w-3 h-3 text-primary" />
-                All spreads including Celtic Cross
-              </li>
-              <li className="flex items-center gap-1">
-                <Check className="w-3 h-3 text-primary" />
-                KaiRis Collaborator readings
-              </li>
-              <li className="flex items-center gap-1">
-                <Check className="w-3 h-3 text-primary" />
-                Reading journal & history
-              </li>
-              <li className="flex items-center gap-1">
-                <Check className="w-3 h-3 text-primary" />
-                Birth chart integration
-              </li>
-            </ul>
-          </div>
+            ))}
+          </ul>
         </div>
 
         {/* Registration Form */}
@@ -333,7 +310,7 @@ function RegisterContent() {
                     <div className="flex items-center gap-2 mb-4">
                       <Info className="w-4 h-4 text-primary" />
                       <span className="text-sm text-muted-foreground">
-                        Birth information enables astrological features
+                        For Spin Cycle — birth keys personalize sky snapshots and polarity work
                       </span>
                     </div>
 

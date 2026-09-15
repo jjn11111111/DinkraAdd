@@ -31,6 +31,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { getAISettings, type AISettings, DEFAULT_MODEL_ID } from "@/lib/ai-settings";
+import { CUSTOM_SPREADS_DEVICE_NOTE } from "@/lib/site-brand";
 
 function nextCreatedAtTimestamp(existing?: number): number {
   return existing ?? Date.now();
@@ -309,7 +310,10 @@ export function SpreadBuilder({
                 Custom Spreads
               </h2>
               <p className="text-muted-foreground font-serif">
-                Design your own tarot spreads with up to 10 positions
+                Design your own tarot spreads with up to 10 positions.
+              </p>
+              <p className="text-xs text-muted-foreground/80 font-serif mt-2 max-w-md mx-auto">
+                {CUSTOM_SPREADS_DEVICE_NOTE}
               </p>
             </div>
 
