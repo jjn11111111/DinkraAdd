@@ -22,11 +22,15 @@ Redeploy after any change.
 
 ## 2. Supabase → Authentication → URL configuration
 
-- **Site URL** — canonical app URL (e.g. production domain).  
+**Canonical (2026-09-14):** set these explicitly for Production:
+
+- **Site URL:** `https://adinkrarota.3eyecrosstrain.com`
 - **Redirect URLs** — must include:
-  - `https://YOUR_DOMAIN/auth/callback`
-  - `http://localhost:3000/auth/callback` (local)
-  - `https://*.vercel.app/**` (previews), or each preview host explicitly  
+  - `https://adinkrarota.3eyecrosstrain.com/**`
+  - `http://localhost:3000/**` (local)
+  - `https://*.vercel.app/**` (previews)
+
+The app callback path is `/auth/callback` (wildcards above cover query strings).
 
 Forgot password uses `/auth/callback?next=/auth/update-password` — wildcard preview URLs cover query strings.
 

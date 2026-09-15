@@ -14,13 +14,11 @@ NEXT_PUBLIC_BASE_URL=https://adinkrarota.3eyecrosstrain.com
 
 Remove obsolete `GROQ_API_KEY` — no longer used.
 
-## Unify the custom domain
+## Custom domain (done)
 
-If `adinkrarota.3eyecrosstrain.com` still points at an older Vercel project (e.g. `v0-conversation-context-review`):
+`adinkrarota.3eyecrosstrain.com` is attached to **dinkra-add** (moved from `v0-conversation-context-review`, verified 2026-09-14). Production deploy tracks `main` (`fc2403d`+).
 
-1. Vercel → **old project** → Settings → Domains → remove `adinkrarota.3eyecrosstrain.com`
-2. Vercel → **dinkra-add** → Settings → Domains → add `adinkrarota.3eyecrosstrain.com`
-3. Redeploy **dinkra-add** from `main`
+To re-verify: `vercel domains verify adinkrarota.3eyecrosstrain.com --scope re-connect0`
 
 ## Supabase auth URLs
 
