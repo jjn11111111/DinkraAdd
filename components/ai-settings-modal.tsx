@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Sparkles, Check, AlertCircle, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { KAIRIS_PROVIDER_LABEL } from "@/lib/ai-models";
 import {
   AI_MODELS,
   type AISettings,
@@ -28,7 +29,6 @@ export function AISettingsModal({
   const [testStatus, setTestStatus] = useState<"idle" | "testing" | "success" | "error">("idle");
   const [testError, setTestError] = useState<string>("");
 
-  // Load settings on mount
   useEffect(() => {
     const stored = getAISettings();
     if (stored) {
@@ -70,7 +70,6 @@ export function AISettingsModal({
         throw new Error(data.error || "Connection failed");
       }
 
-      // Consume the stream so the connection completes
       await response.text();
       setTestStatus("success");
     } catch (error) {
@@ -97,15 +96,14 @@ export function AISettingsModal({
           onClick={(e) => e.stopPropagation()}
           className="bg-card/95 border border-primary/20 rounded-xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl backdrop-blur-md font-reading ring-1 ring-primary/10"
         >
-          {/* Header */}
           <div className="flex items-center justify-between p-6 border-b border-border/80">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
                 <Sparkles className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <h2 className="text-xl font-bold text-foreground">AI Settings</h2>
-                <p className="text-sm text-muted-foreground">Choose model & test connection — used by AI Collaborator in readings</p>
+                <h2 className="text-xl font-bold text-foreground">{KAIRIS_PROVIDER_LABEL}</h2>
+                <p className="text-sm text-muted-foreground">Choose depth — used during readings and follow-ups</p>
               </div>
             </div>
             <Button variant="ghost" size="icon" onClick={onClose}>
@@ -113,54 +111,36 @@ export function AISettingsModal({
             </Button>
           </div>
 
-          {/* Content */}
           <div className="p-6 space-y-6">
-            {/* How to use - reduce confusion */}
             <div className="p-4 rounded-lg bg-muted/50 border border-border">
-              <h4 className="text-sm font-semibold text-foreground mb-2">How to use AI</h4>
+              <h4 className="text-sm font-semibold text-foreground mb-2">How to use</h4>
               <ol className="text-sm text-muted-foreground space-y-1 list-decimal list-inside">
                 <li>Go to <strong className="text-foreground">Reading</strong></li>
                 <li>Choose a spread and draw your cards</li>
-                <li>Tap <strong className="text-foreground">AI Insight</strong> in the toolbar above your cards</li>
-                <li>The AI Collaborator chat opens — ask for interpretations there</li>
+                <li>Tap <strong className="text-foreground">AI Insight</strong> in the toolbar</li>
+                <li>Ask follow-up questions in the chat</li>
               </ol>
-              <p className="text-xs text-muted-foreground mt-2">This screen only sets your preferred model. The actual chat is inside the Reading view.</p>
             </div>
 
-            {/* AI not working? */}
-            <div className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/20">
+            <div className="p-4 rounded-lg bg-primary/10 border border-primary/20">
               <h4 className="text-sm font-semibold text-foreground mb-2 flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 text-amber-600" />
-                AI not working?
+                <Sparkles className="w-4 h-4 text-primary" />
+                Built-in wisdom engine
               </h4>
-              <ol className="text-xs text-muted-foreground space-y-1 list-decimal list-inside">
-                <li>
-                  <strong className="text-foreground">Groq API key:</strong> Add{" "}
-                  <code className="bg-muted px-1 rounded">GROQ_API_KEY</code> in Vercel → Project → Settings → Environment Variables (Production + Preview if needed).
-                </li>
-                <li>
-                  Create a key at{" "}
-                  <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" className="text-primary underline">console.groq.com/keys</a>
-                  — redeploy after saving.
-                </li>
-                <li>
-                  <strong className="text-foreground">Local:</strong> Put <code className="bg-muted px-1 rounded">GROQ_API_KEY=...</code> in <code className="bg-muted px-1 rounded">.env.local</code>.
-                </li>
-                <li>Click <strong className="text-foreground">Test Connection</strong> below to confirm.</li>
-                <li>
-                  <strong className="text-foreground">Browser “Not secure” / warnings:</strong> Always open the site with{" "}
-                  <code className="bg-muted px-1 rounded">https://</code> (use the URL from your Vercel deployment). Clear the site’s data in Chrome if an old HTTP bookmark triggers warnings.
-                </li>
-              </ol>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                {KAIRIS_PROVIDER_LABEL} runs on your server—no Groq, OpenAI, or other AI API keys.
+                Interpretations weave your deck&apos;s Tarot and Adinkra layers. Membership still gates
+                full AI access for revenue; guests can explore the deck and basic readings.
+              </p>
             </div>
 
-            {/* Model Selection */}
             <div className="space-y-3">
-              <label className="text-sm font-medium text-foreground">Choose AI Model</label>
+              <label className="text-sm font-medium text-foreground">Reading style</label>
               <div className="space-y-2">
                 {AI_MODELS.map((model) => (
                   <button
                     key={model.id}
+                    type="button"
                     onClick={() => setSettings((prev) => ({ ...prev, modelId: model.id }))}
                     className={`w-full p-4 rounded-lg border text-left transition-all ${
                       settings.modelId === model.id
@@ -180,7 +160,6 @@ export function AISettingsModal({
               </div>
             </div>
 
-            {/* Test Connection */}
             <div className="space-y-2">
               <Button
                 variant="outline"
@@ -195,15 +174,15 @@ export function AISettingsModal({
                       transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
                       className="w-4 h-4 border-2 border-primary border-t-transparent rounded-full mr-2"
                     />
-                    Testing Connection...
+                    Testing…
                   </>
                 ) : testStatus === "success" ? (
                   <>
                     <Check className="w-4 h-4 mr-2 text-green-500" />
-                    Connection Successful
+                    Connection successful
                   </>
                 ) : (
-                  "Test Connection"
+                  "Test connection"
                 )}
               </Button>
               {testStatus === "error" && (
@@ -212,21 +191,12 @@ export function AISettingsModal({
                   <p className="text-sm text-destructive">{testError}</p>
                 </div>
               )}
-            </div>
-
-            {/* Info Box */}
-            <div className="p-4 rounded-lg bg-muted/50 border border-border">
-              <h4 className="text-sm font-medium text-foreground mb-2">What the AI Collaborator does:</h4>
-              <ul className="text-xs text-muted-foreground space-y-1">
-                <li>- Provides personalized interpretations of your card readings</li>
-                <li>- Weaves Tarot wisdom with Adinkra symbolism</li>
-                <li>- Answers follow-up questions about your spread</li>
-                <li>- Offers reflection prompts for deeper insight</li>
-              </ul>
+              <p className="text-xs text-muted-foreground">
+                Test requires a signed-in member account (same as live AI readings).
+              </p>
             </div>
           </div>
 
-          {/* Footer */}
           <div className="flex items-center justify-between p-6 border-t border-border gap-3">
             {getAISettings()?.enabled && (
               <Button variant="ghost" onClick={handleDisable} className="text-destructive gap-2">

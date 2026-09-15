@@ -52,12 +52,10 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 /** Renders portal immediately after session exists; DB profile loads in background. */
 function optimisticProfileFromUser(u: User): UserProfile {
-  const meta = u.user_metadata?.account_type;
-  const accountType: AccountType = meta === "member" ? "member" : "guest";
   return {
     id: u.id,
     email: u.email || "",
-    accountType,
+    accountType: "guest",
     readingsThisYear: 0,
     lastReadingDate: null,
     yearStarted: null,
@@ -85,13 +83,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const resolveAccountType = (
       rowType: string | null | undefined,
-    ): AccountType => {
-      if (rowType === "member") return "member";
-      if (currentUser.user_metadata?.account_type === "member") {
-        return "member";
-      }
-      return "guest";
-    };
+    ): AccountType => (rowType === "member" ? "member" : "guest");
 
     if (!supabase) {
       return {

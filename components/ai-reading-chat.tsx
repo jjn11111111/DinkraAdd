@@ -29,10 +29,7 @@ import { AISettingsModal } from "./ai-settings-modal";
 import type { DrawnCard } from "@/lib/card-data";
 import { getGuidebookEntry } from "@/lib/guidebook-data";
 import { getReadingContext } from "@/lib/ai-wisdom-prompt";
-import {
-  GROQ_INVALID_KEY_HINT,
-  isGroqInvalidApiKeyMessage,
-} from "@/lib/ai-groq";
+import { KAIRIS_PROVIDER_LABEL, KAIRIS_UNAVAILABLE_HINT } from "@/lib/ai-models";
 
 interface AIReadingChatProps {
   cards: DrawnCard[];
@@ -170,9 +167,6 @@ export function AIReadingChat({
               } catch {
                 if (text?.trim()) msg = text.slice(0, 280);
               }
-              if (isGroqInvalidApiKeyMessage(msg)) {
-                msg = `Invalid Groq API key. ${GROQ_INVALID_KEY_HINT}`;
-              }
               setApiErrorRef.current(msg);
               throw new Error(msg);
             }
@@ -187,16 +181,12 @@ export function AIReadingChat({
               lower.includes("networkerror") ||
               (e instanceof Error && e.name === "AbortError")
             ) {
-              const hint =
-                "Could not reach the AI service. Try: set GROQ_API_KEY in Vercel → Environment Variables for this project → Redeploy; disable ad blockers; check your connection.";
+              const hint = `${KAIRIS_UNAVAILABLE_HINT} Disable ad blockers and check your connection.`;
               setApiErrorRef.current(hint);
               throw new Error(hint);
             }
-            const friendly = isGroqInvalidApiKeyMessage(raw)
-              ? `Invalid Groq API key. ${GROQ_INVALID_KEY_HINT}`
-              : raw;
-            setApiErrorRef.current(friendly);
-            throw e instanceof Error ? new Error(friendly) : new Error(friendly);
+            setApiErrorRef.current(raw);
+            throw e instanceof Error ? e : new Error(raw);
           }
         },
         // AI SDK v6 only JSON-stringifies `body`; `messages` must live inside it.
@@ -234,8 +224,8 @@ export function AIReadingChat({
       !hasAutoInterpreted.current
     ) {
       hasAutoInterpreted.current = true;
-      sendMessage({ 
-        text: "Please provide a comprehensive interpretation of this reading. Draw from all sources of universal wisdom—Adinkra philosophy, Tarot tradition, astrological correspondences, numerological significance, and the collective wisdom of all spiritual traditions. Illuminate both the individual cards and their interconnected message."
+      sendMessage({
+        text: "Please interpret this spread—each position, the Adinkra layer, and how the cards speak together.",
       });
     }
   }, [autoInterpret, isVisible, aiSettings?.enabled, cards.length, messages.length, status, sendMessage]);
@@ -270,15 +260,7 @@ export function AIReadingChat({
       : error != null
         ? String(error)
         : "");
-  const aiErrDetail =
-    aiErrRaw && isGroqInvalidApiKeyMessage(aiErrRaw)
-      ? `Invalid Groq API key. ${GROQ_INVALID_KEY_HINT}`
-      : aiErrRaw;
-  const aiErrCombined = `${apiError ?? ""}${error != null ? String(error) : ""}`;
-  const showGenericGroqHint =
-    Boolean(error || apiError) &&
-    /groq|not configured|could not reach|503|401|403/i.test(aiErrCombined) &&
-    !isGroqInvalidApiKeyMessage(aiErrRaw);
+  const aiErrDetail = aiErrRaw;
 
   if (!isVisible) return null;
 
@@ -302,7 +284,7 @@ export function AIReadingChat({
                 <Sparkles className="w-4 h-4 text-primary" />
               </div>
               <div>
-                <h3 className="font-semibold text-foreground text-sm">AI Collaborator</h3>
+                <h3 className="font-semibold text-foreground text-sm">{KAIRIS_PROVIDER_LABEL}</h3>
                 <p className="text-xs text-muted-foreground">
                   {aiSettings?.enabled && selectedModel ? `${selectedModel.name} — chat about your spread` : "Chat about your reading"}
                 </p>
@@ -368,9 +350,7 @@ export function AIReadingChat({
                 Enable AI Interpretations
               </h3>
               <p className="text-sm text-muted-foreground mb-6 max-w-xs">
-                Interpretations use Groq on the server. Your deploy needs{" "}
-                <code className="text-xs bg-muted px-1 rounded">GROQ_API_KEY</code>{" "}
-                set in Vercel or <code className="text-xs bg-muted px-1 rounded">.env.local</code>.
+                {KAIRIS_PROVIDER_LABEL} weaves Tarot and Adinkra wisdom from your spread—no external AI key required.
               </p>
               <Button onClick={() => setShowSettings(true)} className="gap-2">
                 <Sparkles className="w-4 h-4" />
@@ -386,11 +366,6 @@ export function AIReadingChat({
                   <p className="text-xs text-muted-foreground leading-relaxed whitespace-pre-wrap">
                     {aiErrDetail}
                   </p>
-                  {showGenericGroqHint && (
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      Add <code className="bg-muted px-1 rounded">GROQ_API_KEY</code> on the server (Vercel env or <code className="bg-muted px-1 rounded">.env.local</code>). See AI Settings → Test Connection.
-                    </p>
-                  )}
                 </div>
               )}
 

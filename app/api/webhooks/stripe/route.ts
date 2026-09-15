@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { syncAuthMembershipMetadata } from "@/lib/auth/sync-auth-membership-metadata";
 import { stripe, isStripeConfigured } from "@/lib/stripe";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import Stripe from "stripe";
@@ -104,6 +105,7 @@ export async function POST(request: Request) {
         if (error) {
           console.error("Error updating profile:", error);
         } else {
+          await syncAuthMembershipMetadata(supabaseAdmin, userId, "member");
           console.log(`User ${userId} subscribed to membership`);
         }
       } catch (err) {
@@ -157,14 +159,20 @@ export async function POST(request: Request) {
         const { data: profiles } = await query;
 
         if (profiles && profiles.length > 0) {
-          // Downgrade to guest
+          const userIds = profiles.map((p) => p.id);
           await supabaseAdmin
             .from("profiles")
             .update({
               account_type: "guest",
               updated_at: new Date().toISOString(),
             })
-            .in("id", profiles.map(p => p.id));
+            .in("id", userIds);
+
+          await Promise.all(
+            userIds.map((id) =>
+              syncAuthMembershipMetadata(supabaseAdmin, id, "guest"),
+            ),
+          );
 
           console.log(`Users downgraded to guest due to subscription ${subscriptionId} cancellation/failure`);
         }

@@ -1,24 +1,31 @@
-import { convertToModelMessages, streamText, type UIMessage } from "ai";
-import { UNIVERSAL_WISDOM_SYSTEM_PROMPT, SPREAD_BUILDER_ASSISTANT_PROMPT } from "@/lib/ai-wisdom-prompt";
+import { convertToModelMessages, type UIMessage } from "ai";
+import { composeChatReply } from "@/lib/kairis-ai/engine";
+import { streamKairisText } from "@/lib/kairis-ai/stream-response";
 import {
-  GROQ_ENV_HINT,
-  GROQ_INVALID_KEY_HINT,
-  isGroqInvalidApiKeyMessage,
-} from "@/lib/ai-groq";
-import { groqLanguageModel, isGroqConfigured } from "@/lib/ai-groq-server";
+  isProfileMember,
+  MEMBERSHIP_REQUIRED_MESSAGE,
+} from "@/lib/membership-server";
 import { createClient } from "@/lib/supabase/server";
 
 export const maxDuration = 60;
 
+function lastUserText(messages: { role: string; content: unknown }[]): string {
+  for (let i = messages.length - 1; i >= 0; i--) {
+    if (messages[i].role === "user") {
+      const c = messages[i].content;
+      if (typeof c === "string") return c;
+      if (Array.isArray(c)) {
+        return c
+          .map((p) => (typeof p === "object" && p && "text" in p ? String(p.text) : ""))
+          .join("");
+      }
+    }
+  }
+  return "";
+}
+
 export async function POST(req: Request) {
   try {
-    if (!isGroqConfigured()) {
-      return Response.json(
-        { error: `AI is not configured. ${GROQ_ENV_HINT}` },
-        { status: 503 },
-      );
-    }
-
     const supabase = await createClient();
     if (!supabase) {
       return Response.json(
@@ -37,8 +44,10 @@ export async function POST(req: Request) {
       );
     }
 
-    // Signed-in users only (matches pre-hardening behavior: guests could use AI where the UI allows it).
-    // Optional: reintroduce a member check here if you want AI strictly behind subscription.
+    const isMember = await isProfileMember(supabase, user.id);
+    if (!isMember) {
+      return Response.json({ error: MEMBERSHIP_REQUIRED_MESSAGE }, { status: 403 });
+    }
 
     const body = await req.json().catch(() => ({}));
     const rawMessages = body?.messages as UIMessage[] | undefined;
@@ -52,18 +61,9 @@ export async function POST(req: Request) {
       );
     }
 
-    // Determine system prompt (reading / spread-builder context)
-    const isSpreadBuilder = readingContext?.includes("SPREAD_BUILDER_MODE");
-    let systemMessage = isSpreadBuilder
-      ? SPREAD_BUILDER_ASSISTANT_PROMPT
-      : UNIVERSAL_WISDOM_SYSTEM_PROMPT;
-
-    if (readingContext) {
-      systemMessage += `\n\n${readingContext}`;
-    }
+    const isSpreadBuilder = readingContext?.includes("SPREAD_BUILDER_MODE") ?? false;
 
     const modelMessages = await convertToModelMessages(rawMessages);
-
     if (modelMessages.length === 0) {
       return Response.json(
         { error: "Invalid prompt: could not convert messages." },
@@ -71,46 +71,33 @@ export async function POST(req: Request) {
       );
     }
 
-    const result = streamText({
-      model: groqLanguageModel(modelId),
-      system: systemMessage,
-      messages: modelMessages,
-      maxOutputTokens: 2500,
-      temperature: 0.8,
-      abortSignal: req.signal,
-    });
+    const priorUserMessages = modelMessages
+      .filter((m) => m.role === "user")
+      .map((m) =>
+        typeof m.content === "string"
+          ? m.content
+          : Array.isArray(m.content)
+            ? m.content
+                .map((p) => ("text" in p ? String(p.text) : ""))
+                .join("")
+            : "",
+      );
 
-    // Groq auth failures happen when the stream runs, not in the try block above.
-    return result.toUIMessageStreamResponse({
-      onError: (err) => {
-        const message =
-          err instanceof Error ? err.message : String(err);
-        if (isGroqInvalidApiKeyMessage(message)) {
-          return `Invalid Groq API key. ${GROQ_INVALID_KEY_HINT}`;
-        }
-        return message;
-      },
-    });
+    const userMessage = lastUserText(modelMessages) || priorUserMessages.at(-1) || "";
+
+    const text = composeChatReply(
+      userMessage,
+      readingContext,
+      isSpreadBuilder,
+      modelId,
+      priorUserMessages,
+    );
+
+    return streamKairisText(text);
   } catch (error) {
     console.error("AI Reading Error:", error);
     const message =
       error instanceof Error ? error.message : "Failed to process request";
-
-    if (isGroqInvalidApiKeyMessage(message)) {
-      return Response.json(
-        { error: `Invalid Groq API key. ${GROQ_INVALID_KEY_HINT}` },
-        { status: 401 },
-      );
-    }
-
-    const isOtherAuth = /api[_-]?key|groq/i.test(message);
-    return Response.json(
-      {
-        error: isOtherAuth
-          ? `AI is not configured. ${GROQ_ENV_HINT}`
-          : message,
-      },
-      { status: 500 },
-    );
+    return Response.json({ error: message }, { status: 500 });
   }
 }

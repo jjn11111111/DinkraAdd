@@ -21,6 +21,7 @@ export default function WelcomePage() {
   const router = useRouter();
   const [userName, setUserName] = useState<string>("");
   const [isMember, setIsMember] = useState(false);
+  const [pendingCheckout, setPendingCheckout] = useState(false);
 
   useEffect(() => {
     async function loadUser() {
@@ -40,10 +41,15 @@ export default function WelcomePage() {
       
       const name = user.user_metadata?.birth_name || user.email?.split("@")[0] || "Seeker";
       setUserName(name);
-      setIsMember(
-        user.user_metadata?.account_type === "member" ||
-          userWantsMembershipCheckout(user.user_metadata),
-      );
+
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("account_type")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      setIsMember(profile?.account_type === "member");
+      setPendingCheckout(userWantsMembershipCheckout(user.user_metadata));
     }
     loadUser();
   }, [router]);
@@ -170,7 +176,21 @@ export default function WelcomePage() {
               </Button>
             </div>
 
-            {!isMember && (
+            {!isMember && pendingCheckout && (
+              <div className="pt-4 border-t border-border mt-4">
+                <p className="text-sm text-muted-foreground mb-3">
+                  Finish activating your membership
+                </p>
+                <Button asChild variant="secondary" className="w-full gap-2">
+                  <Link href="/membership/checkout">
+                    <Star className="w-4 h-4" />
+                    Complete Membership Checkout
+                  </Link>
+                </Button>
+              </div>
+            )}
+
+            {!isMember && !pendingCheckout && (
               <div className="pt-4 border-t border-border mt-4">
                 <p className="text-sm text-muted-foreground mb-3">
                   Want unlimited access? Upgrade to Monthly Membership

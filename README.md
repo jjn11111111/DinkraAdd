@@ -26,7 +26,7 @@ Configure as needed for full functionality:
 
 - **Supabase**: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and server-side keys where used
 - **Stripe**: publishable/secret keys and webhook secret for checkout and webhooks
-- **AI**: provider keys (e.g. `GROQ_API_KEY`) per your chosen models
+- **AI**: KaiRis reading engine (built-in; no external AI API keys)
 
 ## Architecture notes
 

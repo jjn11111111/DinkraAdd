@@ -1,5 +1,6 @@
 "use server";
 
+import { syncAuthMembershipMetadata } from "@/lib/auth/sync-auth-membership-metadata";
 import { stripe, isStripeConfigured } from "@/lib/stripe";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -86,6 +87,7 @@ export async function syncMembershipFromStripe(): Promise<SyncMembershipResult> 
         updated_at: new Date().toISOString(),
       })
       .eq("id", user.id);
+    await syncAuthMembershipMetadata(admin, user.id, "member");
   };
 
   const isActive = (status: string) =>

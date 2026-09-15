@@ -1,7 +1,8 @@
 import {
-  DEFAULT_GROQ_MODEL_ID,
-  GROQ_CHAT_MODELS,
-} from "@/lib/ai-groq";
+  DEFAULT_KAIRIS_MODEL_ID,
+  KAIRIS_MODELS,
+  resolveKairisModelId,
+} from "@/lib/ai-models";
 
 export interface AIModel {
   id: string;
@@ -9,14 +10,13 @@ export interface AIModel {
   description: string;
 }
 
-// Groq models — server needs `GROQ_API_KEY` (see AI Settings modal).
-export const AI_MODELS: AIModel[] = GROQ_CHAT_MODELS.map((m) => ({
+export const AI_MODELS: AIModel[] = KAIRIS_MODELS.map((m) => ({
   id: m.id,
   name: m.name,
   description: m.description,
 }));
 
-export const DEFAULT_MODEL_ID = DEFAULT_GROQ_MODEL_ID;
+export const DEFAULT_MODEL_ID = DEFAULT_KAIRIS_MODEL_ID;
 
 export interface AISettings {
   enabled: boolean;
@@ -31,9 +31,7 @@ export function getAISettings(): AISettings | null {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (!stored) return null;
     const parsed = JSON.parse(stored) as AISettings;
-    if (!AI_MODELS.some((m) => m.id === parsed.modelId)) {
-      parsed.modelId = DEFAULT_MODEL_ID;
-    }
+    parsed.modelId = resolveKairisModelId(parsed.modelId);
     return parsed;
   } catch (e) {
     console.error("Failed to load AI settings:", e);
@@ -44,7 +42,10 @@ export function getAISettings(): AISettings | null {
 export function saveAISettings(settings: AISettings): void {
   if (typeof window === "undefined") return;
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ ...settings, modelId: resolveKairisModelId(settings.modelId) }),
+    );
   } catch (e) {
     console.error("Failed to save AI settings:", e);
   }
@@ -60,7 +61,8 @@ export function clearAISettings(): void {
 }
 
 export function getModelById(modelId: string): AIModel | undefined {
-  return AI_MODELS.find((m) => m.id === modelId);
+  const id = resolveKairisModelId(modelId);
+  return AI_MODELS.find((m) => m.id === id);
 }
 
 export function getDefaultSettings(): AISettings {

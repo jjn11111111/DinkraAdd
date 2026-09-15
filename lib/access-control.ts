@@ -57,15 +57,14 @@ export async function getUserAccess(): Promise<UserAccess> {
     .single();
 
   const rowType = profile?.account_type as string | null | undefined;
-  const metaType = user.user_metadata?.account_type as string | null | undefined;
 
   let accountType: AccountType = "guest";
-  if (rowType === "member" || metaType === "member") {
+  if (rowType === "member") {
     accountType = "member";
-  } else if (rowType === "member_pending" || metaType === "member_pending") {
+  } else if (rowType === "member_pending") {
     accountType = "member_pending";
-  } else {
-    accountType = (rowType as AccountType) || (metaType as AccountType) || "guest";
+  } else if (rowType === "guest") {
+    accountType = "guest";
   }
 
   // Determine features based on account type

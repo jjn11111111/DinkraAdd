@@ -121,9 +121,7 @@ export async function requireSpinCycleMember(
     .eq("id", user.id)
     .maybeSingle();
 
-  const profileAccountType = profile?.account_type;
-  const metadataAccountType = user.user_metadata?.account_type;
-  if (profileAccountType === "member" || metadataAccountType === "member") {
+  if (profile?.account_type === "member") {
     return { ok: true, user, accountType: "member" };
   }
 

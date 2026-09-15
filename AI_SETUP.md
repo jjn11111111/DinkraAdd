@@ -1,40 +1,37 @@
-# AI Collaborator Setup
+# KaiRis Collaborator (AI readings)
 
-## Quick check when AI is "not working"
+ADINKRAROTA uses the **KaiRis reading engine**—built into the app, no external AI API keys.
 
-1. **Enable AI first** – Open a reading → click the AI Collaborator button → Enable AI → choose a model → save.
-2. **Test connection** – In the AI settings modal, click "Test Connection". If it fails, see below.
-3. **Request body fix** – The app now sends `modelId` and `readingContext` on every request (fixes stale body).
+## What it powers
 
-## Environment (Groq – free-friendly)
+- **AI Insight** during readings (members only)
+- **Daily wisdom** on the home experience (rate-limited, public)
+- **Spin Cycle** strategic insights (members only)
 
-### Local development
+## Setup
 
-Add to `.env.local`:
+**No `GROQ_API_KEY` or other AI env vars are required.**
 
-```bash
-GROQ_API_KEY=your_groq_api_key_here
-```
+Ensure Supabase and Stripe are configured as in `.env.example` and `SUPABASE_EMAIL_SETUP.md`. Membership gating still uses Stripe + `profiles.account_type`.
 
-Create a free account at [groq.com](https://groq.com), generate an API key, and paste it here.
+## Models (client-side preference)
 
-### Vercel (production / preview)
+| ID | Name | Style |
+|----|------|--------|
+| `kairis/depth` | KaiRis Depth | Full position-by-position synthesis |
+| `kairis/swift` | KaiRis Swift | Concise themes and one contemplation |
 
-In your Vercel project:
+Stored in browser `localStorage` under `adinkrarota-ai-settings`.
 
-1. Go to **Settings → Environment Variables**.
-2. Add:
+## Revenue model (unchanged)
 
-   - **Name:** `GROQ_API_KEY`  
-   - **Value:** your Groq API key  
-   - **Environments:** Preview + Production
+- **Guests** — deck, readings, daily wisdom (rate-limited)
+- **Members** — AI Insight, Spin Cycle AI, journal sync ($2.22/mo via Stripe)
 
-3. Redeploy the project.
+Removing Groq eliminates per-reading API cost so membership revenue is not eaten by inference bills.
 
-## Models supported
+## Test
 
-The app now talks **directly to Groq** (no Vercel Gateway required).
-
-Supported ID:
-
-- `groq/llama-3.3-70b-versatile` (default)
+1. Sign in as a member
+2. Open **Reading** → draw cards → **AI Insight**
+3. Or open **AI Settings** → **Test connection** (requires member session)

@@ -64,7 +64,7 @@ export default function LoginPage() {
       })
       .then(({ error }) => {
         if (error) {
-          setError(error.message);
+          setError(mapAuthErrorMessage(error.message));
           setResendStatus("idle");
         } else {
           setResendStatus("sent");

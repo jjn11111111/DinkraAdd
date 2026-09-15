@@ -103,8 +103,7 @@ export default function UpdatePasswordPage() {
       return;
     }
 
-    router.push("/portal");
-    router.refresh();
+    window.location.assign("/portal");
   };
 
   if (checking) {
