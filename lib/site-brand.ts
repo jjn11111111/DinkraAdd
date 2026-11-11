@@ -12,7 +12,7 @@ export const FUSION_HEADLINE =
 
 /** Short — hero, metadata, gates. */
 export const FUSION_TAGLINE =
-  "Two symbol systems, one clearer message—like redundant codes in physics and in the Akan tradition.";
+  "Two faces, one coin—Tarot and Adinkra correct each other like redundant codes in physics and in the Akan tradition.";
 
 /** Pricing / about — one paragraph max. */
 export const FUSION_BLURB =
@@ -26,6 +26,25 @@ export const MEMBER_UPSELL =
 
 export const GUEST_PITCH =
   "Gallery, guidebook, daily wisdom, and limited readings—free.";
+
+/** Hero · one job on first screen */
+export const HOME_INSTRUMENT_LINE =
+  "Draw a spread from this deck—or wander the gallery and guidebook first.";
+
+/** Gallery / nodal pairing */
+export const COIN_PAIRING_LINE =
+  "Each card is one node: Tarot obverse, Adinkra reverse—same coin, two faces of one archetype.";
+
+export const VIEWER_EPISTEMIC_LABELS = {
+  tarotObverse: "Obverse · Tarot archetype",
+  adinkraReverse: "Reverse · Adinkra symbol",
+  mintedFusion: "Minted · ADINKRAROTA fusion",
+  experientialLight: "Light face · upright lead",
+  experientialShadow: "Shadow face · reversed lead",
+} as const;
+
+export const GALLERY_ANCHOR_READING = "Reading with this card";
+export const GALLERY_THREE_WITH_CARD = "Three-card spread · this card in Present";
 
 export const KAIRIS_ONE_LINER =
   "KaiRis weaves your spread from this deck's guidebook—no outside AI, no made-up symbols.";
@@ -43,8 +62,9 @@ export const HOME_FEATURES = [
     symbol: "A",
   },
   {
-    title: "Light & shadow",
-    description: "Every card speaks in polarity—integration, not good versus bad.",
+    title: "Two faces, one node",
+    description:
+      "Tarot and Adinkra share one nodal identity; light and shadow are the experiential flip—integration, not good versus bad.",
     symbol: "N",
   },
   {

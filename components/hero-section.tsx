@@ -9,7 +9,7 @@ import { useRef } from "react";
 import {
   CULTURAL_ATTRIBUTION,
   FUSION_TAGLINE,
-  GUEST_PITCH,
+  HOME_INSTRUMENT_LINE,
 } from "@/lib/site-brand";
 
 interface HeroSectionProps {
@@ -267,9 +267,17 @@ export function HeroSection({ onExplore, onReading, onSpinCycle }: HeroSectionPr
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8 }}
-          className="text-base md:text-lg text-muted-foreground/80 font-serif max-w-2xl mx-auto mb-12 leading-relaxed"
+          className="text-base md:text-lg text-muted-foreground/80 font-serif max-w-2xl mx-auto mb-4 leading-relaxed"
         >
-          {FUSION_TAGLINE} {GUEST_PITCH}
+          {FUSION_TAGLINE}
+        </motion.p>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.85 }}
+          className="text-sm md:text-base text-foreground/90 font-serif max-w-xl mx-auto mb-12"
+        >
+          {HOME_INSTRUMENT_LINE}
         </motion.p>
 
         {/* CTA Buttons */}

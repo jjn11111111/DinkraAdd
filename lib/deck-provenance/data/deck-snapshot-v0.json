@@ -1,0 +1,5087 @@
+{
+  "schema_version": "0.1.0",
+  "deck_id": "adinkrarota-primary-78",
+  "exported_at": "2026-11-11T02:11:05.452Z",
+  "product_head": "84cecc0fe94b3ede314b7812d3e393b3de7baeda",
+  "mapping_sets": [
+    {
+      "mapping_set_id": "adinkrarota-primary-78",
+      "label": "Primary Jeremy fusion deck",
+      "status": "primary",
+      "author": "Jeremy John Nelson",
+      "effective_from": "2026-11-10"
+    }
+  ],
+  "cards": [
+    {
+      "id": "fool",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "The Fool",
+        "number": 0,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "New beginnings, innocence, spontaneity, free spirit",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Nyame Nti",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "By God's grace, faith and trust in divine providence",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Fool steps into the void with Nyame Nti's unshakeable faith. Dressed in cosmic splendor, they trust the universe to catch them. Every leap into the unknown is an act of divine grace.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "fool",
+          "The Fool",
+          "major",
+          "Nyame Nti",
+          "beginnings",
+          "faith",
+          "divine trust",
+          "innocence"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/fool.jpeg",
+        "sha256": "bc024cd70a0a5acc756af6bef98f3cf818343f3d5a00bb2085a3e148854f80e3"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "By God's grace, faith and trust in divine providence",
+        "tarotMeaning": "New beginnings, innocence, spontaneity, free spirit",
+        "fusedInterpretation": "The Fool steps into the void with Nyame Nti's unshakeable faith. Dressed in cosmic splendor, they trust the universe to catch them. Every leap into the unknown is an act of divine grace."
+      }
+    },
+    {
+      "id": "magician",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "The Magician",
+        "number": 1,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Manifestation, resourcefulness, power, inspired action",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Ananse Ntentan",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Spider's web, wisdom, creativity, and the complexity of life",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Magician weaves Ananse Ntentan, the spider's web connecting all elements of creation. Like the trickster Ananse, true magic lies in understanding how all threads of existence interconnect.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "magician",
+          "The Magician",
+          "major",
+          "Ananse Ntentan",
+          "manifestation",
+          "creativity",
+          "wisdom",
+          "connection"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/magician.jpeg",
+        "sha256": "0d9a858d6a3fdd709de9e0b1fc911afcc93adc391a71290dceeda1efdee1ba94"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Spider's web, wisdom, creativity, and the complexity of life",
+        "tarotMeaning": "Manifestation, resourcefulness, power, inspired action",
+        "fusedInterpretation": "The Magician weaves Ananse Ntentan, the spider's web connecting all elements of creation. Like the trickster Ananse, true magic lies in understanding how all threads of existence interconnect."
+      }
+    },
+    {
+      "id": "high-priestess",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "The High Priestess",
+        "number": 2,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Intuition, hidden knowledge, divine feminine, the subconscious",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Hye Wonhye",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "That which cannot be burned, imperishability and endurance",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The High Priestess embodies Hye Wonhye, the imperishable flame of inner knowing. She guards eternal truths that no fire can consume, wisdom that endures beyond time.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "high-priestess",
+          "The High Priestess",
+          "major",
+          "Hye Wonhye",
+          "intuition",
+          "imperishability",
+          "hidden knowledge",
+          "mystery"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/high-priestess.jpeg",
+        "sha256": "6bebcda6fbf2d76102fa2d4fc5b5c0827cf3d045df8c5a6355df5789fbb39d21"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "That which cannot be burned, imperishability and endurance",
+        "tarotMeaning": "Intuition, hidden knowledge, divine feminine, the subconscious",
+        "fusedInterpretation": "The High Priestess embodies Hye Wonhye, the imperishable flame of inner knowing. She guards eternal truths that no fire can consume, wisdom that endures beyond time."
+      }
+    },
+    {
+      "id": "empress",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "The Empress",
+        "number": 3,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Femininity, beauty, nature, nurturing, abundance",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Asase Ye Duru",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "The Earth has weight, providence and the divinity of Mother Earth",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Empress embodies Asase Ye Duru, the weight of Mother Earth herself. Her abundance springs from honoring the land, her nurturing mirrors the providence of the divine feminine ground beneath all life.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "empress",
+          "The Empress",
+          "major",
+          "Asase Ye Duru",
+          "abundance",
+          "earth",
+          "providence",
+          "divine feminine"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/empress.jpeg",
+        "sha256": "96088764d0f016229d72006137475bddf447f76ead167f0064a599e3d68bee8e"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "The Earth has weight, providence and the divinity of Mother Earth",
+        "tarotMeaning": "Femininity, beauty, nature, nurturing, abundance",
+        "fusedInterpretation": "The Empress embodies Asase Ye Duru, the weight of Mother Earth herself. Her abundance springs from honoring the land, her nurturing mirrors the providence of the divine feminine ground beneath all life."
+      }
+    },
+    {
+      "id": "emperor",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "The Emperor",
+        "number": 4,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Authority, establishment, structure, father figure",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Ohen Adwae",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "King's scepter, authority, legitimacy, and divine right to rule",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Emperor holds Ohen Adwae, the king's scepter of legitimate authority. His power flows not from force but from the cosmic order that recognizes rightful sovereignty.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "emperor",
+          "The Emperor",
+          "major",
+          "Ohen Adwae",
+          "authority",
+          "sovereignty",
+          "structure",
+          "divine right"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/emperor.jpeg",
+        "sha256": "dc8a88ab032e1c4056e0e351c2e348fac5f805618b3f251de654abc7fabf7d32"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "King's scepter, authority, legitimacy, and divine right to rule",
+        "tarotMeaning": "Authority, establishment, structure, father figure",
+        "fusedInterpretation": "The Emperor holds Ohen Adwae, the king's scepter of legitimate authority. His power flows not from force but from the cosmic order that recognizes rightful sovereignty."
+      }
+    },
+    {
+      "id": "hierophant",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "The Hierophant",
+        "number": 5,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Spiritual wisdom, religious beliefs, tradition, conformity",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Mpuannum",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Five tufts of hair, priestly office, loyalty, and adroitness",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Hierophant wears Mpuannum, the five tufts marking priestly consecration. He bridges heaven and earth through ritual, transmitting ancient wisdom to those who seek.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "hierophant",
+          "The Hierophant",
+          "major",
+          "Mpuannum",
+          "tradition",
+          "priesthood",
+          "esoteric knowledge",
+          "spiritual authority"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/hierophant.jpeg",
+        "sha256": "cd6f3bf853c8a2c1e9c702f7a8720212fc39b3e35251b693e11461436a8bdeb6"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Five tufts of hair, priestly office, loyalty, and adroitness",
+        "tarotMeaning": "Spiritual wisdom, religious beliefs, tradition, conformity",
+        "fusedInterpretation": "The Hierophant wears Mpuannum, the five tufts marking priestly consecration. He bridges heaven and earth through ritual, transmitting ancient wisdom to those who seek."
+      }
+    },
+    {
+      "id": "lovers",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "The Lovers",
+        "number": 6,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Love, harmony, relationships, values alignment, choices",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Odo Nnyew Fie Kwan",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Love never loses its way home",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Lovers embody Odo Nnyew Fie Kwan—love that always finds its way home. Their souls intertwine like DNA spirals, two becoming one while remaining distinct.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "lovers",
+          "The Lovers",
+          "major",
+          "Odo Nnyew Fie Kwan",
+          "Love never loses its way home",
+          "love",
+          "soul connection",
+          "homecoming"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/lovers.jpeg",
+        "sha256": "cd431ecfcb722c951a4470e35bc9ef9bf212a2be9ed24d2f16b28714bf3b369f"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Love never loses its way home",
+        "tarotMeaning": "Love, harmony, relationships, values alignment, choices",
+        "fusedInterpretation": "The Lovers embody Odo Nnyew Fie Kwan—love that always finds its way home. Their souls intertwine like DNA spirals, two becoming one while remaining distinct."
+      }
+    },
+    {
+      "id": "chariot",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "The Chariot",
+        "number": 7,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Control, willpower, success, determination, action",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Woforo Dua Pa A",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "When you climb a good tree, you are given a push",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Chariot embodies Woforo Dua Pa A—when you pursue worthy goals, the universe provides assistance. Harness opposing forces into unified momentum.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "chariot",
+          "The Chariot",
+          "major",
+          "Woforo Dua Pa A",
+          "willpower",
+          "divine assistance",
+          "victory",
+          "unified force"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/chariot.jpeg",
+        "sha256": "acdbe43450627a8adc3bb550fa54bb99ebe608e81ea37b9790d1d06f6d46cffe"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "When you climb a good tree, you are given a push",
+        "tarotMeaning": "Control, willpower, success, determination, action",
+        "fusedInterpretation": "The Chariot embodies Woforo Dua Pa A—when you pursue worthy goals, the universe provides assistance. Harness opposing forces into unified momentum."
+      }
+    },
+    {
+      "id": "strength",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "Strength",
+        "number": 8,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Strength, courage, persuasion, influence, compassion",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Dwennimmen",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Ram's horns, humility with strength",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Strength wears Dwennimmen, the ram's horns that symbolize power tempered by wisdom. True strength bows when necessary, knowing when to charge and when to yield.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "strength",
+          "Strength",
+          "major",
+          "Dwennimmen",
+          "Ram's horns, humility with strength",
+          "inner strength",
+          "humility",
+          "courage"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/strength.jpeg",
+        "sha256": "4597b861c9bd64cadaecd9b079c1c82712789ff5d3b0f32db4c41abb6703dc00"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Ram's horns, humility with strength",
+        "tarotMeaning": "Strength, courage, persuasion, influence, compassion",
+        "fusedInterpretation": "Strength wears Dwennimmen, the ram's horns that symbolize power tempered by wisdom. True strength bows when necessary, knowing when to charge and when to yield."
+      }
+    },
+    {
+      "id": "hermit",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "The Hermit",
+        "number": 9,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Soul searching, introspection, being alone, inner guidance",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Owo Foro Adobe",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Snake climbing the palm tree, prudence and diligence",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Hermit climbs like Owo Foro Adobe, the snake ascending the palm with patient persistence. Solitary ascent requires both wisdom and endurance to reach illumination.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "hermit",
+          "The Hermit",
+          "major",
+          "Owo Foro Adobe",
+          "solitude",
+          "prudence",
+          "ascension",
+          "inner light"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/hermit.jpeg",
+        "sha256": "e6cb28b54c75873699da35cc58d4ec7a6ccccdd1db6c2f431568f1fe171fb2f6"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Snake climbing the palm tree, prudence and diligence",
+        "tarotMeaning": "Soul searching, introspection, being alone, inner guidance",
+        "fusedInterpretation": "The Hermit climbs like Owo Foro Adobe, the snake ascending the palm with patient persistence. Solitary ascent requires both wisdom and endurance to reach illumination."
+      }
+    },
+    {
+      "id": "wheel-of-fortune",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "Wheel of Fortune",
+        "number": 10,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Good luck, karma, life cycles, destiny, turning point",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Mmusuyidee",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Good fortune, sanctity, and spiritual protection",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Wheel spins with Mmusuyidee's cosmic cross at its center—good fortune and sanctity intertwined. As the zodiac turns and planets align, remember: you stand at the threshold where fate and free will meet.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "wheel-of-fortune",
+          "Wheel of Fortune",
+          "major",
+          "Mmusuyidee",
+          "cycles",
+          "fortune",
+          "destiny",
+          "cosmic order"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/wheel-of-fortune.jpeg",
+        "sha256": "21d990a22e08ca9afe4ad2882b01edc773a23f1d724f8e25da851b92879c5ef3"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Good fortune, sanctity, and spiritual protection",
+        "tarotMeaning": "Good luck, karma, life cycles, destiny, turning point",
+        "fusedInterpretation": "The Wheel spins with Mmusuyidee's cosmic cross at its center—good fortune and sanctity intertwined. As the zodiac turns and planets align, remember: you stand at the threshold where fate and free will meet."
+      }
+    },
+    {
+      "id": "justice",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "Justice",
+        "number": 11,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Justice, fairness, truth, cause and effect, law",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Sepow",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "The executioner's knife, justice and the consequences of evil",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Justice wields Sepow, the blade that separates truth from falsehood. Her scales weigh all actions; her sword executes the consequences of cosmic law.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "justice",
+          "Justice",
+          "major",
+          "Sepow",
+          "fairness",
+          "truth",
+          "consequences",
+          "balance"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/justice.jpeg",
+        "sha256": "f6fcbd55a8120fea960e6fa82503b0ab8b5f0aedd082f3331aa92a6b226826f3"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "The executioner's knife, justice and the consequences of evil",
+        "tarotMeaning": "Justice, fairness, truth, cause and effect, law",
+        "fusedInterpretation": "Justice wields Sepow, the blade that separates truth from falsehood. Her scales weigh all actions; her sword executes the consequences of cosmic law."
+      }
+    },
+    {
+      "id": "hanged-man",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "The Hanged Man",
+        "number": 12,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Surrender, letting go, new perspectives, pause",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Sankofa",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Return and get it, learning from the past",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Hanged Man practices Sankofa, reaching backward to retrieve what was lost. Suspension is not punishment but the stillness needed to see truth inverted.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "hanged-man",
+          "The Hanged Man",
+          "major",
+          "Sankofa",
+          "surrender",
+          "reflection",
+          "retrieval",
+          "perspective"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/hanged-man.jpeg",
+        "sha256": "32da86294fdccd5280297605ffe1b394023942400e6b355a71880fb7fc1b628a"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Return and get it, learning from the past",
+        "tarotMeaning": "Surrender, letting go, new perspectives, pause",
+        "fusedInterpretation": "The Hanged Man practices Sankofa, reaching backward to retrieve what was lost. Suspension is not punishment but the stillness needed to see truth inverted."
+      }
+    },
+    {
+      "id": "death",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "Death",
+        "number": 13,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Endings, change, transformation, transition",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Owuo Atwedee",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Death's ladder, mortality and transition",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Death extends Owuo Atwedee, the ladder all must climb. This is not end but transformation, the caterpillar's necessary dissolution before wings emerge.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "death",
+          "Death",
+          "major",
+          "Owuo Atwedee",
+          "transformation",
+          "endings",
+          "transition",
+          "rebirth"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/death.jpeg",
+        "sha256": "b2c9bf01496fb0f230ac7bf6857bbdc0737b2e3cd9092cd9c90c35ae922414e1"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Death's ladder, mortality and transition",
+        "tarotMeaning": "Endings, change, transformation, transition",
+        "fusedInterpretation": "Death extends Owuo Atwedee, the ladder all must climb. This is not end but transformation, the caterpillar's necessary dissolution before wings emerge."
+      }
+    },
+    {
+      "id": "temperance",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "Temperance",
+        "number": 14,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Balance, moderation, patience, purpose, meaning",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Sesa Wo Suban",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Change or transform your character",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Temperance embodies Sesa Wo Suban, the star of transformation. Through patient alchemy, opposing forces blend into harmony, fire and water becoming steam of spiritual evolution.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "temperance",
+          "Temperance",
+          "major",
+          "Sesa Wo Suban",
+          "Change or transform your character",
+          "transformation",
+          "balance",
+          "patience"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/temperance.jpeg",
+        "sha256": "db756f716d6e5737887947a1049e0d97f8d8a1d77fb7e59fffe802d2962940f2"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Change or transform your character",
+        "tarotMeaning": "Balance, moderation, patience, purpose, meaning",
+        "fusedInterpretation": "Temperance embodies Sesa Wo Suban, the star of transformation. Through patient alchemy, opposing forces blend into harmony, fire and water becoming steam of spiritual evolution."
+      }
+    },
+    {
+      "id": "devil",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "The Devil",
+        "number": 15,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Shadow self, attachment, addiction, restriction, sexuality",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Nea Ope Se Obedi Hene",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "He who wants to be king, ambition and service",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Devil reveals Nea Ope Se Obedi Hene's shadow: ambition unchecked becomes tyranny. The puppet strings we think bind us are held by our own hands—liberation awaits recognition.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "devil",
+          "The Devil",
+          "major",
+          "Nea Ope Se Obedi Hene",
+          "bondage",
+          "ambition",
+          "shadow",
+          "liberation"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/devil.jpeg",
+        "sha256": "409d763333ec3d93f027f50c6278d4aff2fdafdf8612f011678413c91edf1313"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "He who wants to be king, ambition and service",
+        "tarotMeaning": "Shadow self, attachment, addiction, restriction, sexuality",
+        "fusedInterpretation": "The Devil reveals Nea Ope Se Obedi Hene's shadow: ambition unchecked becomes tyranny. The puppet strings we think bind us are held by our own hands—liberation awaits recognition."
+      }
+    },
+    {
+      "id": "tower",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "The Tower",
+        "number": 16,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Sudden change, upheaval, chaos, revelation, awakening",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Mrammuo",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Measuring scale, justice and prudence",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Tower crumbles when Mrammuo's scales tip too far. Structures built on false foundations cannot stand cosmic correction. In destruction lies the seed of truer architecture.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "tower",
+          "The Tower",
+          "major",
+          "Mrammuo",
+          "Measuring scale, justice and prudence",
+          "upheaval",
+          "revelation",
+          "breakdown"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/tower.jpeg",
+        "sha256": "5ed29f6600ed65e6e51178c08ea5b8cfdea5c105d40a94c6e491048afefd3768"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Measuring scale, justice and prudence",
+        "tarotMeaning": "Sudden change, upheaval, chaos, revelation, awakening",
+        "fusedInterpretation": "The Tower crumbles when Mrammuo's scales tip too far. Structures built on false foundations cannot stand cosmic correction. In destruction lies the seed of truer architecture."
+      }
+    },
+    {
+      "id": "star",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "The Star",
+        "number": 17,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Hope, faith, purpose, renewal, spirituality",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Nsoromma",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Star, child of the heavens, guardianship",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Star pours Nsoromma's light upon parched earth. After the Tower's destruction, hope returns as gentle starlight, reminding us we are children of the cosmos.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "star",
+          "The Star",
+          "major",
+          "Nsoromma",
+          "hope",
+          "renewal",
+          "faith",
+          "guidance"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/star.jpeg",
+        "sha256": "c3b71958bf0573b9afbcbe832c5327a6743fe39a5aaf53667563613738522c02"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Star, child of the heavens, guardianship",
+        "tarotMeaning": "Hope, faith, purpose, renewal, spirituality",
+        "fusedInterpretation": "The Star pours Nsoromma's light upon parched earth. After the Tower's destruction, hope returns as gentle starlight, reminding us we are children of the cosmos."
+      }
+    },
+    {
+      "id": "moon",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "The Moon",
+        "number": 18,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Illusion, fear, anxiety, subconscious, intuition",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Duafe",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Wooden comb, beauty, cleanliness, and feminine qualities",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Moon rises with Duafe, the comb that separates truth from illusion in the tangled unconscious. Feminine intuition guides through the dreamscape's deceptive beauty.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "moon",
+          "The Moon",
+          "major",
+          "Duafe",
+          "intuition",
+          "illusion",
+          "feminine wisdom",
+          "subconscious"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/moon.jpeg",
+        "sha256": "231badcee7225e22da1e99ea34960280ca6c94f9ee362ce5a382e8be4c0afaa7"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Wooden comb, beauty, cleanliness, and feminine qualities",
+        "tarotMeaning": "Illusion, fear, anxiety, subconscious, intuition",
+        "fusedInterpretation": "The Moon rises with Duafe, the comb that separates truth from illusion in the tangled unconscious. Feminine intuition guides through the dreamscape's deceptive beauty."
+      }
+    },
+    {
+      "id": "sun",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "The Sun",
+        "number": 19,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Positivity, fun, warmth, success, vitality",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Adinkrahene",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "King of Adinkra symbols, greatness, charisma, leadership",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Sun blazes with Adinkrahene, the chief of all symbols from which all others derive. This is pure radiance, the source of all warmth, the center around which life orbits in joy.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "sun",
+          "The Sun",
+          "major",
+          "Adinkrahene",
+          "joy",
+          "vitality",
+          "greatness",
+          "radiance"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/sun.jpeg",
+        "sha256": "630faa7682b6279b50d9f900519e54dd9b958d7175b59a81b2864fb74e938664"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "King of Adinkra symbols, greatness, charisma, leadership",
+        "tarotMeaning": "Positivity, fun, warmth, success, vitality",
+        "fusedInterpretation": "The Sun blazes with Adinkrahene, the chief of all symbols from which all others derive. This is pure radiance, the source of all warmth, the center around which life orbits in joy."
+      }
+    },
+    {
+      "id": "judgement",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "Judgement",
+        "number": 20,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Judgement, rebirth, inner calling, absolution",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Nyame Nnwu Na Mawu",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "God never dies, therefore I cannot die - immortality of the soul",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Judgement sounds with Nyame Nnwu Na Mawu's eternal truth: the divine within never perishes. The trumpet calls souls to remember their immortal nature and rise to their highest purpose.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "judgement",
+          "Judgement",
+          "major",
+          "Nyame Nnwu Na Mawu",
+          "awakening",
+          "immortality",
+          "rebirth",
+          "calling"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/judgement.jpeg",
+        "sha256": "4919c54fb53a94ba07a319cadac412e7a2fa6a42f631fc624dac8e26f49da091"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "God never dies, therefore I cannot die - immortality of the soul",
+        "tarotMeaning": "Judgement, rebirth, inner calling, absolution",
+        "fusedInterpretation": "Judgement sounds with Nyame Nnwu Na Mawu's eternal truth: the divine within never perishes. The trumpet calls souls to remember their immortal nature and rise to their highest purpose."
+      }
+    },
+    {
+      "id": "world",
+      "tarot": {
+        "arcana": "major",
+        "suit": "major",
+        "name": "The World",
+        "number": 21,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Completion, integration, accomplishment, travel",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Mmere Dane",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Time changes, the impermanence of all things",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The World spirals with Mmere Dane's eternal truth: time transforms all things. Standing at the cosmic portal, the dancer embodies completion—yet within every ending spins the seed of new beginning.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "world",
+          "The World",
+          "major",
+          "Mmere Dane",
+          "completion",
+          "cycles",
+          "integration",
+          "wholeness"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/world.jpeg",
+        "sha256": "39f23a4f3b99a1be4e38d7f53df36cce6fb7d73ac8f7b834a2a12260f9b87487"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Time changes, the impermanence of all things",
+        "tarotMeaning": "Completion, integration, accomplishment, travel",
+        "fusedInterpretation": "The World spirals with Mmere Dane's eternal truth: time transforms all things. Standing at the cosmic portal, the dancer embodies completion—yet within every ending spins the seed of new beginning."
+      }
+    },
+    {
+      "id": "ace-wands",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "wands",
+        "name": "Ace of Wands",
+        "number": 1,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Inspiration, new opportunities, growth, potential",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Sunsum",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "The soul or spirit, spiritual essence and life force",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Ace blazes with Sunsum's soul-fire. Passion ignites new creative force—but unchecked becomes obsession. Channel this spiritual spark with intention.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "ace-wands",
+          "Ace of Wands",
+          "wands",
+          "Sunsum",
+          "passion",
+          "obsession",
+          "soul fire",
+          "inspiration"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/ace-wands.jpeg",
+        "sha256": "71b9f0936822a2e7ac51f953519561e246128f68cbf1ccefbc1f36eb0ddf620e"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "The soul or spirit, spiritual essence and life force",
+        "tarotMeaning": "Inspiration, new opportunities, growth, potential",
+        "fusedInterpretation": "The Ace blazes with Sunsum's soul-fire. Passion ignites new creative force—but unchecked becomes obsession. Channel this spiritual spark with intention."
+      }
+    },
+    {
+      "id": "two-wands",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "wands",
+        "name": "Two of Wands",
+        "number": 2,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Future planning, progress, decisions, discovery",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Nyame Akruma",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "God's cross, divine authority and command",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Nyame Akruma's divine cross marks the crossroads of command. Will you lead with authority or abdicate your power? The world awaits your decision.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "two-wands",
+          "Two of Wands",
+          "wands",
+          "Nyame Akruma",
+          "command",
+          "abdicate",
+          "authority",
+          "decisions"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/2-wands.jpeg",
+        "sha256": "a1a3a7f8836f504f9bcf0d9b1087e37786a79ff8f42f79f9b28ab2fe7b006ee7"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "God's cross, divine authority and command",
+        "tarotMeaning": "Future planning, progress, decisions, discovery",
+        "fusedInterpretation": "Nyame Akruma's divine cross marks the crossroads of command. Will you lead with authority or abdicate your power? The world awaits your decision."
+      }
+    },
+    {
+      "id": "three-wands",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "wands",
+        "name": "Three of Wands",
+        "number": 3,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Progress, expansion, foresight, overseas opportunities",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Okuafo Pa",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Good farmer, hard work and enterprise",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Okuafo Pa's industrious spirit calls you to expand your territory. Plant seeds in distant soil, but beware of overreach—retrench when necessary.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "three-wands",
+          "Three of Wands",
+          "wands",
+          "Okuafo Pa",
+          "Good farmer, hard work and enterprise",
+          "expand",
+          "retrench",
+          "foresight"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/3-wands.jpeg",
+        "sha256": "ab9895bbb0098731f5ca1a79f9d3fc263e7d88c1b9421ac7f800eeef6d3ee1f5"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Good farmer, hard work and enterprise",
+        "tarotMeaning": "Progress, expansion, foresight, overseas opportunities",
+        "fusedInterpretation": "Okuafo Pa's industrious spirit calls you to expand your territory. Plant seeds in distant soil, but beware of overreach—retrench when necessary."
+      }
+    },
+    {
+      "id": "four-wands",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "wands",
+        "name": "Four of Wands",
+        "number": 4,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Celebration, joy, harmony, relaxation, homecoming",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Me Ware Wo",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "I shall marry you, commitment and devotion",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Me Ware Wo's interlocking rings mark the culmination of effort. Celebrate this milestone—but guard against counterfeit achievements that ring hollow.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "four-wands",
+          "Four of Wands",
+          "wands",
+          "Me Ware Wo",
+          "culmination",
+          "counterfeit",
+          "celebration",
+          "commitment"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/4-wands.jpeg",
+        "sha256": "35dc73d27c5948620d4ee1c90c2292018d5a8e1f4b51153905920128ce6694cc"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "I shall marry you, commitment and devotion",
+        "tarotMeaning": "Celebration, joy, harmony, relaxation, homecoming",
+        "fusedInterpretation": "Me Ware Wo's interlocking rings mark the culmination of effort. Celebrate this milestone—but guard against counterfeit achievements that ring hollow."
+      }
+    },
+    {
+      "id": "five-wands",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "wands",
+        "name": "Five of Wands",
+        "number": 5,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Conflict, disagreements, competition, tension, diversity",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Pa Gya",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Strike fire, conflict and the spark of change",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Pa Gya's sparks fly as wands clash. Conflict ignites growth—or destruction. Call a ceasefire when the cost outweighs the cause.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "five-wands",
+          "Five of Wands",
+          "wands",
+          "Pa Gya",
+          "conflict",
+          "ceasefire",
+          "competition",
+          "transformation"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/5-wands.jpeg",
+        "sha256": "d0d84517fb59775351226d5fe1438e93aaabe172a14155e156c0eb68b949a58b"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Strike fire, conflict and the spark of change",
+        "tarotMeaning": "Conflict, disagreements, competition, tension, diversity",
+        "fusedInterpretation": "Pa Gya's sparks fly as wands clash. Conflict ignites growth—or destruction. Call a ceasefire when the cost outweighs the cause."
+      }
+    },
+    {
+      "id": "six-wands",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "wands",
+        "name": "Six of Wands",
+        "number": 6,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Success, public recognition, progress, self-confidence",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Kwatakye Atiko",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Hairstyle of a war captain, bravery and valor",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Kwatakye Atiko crowns the victor with a warrior's glory. Succeed with honor—but remember, today's champion may be tomorrow's runner-up.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "six-wands",
+          "Six of Wands",
+          "wands",
+          "Kwatakye Atiko",
+          "succeed",
+          "runner-up",
+          "valor",
+          "recognition"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/6-wands.jpeg",
+        "sha256": "2f5b86500df599e402f8f2fd7c956b67bb041ffccb115b6cfd3f42a2a418d097"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Hairstyle of a war captain, bravery and valor",
+        "tarotMeaning": "Success, public recognition, progress, self-confidence",
+        "fusedInterpretation": "Kwatakye Atiko crowns the victor with a warrior's glory. Succeed with honor—but remember, today's champion may be tomorrow's runner-up."
+      }
+    },
+    {
+      "id": "seven-wands",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "wands",
+        "name": "Seven of Wands",
+        "number": 7,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Challenge, competition, protection, perseverance",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Mframadan",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Wind-resistant house, fortitude and resilience",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Mframadan's fortified walls teach: defend what you've built, but know when to allow entry. Rigid boundaries protect—or isolate. Stand firm in wisdom.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "seven-wands",
+          "Seven of Wands",
+          "wands",
+          "Mframadan",
+          "defend",
+          "allow",
+          "resilience",
+          "conviction"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/7-wands.jpeg",
+        "sha256": "1b54a7306dd7fcbf140926564bf4a95c3e6f8998b2ae4c9028e3c10e72d61013"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Wind-resistant house, fortitude and resilience",
+        "tarotMeaning": "Challenge, competition, protection, perseverance",
+        "fusedInterpretation": "Mframadan's fortified walls teach: defend what you've built, but know when to allow entry. Rigid boundaries protect—or isolate. Stand firm in wisdom."
+      }
+    },
+    {
+      "id": "eight-wands",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "wands",
+        "name": "Eight of Wands",
+        "number": 8,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Movement, fast paced change, action, alignment, air travel",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Akoben",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "War horn, vigilance and call to action",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Akoben sounds the call—quickness is demanded. Messages fly, opportunities race past. Act with speed, but know when delay serves strategy.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "eight-wands",
+          "Eight of Wands",
+          "wands",
+          "Akoben",
+          "War horn, vigilance and call to action",
+          "quickness",
+          "delay",
+          "momentum"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/8-wands.jpeg",
+        "sha256": "fa007d7d6481ba9eba302f3d96fa1751ef4b8be7e93763e8d2493aec6d6244d9"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "War horn, vigilance and call to action",
+        "tarotMeaning": "Movement, fast paced change, action, alignment, air travel",
+        "fusedInterpretation": "Akoben sounds the call—quickness is demanded. Messages fly, opportunities race past. Act with speed, but know when delay serves strategy."
+      }
+    },
+    {
+      "id": "nine-wands",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "wands",
+        "name": "Nine of Wands",
+        "number": 9,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Resilience, courage, persistence, test of faith, boundaries",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Aya",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Fern, endurance and defiance against adversity",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Aya's fern stands wounded but unbowed. The warrior persists—yet knows when realignment serves better than stubborn resistance.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "nine-wands",
+          "Nine of Wands",
+          "wands",
+          "Aya",
+          "wounded warrior",
+          "realignment",
+          "endurance",
+          "persistence"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/9-wands.jpeg",
+        "sha256": "a0d47745175f68d8c746b5ada6ecc5532f93b25cdff87d94514a23d3896d6dc7"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Fern, endurance and defiance against adversity",
+        "tarotMeaning": "Resilience, courage, persistence, test of faith, boundaries",
+        "fusedInterpretation": "Aya's fern stands wounded but unbowed. The warrior persists—yet knows when realignment serves better than stubborn resistance."
+      }
+    },
+    {
+      "id": "ten-wands",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "wands",
+        "name": "Ten of Wands",
+        "number": 10,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Burden, extra responsibility, hard work, completion",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Ani Bere",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Seriousness, the weight of grave matters",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Ani Bere's grave pattern marks the crushing load. Can you incapacitate oppression, or will you succumb to its weight? Know when to set burdens down.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "ten-wands",
+          "Ten of Wands",
+          "wands",
+          "Ani Bere",
+          "incapacitate",
+          "succumb",
+          "burden",
+          "responsibility"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/10-wands.jpeg",
+        "sha256": "49d9821a551393f9e1d94b6ba4b5a472391005ffe76d7c9d95533ab1a03490f0"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Seriousness, the weight of grave matters",
+        "tarotMeaning": "Burden, extra responsibility, hard work, completion",
+        "fusedInterpretation": "Ani Bere's grave pattern marks the crushing load. Can you incapacitate oppression, or will you succumb to its weight? Know when to set burdens down."
+      }
+    },
+    {
+      "id": "boy-wands",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "wands",
+        "name": "Boy of Wands",
+        "number": "Boy",
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Exploration, excitement, freedom, new ideas",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Pempamsie",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Sew in readiness, preparedness and steadfastness",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Boy carries Pempamsie's vital spark, ready for adventure. His enthusiasm is infectious—but without direction becomes aimless wandering.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "boy-wands",
+          "Boy of Wands",
+          "Boy",
+          "wands",
+          "Pempamsie",
+          "vital",
+          "directionless",
+          "enthusiasm"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/boy-wands.jpeg",
+        "sha256": "b985b9cecf42790233528a02540420753b87fefcfbcb1ee5104e7245e847bbaf"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Sew in readiness, preparedness and steadfastness",
+        "tarotMeaning": "Exploration, excitement, freedom, new ideas",
+        "fusedInterpretation": "The Boy carries Pempamsie's vital spark, ready for adventure. His enthusiasm is infectious—but without direction becomes aimless wandering."
+      }
+    },
+    {
+      "id": "girl-wands",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "wands",
+        "name": "Girl of Wands",
+        "number": "Girl",
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Energy, passion, adventure, impulsiveness",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Dame-Dame",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Board game, intelligence and strategic play",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Girl plays Dame-Dame's strategic game with charming confidence. Her moves captivate—but capricious whims can scatter focus. Channel this fire wisely.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "girl-wands",
+          "Girl of Wands",
+          "Girl",
+          "wands",
+          "Dame-Dame",
+          "charming",
+          "capricious",
+          "strategy"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/girl-wands.jpeg",
+        "sha256": "ed0d72adacaa05167b07a0bc12fbd2c1b6e64f79c73942ccf98a109104849b71"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Board game, intelligence and strategic play",
+        "tarotMeaning": "Energy, passion, adventure, impulsiveness",
+        "fusedInterpretation": "The Girl plays Dame-Dame's strategic game with charming confidence. Her moves captivate—but capricious whims can scatter focus. Channel this fire wisely."
+      }
+    },
+    {
+      "id": "woman-wands",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "wands",
+        "name": "Woman of Wands",
+        "number": "Woman",
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Courage, confidence, independence, social butterfly, determination",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Nyansapo",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Wisdom knot, patience and ingenuity",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Woman wields Nyansapo's quintessential wisdom-fire. Her flame illuminates—but unchecked becomes toxic heat that scorches all it touches.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "woman-wands",
+          "Woman of Wands",
+          "Woman",
+          "wands",
+          "Nyansapo",
+          "Wisdom knot, patience and ingenuity",
+          "quintessential",
+          "toxic"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/woman-wands.jpeg",
+        "sha256": "562aeb53a69990e81b2f8323605833aebbb2321d4cd1ed887949bf17464ec785"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Wisdom knot, patience and ingenuity",
+        "tarotMeaning": "Courage, confidence, independence, social butterfly, determination",
+        "fusedInterpretation": "The Woman wields Nyansapo's quintessential wisdom-fire. Her flame illuminates—but unchecked becomes toxic heat that scorches all it touches."
+      }
+    },
+    {
+      "id": "man-wands",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "wands",
+        "name": "Man of Wands",
+        "number": "Man",
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Natural-born leader, vision, entrepreneur, honour",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Nea Ope Se Obedi Hene",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "He who wants to be king, leadership and service",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Man commands with Nea Ope Se Obedi Hene's royal authority. A superlative leader—or one whose ambition suffocates all beneath him. Power demands responsibility.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "man-wands",
+          "Man of Wands",
+          "Man",
+          "wands",
+          "Nea Ope Se Obedi Hene",
+          "superlative",
+          "suffocation",
+          "leadership"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/man-wands.jpeg",
+        "sha256": "17887fd2147eb3fe6388d7636e00e188f9e7ff887c1712b87d6801d8d16e24bd"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "He who wants to be king, leadership and service",
+        "tarotMeaning": "Natural-born leader, vision, entrepreneur, honour",
+        "fusedInterpretation": "The Man commands with Nea Ope Se Obedi Hene's royal authority. A superlative leader—or one whose ambition suffocates all beneath him. Power demands responsibility."
+      }
+    },
+    {
+      "id": "ace-cups",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "cups",
+        "name": "Ace of Cups",
+        "number": 1,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Love, new relationships, compassion, creativity",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Mpatapo",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Knot of reconciliation, peacemaking and unity",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Ace overflows with Mpatapo's reconciling waters. A new wellspring of collective love emerges—the self and the whole become one in this chalice of emotional beginning.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "ace-cups",
+          "Ace of Cups",
+          "cups",
+          "Mpatapo",
+          "love",
+          "collective",
+          "unity",
+          "emotional beginning"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/ace-cups.jpeg",
+        "sha256": "0071d7e7becac7c5bda79de1813558490393c02c3fa3f73518f410d4ea227806"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Knot of reconciliation, peacemaking and unity",
+        "tarotMeaning": "Love, new relationships, compassion, creativity",
+        "fusedInterpretation": "The Ace overflows with Mpatapo's reconciling waters. A new wellspring of collective love emerges—the self and the whole become one in this chalice of emotional beginning."
+      }
+    },
+    {
+      "id": "two-cups",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "cups",
+        "name": "Two of Cups",
+        "number": 2,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Unified love, partnership, mutual attraction",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Akoka Sun",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "The joining of two souls, unity and combination",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Two cups meet in Akoka Sun's union. The power to combine or repel rests in this moment—choose connection and hearts align across all dimensions.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "two-cups",
+          "Two of Cups",
+          "cups",
+          "Akoka Sun",
+          "partnership",
+          "combination",
+          "unity",
+          "attraction"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/2-cups.jpeg",
+        "sha256": "589ae318f3b41ab46f8bc88f2656481afb52d34ab054624feca707402ab7ed68"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "The joining of two souls, unity and combination",
+        "tarotMeaning": "Unified love, partnership, mutual attraction",
+        "fusedInterpretation": "Two cups meet in Akoka Sun's union. The power to combine or repel rests in this moment—choose connection and hearts align across all dimensions."
+      }
+    },
+    {
+      "id": "three-cups",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "cups",
+        "name": "Three of Cups",
+        "number": 3,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Celebration, friendship, creativity, collaborations",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Dono",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "The talking drum, praise, goodwill, and rhythm of life",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Three cups raise to Dono's celebratory rhythm. The bacchanal of friendship flows freely—joy multiplies when shared. Dance to the drumbeat of connection.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "three-cups",
+          "Three of Cups",
+          "cups",
+          "Dono",
+          "celebration",
+          "friendship",
+          "bacchanal",
+          "joy"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/3-cups.jpeg",
+        "sha256": "e30a74463fed5d9e7ca6914fecbe427467a790f6b4165a2295395211da256d25"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "The talking drum, praise, goodwill, and rhythm of life",
+        "tarotMeaning": "Celebration, friendship, creativity, collaborations",
+        "fusedInterpretation": "Three cups raise to Dono's celebratory rhythm. The bacchanal of friendship flows freely—joy multiplies when shared. Dance to the drumbeat of connection."
+      }
+    },
+    {
+      "id": "four-cups",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "cups",
+        "name": "Four of Cups",
+        "number": 4,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Meditation, contemplation, apathy, reevaluation",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Menso Wo Kenten",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "I am not carrying your basket, self-reliance taken too far",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Four cups sit before you in Menso Wo Kenten's shadow. Complacency and narcissism blind you to offered blessings. Turn your gaze outward—the universe extends its hand.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "four-cups",
+          "Four of Cups",
+          "cups",
+          "Menso Wo Kenten",
+          "complacency",
+          "narcissism",
+          "apathy",
+          "introspection"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/4-cups.jpeg",
+        "sha256": "e0bf96f686dfeda64a2aa706b65ffc7ebb38077ffd6881f54eb51836408eeb46"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "I am not carrying your basket, self-reliance taken too far",
+        "tarotMeaning": "Meditation, contemplation, apathy, reevaluation",
+        "fusedInterpretation": "Four cups sit before you in Menso Wo Kenten's shadow. Complacency and narcissism blind you to offered blessings. Turn your gaze outward—the universe extends its hand."
+      }
+    },
+    {
+      "id": "five-cups",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "cups",
+        "name": "Five of Cups",
+        "number": 5,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Regret, failure, disappointment, pessimism",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Mmere Dane",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Time changes, fortune is cyclical",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Three cups have spilled in Mmere Dane's turning wheel. Regret and self-pity cloud vision, yet two cups remain behind you. Time transforms all sorrow—turn around.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "five-cups",
+          "Five of Cups",
+          "cups",
+          "Mmere Dane",
+          "Time changes, fortune is cyclical",
+          "regret",
+          "selfpity",
+          "loss"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/5-cups.jpeg",
+        "sha256": "0956601cbbc8a107b03c0b14e87257d5d4fa67d9b3aaeaec593fe3778da1e737"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Time changes, fortune is cyclical",
+        "tarotMeaning": "Regret, failure, disappointment, pessimism",
+        "fusedInterpretation": "Three cups have spilled in Mmere Dane's turning wheel. Regret and self-pity cloud vision, yet two cups remain behind you. Time transforms all sorrow—turn around."
+      }
+    },
+    {
+      "id": "six-cups",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "cups",
+        "name": "Six of Cups",
+        "number": 6,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Revisiting the past, childhood memories, innocence, joy",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Yebehyia Bio",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "We shall meet again, reunion and soulmate connection",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Six cups bloom with Yebehyia Bio's promise of reunion. Soulmate meets nemesis in the dance of karmic return. The past offers gifts—and lessons—when embraced with wisdom.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "six-cups",
+          "Six of Cups",
+          "cups",
+          "Yebehyia Bio",
+          "soulmate",
+          "reunion",
+          "nemesis",
+          "karmic return"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/6-cups.jpeg",
+        "sha256": "8bb87563869e8d5704c2c5b014f22f3d343583b61e0d3d3d932bb99094aa32fb"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "We shall meet again, reunion and soulmate connection",
+        "tarotMeaning": "Revisiting the past, childhood memories, innocence, joy",
+        "fusedInterpretation": "Six cups bloom with Yebehyia Bio's promise of reunion. Soulmate meets nemesis in the dance of karmic return. The past offers gifts—and lessons—when embraced with wisdom."
+      }
+    },
+    {
+      "id": "seven-cups",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "cups",
+        "name": "Seven of Cups",
+        "number": 7,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Opportunities, choices, wishful thinking, illusion",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Tuo Ne Akofena",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Gun and sword, the power of choice in conflict",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Seven cups shimmer with Tuo Ne Akofena's crossed weapons of choice. Every decision has consequences—illusion and opportunity intertwine. Choose with both wisdom and courage.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "seven-cups",
+          "Seven of Cups",
+          "cups",
+          "Tuo Ne Akofena",
+          "choices",
+          "consequences",
+          "illusion",
+          "discernment"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/7-cups.jpeg",
+        "sha256": "83862fe8ad93a4e63f80c641bddc2e7f471f763c7b7778fcfc42df47cb4608ba"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Gun and sword, the power of choice in conflict",
+        "tarotMeaning": "Opportunities, choices, wishful thinking, illusion",
+        "fusedInterpretation": "Seven cups shimmer with Tuo Ne Akofena's crossed weapons of choice. Every decision has consequences—illusion and opportunity intertwine. Choose with both wisdom and courage."
+      }
+    },
+    {
+      "id": "eight-cups",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "cups",
+        "name": "Eight of Cups",
+        "number": 8,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Disappointment, abandonment, withdrawal, escapism",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Wawa Aba",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Seed of the wawa tree, hardiness through departure",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Eight cups stand complete, yet Wawa Aba's seed calls you to depart. What seemed fulfilling no longer satisfies—abandon the familiar to find what truly nourishes.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "eight-cups",
+          "Eight of Cups",
+          "cups",
+          "Wawa Aba",
+          "departure",
+          "abandon",
+          "seeking",
+          "courage"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/8-cups.jpeg",
+        "sha256": "b4e7fbf90aebbf45c4802220dd0305db16c007f511ba31985425fcfe08a5f462"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Seed of the wawa tree, hardiness through departure",
+        "tarotMeaning": "Disappointment, abandonment, withdrawal, escapism",
+        "fusedInterpretation": "Eight cups stand complete, yet Wawa Aba's seed calls you to depart. What seemed fulfilling no longer satisfies—abandon the familiar to find what truly nourishes."
+      }
+    },
+    {
+      "id": "nine-cups",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "cups",
+        "name": "Nine of Cups",
+        "number": 9,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Contentment, satisfaction, gratitude, wish fulfilled",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Kintinkantan",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Puffed up pride, arrogance mixed with accomplishment",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Nine cups arc with Kintinkantan's interlocking pride. Wishes fulfilled bring reputation—but guard against showoff tendencies. True satisfaction needs no audience.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "nine-cups",
+          "Nine of Cups",
+          "cups",
+          "Kintinkantan",
+          "reputable",
+          "showoff",
+          "satisfaction",
+          "pride"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/9-cups.jpeg",
+        "sha256": "e0ecdd575f68a236fc2c2ab9bdead5cbb1375bdc2005d4300765606cff92636d"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Puffed up pride, arrogance mixed with accomplishment",
+        "tarotMeaning": "Contentment, satisfaction, gratitude, wish fulfilled",
+        "fusedInterpretation": "Nine cups arc with Kintinkantan's interlocking pride. Wishes fulfilled bring reputation—but guard against showoff tendencies. True satisfaction needs no audience."
+      }
+    },
+    {
+      "id": "ten-cups",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "cups",
+        "name": "Ten of Cups",
+        "number": 10,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Divine love, blissful relationships, harmony, alignment",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Bese Saka",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Sack of cola nuts, abundance, affluence, and unity",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Ten cups overflow with Bese Saka's abundant prosperity. Emotional fulfillment reaches its zenith—but beware indulgence. True happiness is shared, not hoarded.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "ten-cups",
+          "Ten of Cups",
+          "cups",
+          "Bese Saka",
+          "prosperity",
+          "indulgence",
+          "abundance",
+          "fulfillment"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/10-cups.jpeg",
+        "sha256": "a2f0fdeb714f3b45ee391556a95b3ec82d03e34902130d131e145f867996f88a"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Sack of cola nuts, abundance, affluence, and unity",
+        "tarotMeaning": "Divine love, blissful relationships, harmony, alignment",
+        "fusedInterpretation": "Ten cups overflow with Bese Saka's abundant prosperity. Emotional fulfillment reaches its zenith—but beware indulgence. True happiness is shared, not hoarded."
+      }
+    },
+    {
+      "id": "boy-cups",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "cups",
+        "name": "Boy of Cups",
+        "number": "Boy",
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Creative opportunities, curiosity, possibility",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Agyinduwura",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Symbol of faithfulness and devoted service",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Boy gazes into the cup with Agyinduwura's devoted heart. Emotional innocence can become devotion or naivety—discern between those who inspire and those who use.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "boy-cups",
+          "Boy of Cups",
+          "Boy",
+          "cups",
+          "Agyinduwura",
+          "devotion",
+          "user",
+          "innocence"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/boy-cups.jpeg",
+        "sha256": "19aa0e0235bf3aca40d9b531333989547448c5251b0195adc06d3744c7e0054e"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Symbol of faithfulness and devoted service",
+        "tarotMeaning": "Creative opportunities, curiosity, possibility",
+        "fusedInterpretation": "The Boy gazes into the cup with Agyinduwura's devoted heart. Emotional innocence can become devotion or naivety—discern between those who inspire and those who use."
+      }
+    },
+    {
+      "id": "girl-cups",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "cups",
+        "name": "Girl of Cups",
+        "number": "Girl",
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Creativity, romance, charm, imagination, beauty",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Fafanto",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "The butterfly, gentleness, honesty, and fragility",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Girl carries the cup with Fafanto's delicate grace. A confidant who keeps secrets—or a gossip who spreads them. Beauty can mask both loyalty and betrayal.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "girl-cups",
+          "Girl of Cups",
+          "Girl",
+          "cups",
+          "Fafanto",
+          "confidant",
+          "gossip",
+          "charm"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/girl-cups.jpeg",
+        "sha256": "7a0786881c53192b386736102c50afc5400f1adcb5dd303b0dd7aa3bad5c6114"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "The butterfly, gentleness, honesty, and fragility",
+        "tarotMeaning": "Creativity, romance, charm, imagination, beauty",
+        "fusedInterpretation": "The Girl carries the cup with Fafanto's delicate grace. A confidant who keeps secrets—or a gossip who spreads them. Beauty can mask both loyalty and betrayal."
+      }
+    },
+    {
+      "id": "woman-cups",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "cups",
+        "name": "Woman of Cups",
+        "number": "Woman",
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Compassion, calm, comfort, intuition",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Osram Ne Nsoromma",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Moon and star, love, faithfulness, and feminine bond",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Woman holds Osram Ne Nsoromma's celestial chalice. As matriarch she nurtures—but beware the shadow of the evil stepmother. Love and control wear similar faces.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "woman-cups",
+          "Woman of Cups",
+          "Woman",
+          "cups",
+          "Osram Ne Nsoromma",
+          "Compassion, calm, comfort, intuition",
+          "matriarch",
+          "evil stepmother"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/woman-cups.jpeg",
+        "sha256": "6e67e194f3fe71701bcbc49b79e807692c61418d69debe372b4d7775ba666907"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Moon and star, love, faithfulness, and feminine bond",
+        "tarotMeaning": "Compassion, calm, comfort, intuition",
+        "fusedInterpretation": "The Woman holds Osram Ne Nsoromma's celestial chalice. As matriarch she nurtures—but beware the shadow of the evil stepmother. Love and control wear similar faces."
+      }
+    },
+    {
+      "id": "man-cups",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "cups",
+        "name": "Man of Cups",
+        "number": "Man",
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Emotionally balanced, compassionate, diplomatic",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Kete Pa",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Good mat, good character and hospitality",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Man holds court with Kete Pa's woven wisdom. A patriarch who provides shelter—or a charlatan who weaves deception. Emotional mastery can heal or manipulate.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "man-cups",
+          "Man of Cups",
+          "Man",
+          "cups",
+          "Kete Pa",
+          "patriarch",
+          "charlatan",
+          "diplomacy"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/man-cups.jpeg",
+        "sha256": "02aab039ca3cfc9ccaa861c2bd71c31458f0e7a1c7421bf8dc7e18f9f303cc89"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Good mat, good character and hospitality",
+        "tarotMeaning": "Emotionally balanced, compassionate, diplomatic",
+        "fusedInterpretation": "The Man holds court with Kete Pa's woven wisdom. A patriarch who provides shelter—or a charlatan who weaves deception. Emotional mastery can heal or manipulate."
+      }
+    },
+    {
+      "id": "ace-swords",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "swords",
+        "name": "Ace of Swords",
+        "number": 1,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Breakthroughs, new ideas, mental clarity, success",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Nea Onnim No Sua A, Ohu",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "He who does not know can know from learning",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Ace rises with Nea Onnim's promise of truth through knowledge. Cut through mirage and illusion—the sword of understanding awaits those who seek.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "ace-swords",
+          "Ace of Swords",
+          "swords",
+          "Nea Onnim No Sua A, Ohu",
+          "truth",
+          "mirage",
+          "clarity",
+          "breakthrough"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/ace-swords.jpeg",
+        "sha256": "b5667272436c6bc1bdcb8b45c8041eaa9347106d4c433c2a27c5c378cdeb25e8"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "He who does not know can know from learning",
+        "tarotMeaning": "Breakthroughs, new ideas, mental clarity, success",
+        "fusedInterpretation": "The Ace rises with Nea Onnim's promise of truth through knowledge. Cut through mirage and illusion—the sword of understanding awaits those who seek."
+      }
+    },
+    {
+      "id": "two-swords",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "swords",
+        "name": "Two of Swords",
+        "number": 2,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Difficult decisions, weighing options, stalemate, denial",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Mrammuo",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Crossed swords, the balance of justice",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Two swords cross in Mrammuo's square of decision. Remain ambiguous at your peril—or choose decisively and face the consequences. Balance demands resolution.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "two-swords",
+          "Two of Swords",
+          "swords",
+          "Mrammuo",
+          "Crossed swords, the balance of justice",
+          "ambiguous",
+          "decided",
+          "balance"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/2-swords.jpeg",
+        "sha256": "acedc7299aee7d6c6621a1c504fbb61a2892bcf69cc2ef2dafeb24ada040de25"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Crossed swords, the balance of justice",
+        "tarotMeaning": "Difficult decisions, weighing options, stalemate, denial",
+        "fusedInterpretation": "Two swords cross in Mrammuo's square of decision. Remain ambiguous at your peril—or choose decisively and face the consequences. Balance demands resolution."
+      }
+    },
+    {
+      "id": "three-swords",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "swords",
+        "name": "Three of Swords",
+        "number": 3,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Heartbreak, emotional pain, sorrow, grief, hurt",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Odo Nnyew Fie Kwan",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Love never loses its way home",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The sword pierces Odo Nnyew's heart of love. Despair and derision follow betrayal—yet love's path home remains. Even broken hearts can find their way.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "three-swords",
+          "Three of Swords",
+          "swords",
+          "Odo Nnyew Fie Kwan",
+          "Love never loses its way home",
+          "despair",
+          "derision",
+          "heartbreak"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/3-swords.jpeg",
+        "sha256": "2651da30669a9676a6bc72b11fa9e44a8d3af44e0873fdc7ceec5588e8536551"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Love never loses its way home",
+        "tarotMeaning": "Heartbreak, emotional pain, sorrow, grief, hurt",
+        "fusedInterpretation": "The sword pierces Odo Nnyew's heart of love. Despair and derision follow betrayal—yet love's path home remains. Even broken hearts can find their way."
+      }
+    },
+    {
+      "id": "four-swords",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "swords",
+        "name": "Four of Swords",
+        "number": 4,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Rest, relaxation, meditation, contemplation, recuperation",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Akoma",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "The heart, patience and endurance",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Akoma's heart finds respite in stillness. After battle, rest restores—but beware rigor mortis of the soul. Know when recovery becomes avoidance.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "four-swords",
+          "Four of Swords",
+          "swords",
+          "Akoma",
+          "The heart, patience and endurance",
+          "respite",
+          "rigor",
+          "meditation"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/4-swords.jpeg",
+        "sha256": "aa331aabad17e7c59b61e7a8ace78d6f26c3fdc4d4feae34636c4b6bd6a43fcb"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "The heart, patience and endurance",
+        "tarotMeaning": "Rest, relaxation, meditation, contemplation, recuperation",
+        "fusedInterpretation": "Akoma's heart finds respite in stillness. After battle, rest restores—but beware rigor mortis of the soul. Know when recovery becomes avoidance."
+      }
+    },
+    {
+      "id": "five-swords",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "swords",
+        "name": "Five of Swords",
+        "number": 5,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Conflict, disagreements, competition, defeat, winning at all costs",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Tumi Te Se Kosua",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Power is like an egg, fragile authority",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Tumi Te Se Kosua warns: power shatters easily. The recalcitrant refuse to yield—but the realistic know when victory costs too much. Choose your battles.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "five-swords",
+          "Five of Swords",
+          "swords",
+          "Tumi Te Se Kosua",
+          "Power is like an egg, fragile authority",
+          "recalcitrant",
+          "realistic",
+          "conflict"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/5-swords.jpeg",
+        "sha256": "0c1735ba34f506d14b5d84d59c7b17ce26fff8388f7735a0eaf92b60b4b85c61"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Power is like an egg, fragile authority",
+        "tarotMeaning": "Conflict, disagreements, competition, defeat, winning at all costs",
+        "fusedInterpretation": "Tumi Te Se Kosua warns: power shatters easily. The recalcitrant refuse to yield—but the realistic know when victory costs too much. Choose your battles."
+      }
+    },
+    {
+      "id": "six-swords",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "swords",
+        "name": "Six of Swords",
+        "number": 6,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Transition, change, rite of passage, releasing baggage",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Tabono",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Oar, strength and perseverance",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Tabono's oar guides you through troubled waters. Delivery to safer shores awaits—but running the gauntlet of transition demands courage and persistence.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "six-swords",
+          "Six of Swords",
+          "swords",
+          "Tabono",
+          "Oar, strength and perseverance",
+          "delivery",
+          "gauntlet",
+          "transition"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/6-swords.jpeg",
+        "sha256": "3e49b6a84f29da5ffbfe1c384aaf0ad4de4c0d18d46ae110a41b1f78f48ade06"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Oar, strength and perseverance",
+        "tarotMeaning": "Transition, change, rite of passage, releasing baggage",
+        "fusedInterpretation": "Tabono's oar guides you through troubled waters. Delivery to safer shores awaits—but running the gauntlet of transition demands courage and persistence."
+      }
+    },
+    {
+      "id": "seven-swords",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "swords",
+        "name": "Seven of Swords",
+        "number": 7,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Betrayal, deception, getting away with something, acting strategically",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Kramo Bone",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Bad Muslim, hypocrisy and deceit",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Kramo Bone's knotted deceit tangles truth with lies. Cunning may serve survival—but trickery corrodes the soul. Choose your strategies wisely.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "seven-swords",
+          "Seven of Swords",
+          "swords",
+          "Kramo Bone",
+          "Bad Muslim, hypocrisy and deceit",
+          "deceit",
+          "cunning",
+          "strategy"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/7-swords.jpeg",
+        "sha256": "06d19eb963db78f87bfc84c3f458643ef97c0f38f4f8a7c440a6d7a387cf7977"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Bad Muslim, hypocrisy and deceit",
+        "tarotMeaning": "Betrayal, deception, getting away with something, acting strategically",
+        "fusedInterpretation": "Kramo Bone's knotted deceit tangles truth with lies. Cunning may serve survival—but trickery corrodes the soul. Choose your strategies wisely."
+      }
+    },
+    {
+      "id": "eight-swords",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "swords",
+        "name": "Eight of Swords",
+        "number": 8,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Negative thoughts, self-imposed restriction, imprisonment, victim mentality",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Epa",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Handcuffs, law and slavery",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Epa's interlocking bonds immobilize the mind. Are you truly trapped, or merely transient in this cage? The chains may be of your own making.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "eight-swords",
+          "Eight of Swords",
+          "swords",
+          "Epa",
+          "Handcuffs, law and slavery",
+          "immobilized",
+          "transient",
+          "restriction"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/8-swords.jpeg",
+        "sha256": "ad692704c536faf1e3eb0fe35cfd8dc76b0ac2f416bb92f5a9c11ba5c0602488"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Handcuffs, law and slavery",
+        "tarotMeaning": "Negative thoughts, self-imposed restriction, imprisonment, victim mentality",
+        "fusedInterpretation": "Epa's interlocking bonds immobilize the mind. Are you truly trapped, or merely transient in this cage? The chains may be of your own making."
+      }
+    },
+    {
+      "id": "nine-swords",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "swords",
+        "name": "Nine of Swords",
+        "number": 9,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Anxiety, worry, fear, depression, nightmares",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Denkyem",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Crocodile, adaptability and survival",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Denkyem's crocodile lurks in nightmare waters. Terror stalks the sleepless mind—but the resolute find strength even in darkness. Face the shadows.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "nine-swords",
+          "Nine of Swords",
+          "swords",
+          "Denkyem",
+          "Crocodile, adaptability and survival",
+          "terrify",
+          "resolute",
+          "anxiety"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/9-swords.jpeg",
+        "sha256": "fc2bd0fbcbd2a159dc1c8d732092fc84530cf3f1f67f4932504f4d0ef5ac4f61"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Crocodile, adaptability and survival",
+        "tarotMeaning": "Anxiety, worry, fear, depression, nightmares",
+        "fusedInterpretation": "Denkyem's crocodile lurks in nightmare waters. Terror stalks the sleepless mind—but the resolute find strength even in darkness. Face the shadows."
+      }
+    },
+    {
+      "id": "ten-swords",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "swords",
+        "name": "Ten of Swords",
+        "number": 10,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Painful endings, deep wounds, betrayal, loss, crisis",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Okodee Mmowere",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Eagle's talons, bravery and strength",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Okodee Mmowere's talons eviscerate—the final blow. Yet even in complete destruction, choose to end humanely. From ashes, the eagle rises again.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "ten-swords",
+          "Ten of Swords",
+          "swords",
+          "Okodee Mmowere",
+          "Eagle's talons, bravery and strength",
+          "eviscerate",
+          "humanely",
+          "ending"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/10-swords.jpeg",
+        "sha256": "a3a22cfa8094758dda4223d8190f40129659a27e7a1b382c773ba9e860d2fe1e"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Eagle's talons, bravery and strength",
+        "tarotMeaning": "Painful endings, deep wounds, betrayal, loss, crisis",
+        "fusedInterpretation": "Okodee Mmowere's talons eviscerate—the final blow. Yet even in complete destruction, choose to end humanely. From ashes, the eagle rises again."
+      }
+    },
+    {
+      "id": "boy-swords",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "swords",
+        "name": "Boy of Swords",
+        "number": "Boy",
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "New ideas, curiosity, thirst for knowledge, new ways of communicating",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Akofena",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Sword of war, courage and valor",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Boy brandishes Akofena with fierce conviction. Quick-minded and sharp-tongued—but provocation without wisdom invites conflict. Channel this edge wisely.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "boy-swords",
+          "Boy of Swords",
+          "Boy",
+          "swords",
+          "Akofena",
+          "Sword of war, courage and valor",
+          "conviction",
+          "provocation"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/boy-swords.jpeg",
+        "sha256": "651fdc87aa2f2051934c4622c1fcced7068f999d386a61a16327e56fc704d4cd"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Sword of war, courage and valor",
+        "tarotMeaning": "New ideas, curiosity, thirst for knowledge, new ways of communicating",
+        "fusedInterpretation": "The Boy brandishes Akofena with fierce conviction. Quick-minded and sharp-tongued—but provocation without wisdom invites conflict. Channel this edge wisely."
+      }
+    },
+    {
+      "id": "girl-swords",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "swords",
+        "name": "Girl of Swords",
+        "number": "Girl",
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Ambitious, action-oriented, driven to succeed, fast-thinking",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Hwemudua",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Measuring stick, excellence and quality control",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Girl wields Hwemudua's measuring blade—informative and precise. But beware the stalker's obsession with perfection. Knowledge serves, not controls.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "girl-swords",
+          "Girl of Swords",
+          "Girl",
+          "swords",
+          "Hwemudua",
+          "informative",
+          "stalker",
+          "precision"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/girl-swords.jpeg",
+        "sha256": "15ea5f3bb4bc4eef9731376b534de424392654bd2704f729cf636fa5ee767491"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Measuring stick, excellence and quality control",
+        "tarotMeaning": "Ambitious, action-oriented, driven to succeed, fast-thinking",
+        "fusedInterpretation": "The Girl wields Hwemudua's measuring blade—informative and precise. But beware the stalker's obsession with perfection. Knowledge serves, not controls."
+      }
+    },
+    {
+      "id": "woman-swords",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "swords",
+        "name": "Woman of Swords",
+        "number": "Woman",
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Independent, unbiased judgement, clear boundaries, direct communication",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Fawohodie",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Independence and freedom",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Woman wields Fawohodie's blade of pristine independence. Her clarity cuts through illusion—but merciless judgment severs connection. Balance truth with compassion.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "woman-swords",
+          "Woman of Swords",
+          "Woman",
+          "swords",
+          "Fawohodie",
+          "Independence and freedom",
+          "pristine",
+          "merciless"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/woman-swords.jpeg",
+        "sha256": "844fc9f07eba556db546e40e905bcf43d1863aa68a5b5b94ecc2b8f1c2463777"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Independence and freedom",
+        "tarotMeaning": "Independent, unbiased judgement, clear boundaries, direct communication",
+        "fusedInterpretation": "The Woman wields Fawohodie's blade of pristine independence. Her clarity cuts through illusion—but merciless judgment severs connection. Balance truth with compassion."
+      }
+    },
+    {
+      "id": "man-swords",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "swords",
+        "name": "Man of Swords",
+        "number": "Man",
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Mental clarity, intellectual power, authority, truth",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Mate Masie",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "What I hear I keep, wisdom and prudence",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Man wields Mate Masie's blade of integrity—he listens before judging. But beware the insidious edge of cold logic without compassion.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "man-swords",
+          "Man of Swords",
+          "Man",
+          "swords",
+          "Mate Masie",
+          "What I hear I keep, wisdom and prudence",
+          "integrity",
+          "insidious"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/man-swords.jpeg",
+        "sha256": "80c4be11e3451f4912ec65ea07a25628989e99c834830c6f95e1c32802c68ef8"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "What I hear I keep, wisdom and prudence",
+        "tarotMeaning": "Mental clarity, intellectual power, authority, truth",
+        "fusedInterpretation": "The Man wields Mate Masie's blade of integrity—he listens before judging. But beware the insidious edge of cold logic without compassion."
+      }
+    },
+    {
+      "id": "ace-pentacles",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "pentacles",
+        "name": "Ace of Pentacles",
+        "number": 1,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "New financial opportunity, manifestation, abundance",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Obohemmaa",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Queen of gems, purity and royalty",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Ace emerges bearing Obohemmaa's promise of true value. New material opportunity presents itself—but is it an asset or liability? Discern wisely.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "ace-pentacles",
+          "Ace of Pentacles",
+          "pentacles",
+          "Obohemmaa",
+          "Queen of gems, purity and royalty",
+          "value",
+          "liability",
+          "opportunity"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/ace-pentacles.jpeg",
+        "sha256": "2f63bdbde3c0e6cf1015d0f6ec55aee9a58b0a2c99baba6a62550544446dcf95"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Queen of gems, purity and royalty",
+        "tarotMeaning": "New financial opportunity, manifestation, abundance",
+        "fusedInterpretation": "The Ace emerges bearing Obohemmaa's promise of true value. New material opportunity presents itself—but is it an asset or liability? Discern wisely."
+      }
+    },
+    {
+      "id": "two-pentacles",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "pentacles",
+        "name": "Two of Pentacles",
+        "number": 2,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Multiple priorities, time management, prioritization, adaptability",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Nkyinkyi",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Twisting, initiative and dynamism",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Two pentacles dance in Nkyinkyi's twisted path. Are you efficient in your juggling—or is it becoming a shitshow? Find rhythm or drown in chaos.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "two-pentacles",
+          "Two of Pentacles",
+          "pentacles",
+          "Nkyinkyi",
+          "Twisting, initiative and dynamism",
+          "efficient",
+          "shitshow",
+          "balance"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/2-pentacles.jpeg",
+        "sha256": "d5f26c52737efe9c8eb2238a8534d31df941e92afea8c83ff0338521d4d7e4d6"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Twisting, initiative and dynamism",
+        "tarotMeaning": "Multiple priorities, time management, prioritization, adaptability",
+        "fusedInterpretation": "Two pentacles dance in Nkyinkyi's twisted path. Are you efficient in your juggling—or is it becoming a shitshow? Find rhythm or drown in chaos."
+      }
+    },
+    {
+      "id": "three-pentacles",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "pentacles",
+        "name": "Three of Pentacles",
+        "number": 3,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Teamwork, collaboration, learning, implementation",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Boa Me Ne Me Mmoa Wo",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Help me and let me help you, cooperation",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Three pentacles rise through Boa Me Ne Me Mmoa Wo's exchange. True collaboration enriches all—but beware usury disguised as partnership.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "three-pentacles",
+          "Three of Pentacles",
+          "pentacles",
+          "Boa Me Ne Me Mmoa Wo",
+          "collaboration",
+          "usury",
+          "teamwork",
+          "skill"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/3-pentacles.jpeg",
+        "sha256": "bc924475c83062db67243f0e872d00b66725a820ab66b0f4943be0ece5b45f68"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Help me and let me help you, cooperation",
+        "tarotMeaning": "Teamwork, collaboration, learning, implementation",
+        "fusedInterpretation": "Three pentacles rise through Boa Me Ne Me Mmoa Wo's exchange. True collaboration enriches all—but beware usury disguised as partnership."
+      }
+    },
+    {
+      "id": "four-pentacles",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "pentacles",
+        "name": "Four of Pentacles",
+        "number": 4,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Saving money, security, conservatism, scarcity, control",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Aban",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Fence, fortress of security",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Four pentacles cling within Aban's crossed fence. Are you a wise protectionist—or a fearful hoarder? Security becomes prison when grip cannot loosen.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "four-pentacles",
+          "Four of Pentacles",
+          "pentacles",
+          "Aban",
+          "Fence, fortress of security",
+          "protectionist",
+          "hoarder",
+          "security"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/4-pentacles.jpeg",
+        "sha256": "50c5cdba0c3492908a70acb7bf25877dc71a0cceeddd838decce5b1862904f85"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Fence, fortress of security",
+        "tarotMeaning": "Saving money, security, conservatism, scarcity, control",
+        "fusedInterpretation": "Four pentacles cling within Aban's crossed fence. Are you a wise protectionist—or a fearful hoarder? Security becomes prison when grip cannot loosen."
+      }
+    },
+    {
+      "id": "five-pentacles",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "pentacles",
+        "name": "Five of Pentacles",
+        "number": 5,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Financial loss, poverty, lack mindset, isolation, worry",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Onyankopon Adom Ntibiribiara Bey Eyie",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "By God's grace all will be well",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Five pentacles gleam beyond reach in poverty's cold. Yet Onyankopon's grace promises rebound from despair. Even in lack, hope persists.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "five-pentacles",
+          "Five of Pentacles",
+          "pentacles",
+          "Onyankopon Adom Ntibiribiara Bey Eyie",
+          "By God's grace all will be well",
+          "poverty",
+          "rebound",
+          "hardship"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/5-pentacles.jpeg",
+        "sha256": "105df3cb9ef66450f4cc22601484e9f6bf8a3c6faa5bd67bf4d684153c257e05"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "By God's grace all will be well",
+        "tarotMeaning": "Financial loss, poverty, lack mindset, isolation, worry",
+        "fusedInterpretation": "Five pentacles gleam beyond reach in poverty's cold. Yet Onyankopon's grace promises rebound from despair. Even in lack, hope persists."
+      }
+    },
+    {
+      "id": "six-pentacles",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "pentacles",
+        "name": "Six of Pentacles",
+        "number": 6,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Giving, receiving, sharing wealth, generosity, charity",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Woforo Dua Pa A",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "When you climb a good tree, support and cooperation",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Six pentacles flow through Woforo Dua Pa A's reciprocal scales. True generosity creates cycles—but is your giving reciprocal or miserly in spirit?",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "six-pentacles",
+          "Six of Pentacles",
+          "pentacles",
+          "Woforo Dua Pa A",
+          "reciprocal",
+          "miserly",
+          "generosity",
+          "charity"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/6-pentacles.jpeg",
+        "sha256": "9650482d6b2c15a403582c3759da59e59de1133e4567438925b41ebca6237053"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "When you climb a good tree, support and cooperation",
+        "tarotMeaning": "Giving, receiving, sharing wealth, generosity, charity",
+        "fusedInterpretation": "Six pentacles flow through Woforo Dua Pa A's reciprocal scales. True generosity creates cycles—but is your giving reciprocal or miserly in spirit?"
+      }
+    },
+    {
+      "id": "seven-pentacles",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "pentacles",
+        "name": "Seven of Pentacles",
+        "number": 7,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Long-term view, sustainable results, perseverance, investment",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Hwe Mu Dua",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Measuring stick, excellence and quality",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Seven pentacles grow under Hwe Mu Dua's patient measure. Will you tend your garden with care—or give only cursory attention? Growth rewards the diligent.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "seven-pentacles",
+          "Seven of Pentacles",
+          "pentacles",
+          "Hwe Mu Dua",
+          "Measuring stick, excellence and quality",
+          "tend",
+          "cursory",
+          "patience"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/7-pentacles.jpeg",
+        "sha256": "b38ee9691327dd6afbc10a75c1d996143f2f687920f0f63ded85f60535f20dc7"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Measuring stick, excellence and quality",
+        "tarotMeaning": "Long-term view, sustainable results, perseverance, investment",
+        "fusedInterpretation": "Seven pentacles grow under Hwe Mu Dua's patient measure. Will you tend your garden with care—or give only cursory attention? Growth rewards the diligent."
+      }
+    },
+    {
+      "id": "eight-pentacles",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "pentacles",
+        "name": "Eight of Pentacles",
+        "number": 8,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Apprenticeship, repetitive tasks, mastery, skill development",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Nkyimu",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Crossed divisions, skillfulness and precision",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Eight pentacles align through Nkyimu's precise grid. True mastery emerges from disciplined practice—but purposeless repetition leads nowhere. Know your aim.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "eight-pentacles",
+          "Eight of Pentacles",
+          "pentacles",
+          "Nkyimu",
+          "mastery",
+          "purposeless",
+          "skill",
+          "precision"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/8-pentacles.jpeg",
+        "sha256": "e1a6ed08e6d0f322004e3cf44244fb4bad574fabddf25d90aafe02041ed3c01d"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Crossed divisions, skillfulness and precision",
+        "tarotMeaning": "Apprenticeship, repetitive tasks, mastery, skill development",
+        "fusedInterpretation": "Eight pentacles align through Nkyimu's precise grid. True mastery emerges from disciplined practice—but purposeless repetition leads nowhere. Know your aim."
+      }
+    },
+    {
+      "id": "nine-pentacles",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "pentacles",
+        "name": "Nine of Pentacles",
+        "number": 9,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Abundance, luxury, self-sufficiency, financial independence",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Abe Dua",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Palm tree, self-sufficiency and vitality",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Nine pentacles flourish around Abe Dua's selfmade abundance. You've built this garden alone—but has self-sufficiency become isolation? Share your harvest.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "nine-pentacles",
+          "Nine of Pentacles",
+          "pentacles",
+          "Abe Dua",
+          "selfmade",
+          "isolated",
+          "abundance",
+          "independence"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/9-pentacles.jpeg",
+        "sha256": "b9b74e80aff890297f8b2a7f91bc5a37be3397a4ba39237a1254f3d8248753e8"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Palm tree, self-sufficiency and vitality",
+        "tarotMeaning": "Abundance, luxury, self-sufficiency, financial independence",
+        "fusedInterpretation": "Nine pentacles flourish around Abe Dua's selfmade abundance. You've built this garden alone—but has self-sufficiency become isolation? Share your harvest."
+      }
+    },
+    {
+      "id": "ten-pentacles",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "pentacles",
+        "name": "Ten of Pentacles",
+        "number": 10,
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Wealth, financial security, family, long-term success, contribution",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Nserewa",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Cowrie shells, affluence and wealth",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "Ten pentacles cascade through Nserewa's generational riches. Wealth becomes legacy—but unchecked abundance breeds decadence. Steward wisely across time.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "ten-pentacles",
+          "Ten of Pentacles",
+          "pentacles",
+          "Nserewa",
+          "Cowrie shells, affluence and wealth",
+          "riches",
+          "decadence",
+          "legacy"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/10-pentacles.jpeg",
+        "sha256": "4996a4277eb9c5a5afe827240f55a8399ed563e799ba18ae6b04099313de3d07"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Cowrie shells, affluence and wealth",
+        "tarotMeaning": "Wealth, financial security, family, long-term success, contribution",
+        "fusedInterpretation": "Ten pentacles cascade through Nserewa's generational riches. Wealth becomes legacy—but unchecked abundance breeds decadence. Steward wisely across time."
+      }
+    },
+    {
+      "id": "boy-pentacles",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "pentacles",
+        "name": "Boy of Pentacles",
+        "number": "Boy",
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Manifestation, financial opportunity, skill development",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Ahoden",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Strength of mind and body",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Boy studies with Ahoden's earnest commitment to mastery. Dreams meet practical planning—but beware when dedication becomes obsession. Balance ambition with life.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "boy-pentacles",
+          "Boy of Pentacles",
+          "Boy",
+          "pentacles",
+          "Ahoden",
+          "Strength of mind and body",
+          "commitment",
+          "obsession"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/boy-pentacles.jpeg",
+        "sha256": "adb5f84557b89064db238d74174e4eda0aa7ec382e5058a4f4bf4617793c3bc4"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Strength of mind and body",
+        "tarotMeaning": "Manifestation, financial opportunity, skill development",
+        "fusedInterpretation": "The Boy studies with Ahoden's earnest commitment to mastery. Dreams meet practical planning—but beware when dedication becomes obsession. Balance ambition with life."
+      }
+    },
+    {
+      "id": "girl-pentacles",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "pentacles",
+        "name": "Girl of Pentacles",
+        "number": "Girl",
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Hard work, productivity, routine, conservatism",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Ese Ne Tekrema",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "The teeth and tongue, friendship and interdependence",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Girl serves with Ese Ne Tekrema's devoted reliability. Steadfast loyalty builds trust—but beware when devotion becomes insubordinate defiance. Know your boundaries.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "girl-pentacles",
+          "Girl of Pentacles",
+          "Girl",
+          "pentacles",
+          "Ese Ne Tekrema",
+          "devotion",
+          "insubordinate",
+          "reliability"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/girl-pentacles.jpeg",
+        "sha256": "86a12eb5484246ab32d5da365dfe574becd42d68f11ca7f11544d83ad3852ed8"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "The teeth and tongue, friendship and interdependence",
+        "tarotMeaning": "Hard work, productivity, routine, conservatism",
+        "fusedInterpretation": "The Girl serves with Ese Ne Tekrema's devoted reliability. Steadfast loyalty builds trust—but beware when devotion becomes insubordinate defiance. Know your boundaries."
+      }
+    },
+    {
+      "id": "woman-pentacles",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "pentacles",
+        "name": "Woman of Pentacles",
+        "number": "Woman",
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Nurturing, practical, providing financially, working parent",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Awurade Baatanfo",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "God is the guardian, divine providence",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Woman nurtures through Awurade Baatanfo's divine care. True nurturing empowers growth—but beware the Munchausen shadow of creating dependency. Love liberates.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "woman-pentacles",
+          "Woman of Pentacles",
+          "Woman",
+          "pentacles",
+          "Awurade Baatanfo",
+          "God is the guardian, divine providence",
+          "nurturer",
+          "munchausen"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/woman-pentacles.jpeg",
+        "sha256": "2f2ec69fcaecca5ad9581d4bf8e9abb31e9f8db4b106f36e92160a060596bda2"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "God is the guardian, divine providence",
+        "tarotMeaning": "Nurturing, practical, providing financially, working parent",
+        "fusedInterpretation": "The Woman nurtures through Awurade Baatanfo's divine care. True nurturing empowers growth—but beware the Munchausen shadow of creating dependency. Love liberates."
+      }
+    },
+    {
+      "id": "man-pentacles",
+      "tarot": {
+        "arcana": "minor",
+        "suit": "pentacles",
+        "name": "Man of Pentacles",
+        "number": "Man",
+        "traditional_meaning": {
+          "layer": "tarot_traditional",
+          "text": "Wealth, business, leadership, security, discipline, abundance",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "adinkra": {
+        "symbol_name": "Bese Saka",
+        "mapping_set_id": "adinkrarota-primary-78",
+        "relationship": "synthesis",
+        "documented_meaning": {
+          "layer": "adinkra_documented",
+          "text": "Bunch of cola nuts, affluence and abundance",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        }
+      },
+      "meanings": {
+        "synthesis": {
+          "layer": "adinkra_tarot_synthesis",
+          "text": "The Man commands through Bese Saka's abundant provision. True providers build empires that serve—but ego unchecked becomes egomaniac tyranny. Lead with humility.",
+          "sources": [
+            {
+              "kind": "author",
+              "citation": "ADINKRAROTA deck canon"
+            }
+          ]
+        },
+        "keywords": [
+          "man-pentacles",
+          "Man of Pentacles",
+          "Man",
+          "pentacles",
+          "Bese Saka",
+          "provider",
+          "egomaniac",
+          "wealth"
+        ]
+      },
+      "assets": {
+        "face_image": "/images/cards/man-pentacles.jpeg",
+        "sha256": "ef1f82c9c7179f8f07ded83de944e2dd6714ba96b87eb1b65f197258aef4737b"
+      },
+      "legacy_adapter": {
+        "adinkraMeaning": "Bunch of cola nuts, affluence and abundance",
+        "tarotMeaning": "Wealth, business, leadership, security, discipline, abundance",
+        "fusedInterpretation": "The Man commands through Bese Saka's abundant provision. True providers build empires that serve—but ego unchecked becomes egomaniac tyranny. Lead with humility."
+      }
+    }
+  ]
+}

@@ -6,6 +6,7 @@
     "build": "next build",
     "dev": "next dev",
     "lint": "eslint .",
+    "validate:provenance": "node scripts/validate-provenance-baseline.mjs",
     "start": "next start"
   },
   "dependencies": {

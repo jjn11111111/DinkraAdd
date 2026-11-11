@@ -10,7 +10,16 @@ import { AIReadingChat } from "./ai-reading-chat";
 import { CardPicker } from "./card-picker";
 import { ReadingGate } from "./reading-gate";
 import { useAuth } from "./auth-provider";
-import { drawCardsWithPolarity, type DrawnCard, suitInfo, CARD_BACK_IMAGE } from "@/lib/card-data";
+import {
+  drawCardsWithPolarity,
+  getCardById,
+  withCosmicPolarity,
+  type DrawnCard,
+  suitInfo,
+  CARD_BACK_IMAGE,
+} from "@/lib/card-data";
+import { consumeReadingHandoff } from "@/lib/reading-handoff";
+import { ReadingFlowSteps } from "./reading-flow-steps";
 import { getAISettings } from "@/lib/ai-settings";
 import type { CustomSpread } from "./spread-builder";
 import Image from "next/image";
@@ -111,6 +120,7 @@ export function CardReading({ customSpread, onBackToBuilder }: CardReadingProps)
   );
   const [autoInterpret, setAutoInterpret] = useState(false);
   const [aiDismissedForSpread, setAIDismissedForSpread] = useState(false);
+  const [handoffNote, setHandoffNote] = useState<string | null>(null);
 
   // Auto-open AI chat when all cards are revealed (read localStorage each time — avoids stale state)
   useEffect(() => {
@@ -165,6 +175,46 @@ export function CardReading({ customSpread, onBackToBuilder }: CardReadingProps)
     [recordReading, spread.name, spreadType],
   );
 
+  useEffect(() => {
+    const handoff = consumeReadingHandoff();
+    if (!handoff) return;
+    const base = getCardById(handoff.cardId);
+    if (!base) return;
+
+    const save = async (cards: DrawnCard[], type: "single" | "three", name: string) => {
+      const id = await recordReading(
+        type,
+        name,
+        cards.map((card) => ({
+          id: card.id,
+          name: card.name,
+          polarity: card.polarity,
+          adinkraSymbol: card.adinkraSymbol,
+        })),
+      );
+      setReadingId(typeof id === "string" ? id : undefined);
+    };
+
+    if (handoff.intent === "single-anchor") {
+      setSpreadType("single");
+      const anchored = withCosmicPolarity(base);
+      setDrawnCards([anchored]);
+      setRevealedIndices(new Set([0]));
+      setHandoffNote(`${base.name} · anchored from the gallery`);
+      void save([anchored], "single", spreadConfigs.single.name);
+    } else {
+      setSpreadType("three");
+      const anchor = withCosmicPolarity(base);
+      const fresh = drawCardsWithPolarity(3);
+      fresh[1] = anchor;
+      setDrawnCards(fresh);
+      setRevealedIndices(new Set());
+      setHandoffNote(`${base.name} · Present position (from gallery)`);
+      void save(fresh, "three", spreadConfigs.three.name);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- one-shot gallery bridge
+  }, [recordReading]);
+
   const drawCards = useCallback(() => {
     setIsDrawing(true);
     setRevealedIndices(new Set());
@@ -194,6 +244,7 @@ export function CardReading({ customSpread, onBackToBuilder }: CardReadingProps)
     setAutoInterpret(false);
     setAIDismissedForSpread(false);
     setReadingId(undefined);
+    setHandoffNote(null);
   };
 
   const handleManualSelection = (cards: DrawnCard[]) => {
@@ -225,11 +276,20 @@ export function CardReading({ customSpread, onBackToBuilder }: CardReadingProps)
           <h2 className="text-3xl font-bold text-gold-gradient mb-4">
             {customSpread ? customSpread.name : "Divine Reading"}
           </h2>
-          <p className="text-muted-foreground font-serif mb-8 max-w-xl mx-auto">
+          <p className="text-muted-foreground font-serif mb-4 max-w-xl mx-auto">
             {customSpread
               ? customSpread.description || `A custom ${customSpread.positions.length}-card spread`
               : "Choose your spread and draw cards to receive cosmic guidance through the fusion of Tarot and Adinkra wisdom."}
           </p>
+          {handoffNote && (
+            <p className="text-sm text-primary font-serif mb-4">{handoffNote}</p>
+          )}
+
+          {!customSpread && (
+            <ReadingFlowSteps
+              active={drawnCards.length === 0 ? "spread" : "reveal"}
+            />
+          )}
 
           {/* Only show spread selection if not using custom spread */}
           {!customSpread && (

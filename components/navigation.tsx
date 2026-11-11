@@ -20,13 +20,13 @@ export function Navigation({ currentView, onNavigate }: NavigationProps) {
   const [showAISettings, setShowAISettings] = useState(false);
   const { isAuthenticated, profile, signOut, isLoading } = useAuth();
 
-  const navItems: { label: string; view: View }[] = [
+  const navItems: { label: string; view: View; primary?: boolean }[] = [
     { label: "Home", view: "home" },
-    { label: "The Deck", view: "gallery" },
-    { label: "Reading", view: "reading" },
-    { label: "Spin Cycle", view: "spin-cycle" },
-    { label: "Create Spread", view: "spread-builder" },
+    { label: "Reading", view: "reading", primary: true },
     { label: "Guidebook", view: "guidebook" },
+    { label: "The Deck", view: "gallery" },
+    { label: "Create Spread", view: "spread-builder" },
+    { label: "Spin Cycle", view: "spin-cycle" },
   ];
 
   return (
@@ -72,7 +72,9 @@ export function Navigation({ currentView, onNavigate }: NavigationProps) {
               className={`relative px-4 py-2 text-sm font-serif transition-colors ${
                 currentView === item.view
                   ? "text-primary"
-                  : "text-muted-foreground hover:text-foreground"
+                  : item.primary
+                    ? "text-foreground/90 hover:text-primary"
+                    : "text-muted-foreground hover:text-foreground"
               }`}
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}

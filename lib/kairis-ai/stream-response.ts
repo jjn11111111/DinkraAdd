@@ -13,7 +13,10 @@ function chunkText(text: string, size = 28): string[] {
 }
 
 /** Stream KaiRis-composed text in the format expected by useChat / DefaultChatTransport. */
-export function streamKairisText(text: string): Response {
+export function streamKairisText(
+  text: string,
+  extraHeaders?: Record<string, string>,
+): Response {
   const messageId = generateId();
   const textId = generateId();
 
@@ -33,5 +36,8 @@ export function streamKairisText(text: string): Response {
     },
   });
 
-  return createUIMessageStreamResponse({ stream });
+  return createUIMessageStreamResponse({
+    stream,
+    headers: extraHeaders,
+  });
 }

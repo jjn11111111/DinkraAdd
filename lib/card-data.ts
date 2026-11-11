@@ -1071,9 +1071,17 @@ export const allCards: CardType[] = [
   ...pentacles
 ];
 
+function withOptionalProvenance(card: CardType): CardType {
+  if (process.env.ADINKRAROTA_PROVENANCE_ADAPTER !== "1") return card;
+  const { applyProvenanceOverlay } =
+    require("@/lib/deck-provenance/adapter-v0") as typeof import("@/lib/deck-provenance/adapter-v0");
+  return applyProvenanceOverlay(card);
+}
+
 // Helper functions
 export function getCardById(id: string): CardType | undefined {
-  return allCards.find(card => card.id === id);
+  const card = allCards.find((c) => c.id === id);
+  return card ? withOptionalProvenance(card) : undefined;
 }
 
 export function getCardsBySuit(suit: CardSuit): CardType[] {
@@ -1089,28 +1097,31 @@ export function getRandomCards(count: number): CardType[] {
   return shuffled.slice(0, count);
 }
 
-// Draw cards with cosmic polarity - the universe decides upright or reversed
-export function drawCardsWithPolarity(count: number): DrawnCard[] {
-  const shuffled = [...allCards].sort(() => Math.random() - 0.5);
-  const selectedCards = shuffled.slice(0, count);
-  
-  return selectedCards.map((card) => {
-    // Cosmic synchronicity determines polarity (roughly 50/50 with slight variance)
-    const cosmicChance = Math.random();
-    const polarity: CardPolarity = cosmicChance < 0.5 ? "upright" : "reversed";
-    
-    // Split keywords for polarity (first half light, second half shadow tendencies)
-    const midpoint = Math.ceil(card.keywords.length / 2);
-    const polarityKeywords = polarity === "upright" 
+/** One card with cosmic upright / reversed polarity */
+export function withCosmicPolarity(card: CardType): DrawnCard {
+  const polarity: CardPolarity = Math.random() < 0.5 ? "upright" : "reversed";
+  const midpoint = Math.ceil(card.keywords.length / 2);
+  const polarityKeywords =
+    polarity === "upright"
       ? card.keywords.slice(0, midpoint)
       : card.keywords.slice(midpoint);
-    
-    return {
-      ...card,
-      polarity,
-      polarityKeywords: polarityKeywords.length > 0 ? polarityKeywords : card.keywords,
-    };
-  });
+  return {
+    ...card,
+    polarity,
+    polarityKeywords: polarityKeywords.length > 0 ? polarityKeywords : card.keywords,
+  };
+}
+
+// Draw cards with cosmic polarity - the universe decides upright or reversed
+export function drawCardsWithPolarity(count: number): DrawnCard[] {
+  const deck =
+    process.env.ADINKRAROTA_PROVENANCE_ADAPTER === "1"
+      ? allCards.map((c) => withOptionalProvenance(c))
+      : allCards;
+  const shuffled = [...deck].sort(() => Math.random() - 0.5);
+  const selectedCards = shuffled.slice(0, count);
+  
+  return selectedCards.map((card) => withCosmicPolarity(card));
 }
 
 export const suitInfo: Record<CardSuit, { name: string; element: string; color: string; description: string }> = {

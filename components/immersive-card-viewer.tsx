@@ -4,11 +4,13 @@ import React from "react"
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { X, ZoomIn, ZoomOut, RotateCcw, Sparkles } from "lucide-react";
+import { X, ZoomIn, ZoomOut, RotateCcw, Sparkles, Layers } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import type { CardType, DrawnCard } from "@/lib/card-data";
 import { suitInfo, CARD_BACK_IMAGE } from "@/lib/card-data";
+import { VIEWER_EPISTEMIC_LABELS } from "@/lib/site-brand";
+import { NodalConvergencePanel } from "./nodal-convergence-panel";
 
 // Helper to check if card has polarity (is a DrawnCard)
 function hasPolarity(card: CardType | DrawnCard): card is DrawnCard {
@@ -18,9 +20,14 @@ function hasPolarity(card: CardType | DrawnCard): card is DrawnCard {
 interface ImmersiveCardViewerProps {
   card: CardType | DrawnCard;
   onClose: () => void;
+  onAnchorReading?: (cardId: string, intent: "single-anchor" | "three-with-anchor") => void;
 }
 
-export function ImmersiveCardViewer({ card, onClose }: ImmersiveCardViewerProps) {
+export function ImmersiveCardViewer({
+  card,
+  onClose,
+  onAnchorReading,
+}: ImmersiveCardViewerProps) {
   const isReversed = hasPolarity(card) && card.polarity === "reversed";
   const containerRef = useRef<HTMLDivElement>(null);
   const [zoom, setZoom] = useState(1);
@@ -409,7 +416,24 @@ export function ImmersiveCardViewer({ card, onClose }: ImmersiveCardViewerProps)
               />
             </motion.div>
 
-            {/* Adinkra Symbol */}
+            {/* Tarot · obverse */}
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 20 },
+                visible: { opacity: 1, y: 0 },
+              }}
+              transition={{ duration: 0.4 }}
+            >
+              <h4 className="text-xs uppercase tracking-widest text-primary mb-2 flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: suitData.color }} />
+                {VIEWER_EPISTEMIC_LABELS.tarotObverse}
+              </h4>
+              <p className="text-sm text-foreground/80 font-serif leading-relaxed">
+                {card.tarotMeaning}
+              </p>
+            </motion.div>
+
+            {/* Adinkra · reverse */}
             <motion.div
               variants={{
                 hidden: { opacity: 0, y: 20 },
@@ -420,7 +444,7 @@ export function ImmersiveCardViewer({ card, onClose }: ImmersiveCardViewerProps)
             >
               <h4 className="text-xs uppercase tracking-widest text-primary mb-2 flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: suitData.color }} />
-                Adinkra Symbol
+                {VIEWER_EPISTEMIC_LABELS.adinkraReverse}
               </h4>
               <p className="text-lg font-serif font-semibold" style={{ color: suitData.color }}>
                 {card.adinkraSymbol}
@@ -430,24 +454,7 @@ export function ImmersiveCardViewer({ card, onClose }: ImmersiveCardViewerProps)
               </p>
             </motion.div>
 
-            {/* Tarot Meaning */}
-            <motion.div
-              variants={{
-                hidden: { opacity: 0, y: 20 },
-                visible: { opacity: 1, y: 0 },
-              }}
-              transition={{ duration: 0.4 }}
-            >
-              <h4 className="text-xs uppercase tracking-widest text-primary mb-2 flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: suitData.color }} />
-                Tarot Meaning
-              </h4>
-              <p className="text-sm text-foreground/80 font-serif leading-relaxed">
-                {card.tarotMeaning}
-              </p>
-            </motion.div>
-
-            {/* Fused Interpretation - Highlighted */}
+            {/* Minted fusion */}
             <motion.div
               variants={{
                 hidden: { opacity: 0, y: 20 },
@@ -462,12 +469,52 @@ export function ImmersiveCardViewer({ card, onClose }: ImmersiveCardViewerProps)
               />
               <h4 className="text-xs uppercase tracking-widest text-primary mb-2 flex items-center gap-2">
                 <Sparkles className="w-3 h-3" />
-                Fused Interpretation
+                {VIEWER_EPISTEMIC_LABELS.mintedFusion}
               </h4>
               <p className="text-sm text-foreground font-serif leading-relaxed">
                 {card.fusedInterpretation}
               </p>
+              <p className="text-[11px] text-muted-foreground font-serif mt-2 italic">
+                Fusion is minted in the art; this text names what the image already does.
+              </p>
             </motion.div>
+
+            <NodalConvergencePanel cardId={card.id} />
+
+            {onAnchorReading && !hasPolarity(card) && (
+              <motion.div
+                variants={{
+                  hidden: { opacity: 0, y: 20 },
+                  visible: { opacity: 1, y: 0 },
+                }}
+                transition={{ duration: 0.4 }}
+                className="flex flex-col sm:flex-row gap-2 pb-2"
+              >
+                <Button
+                  size="sm"
+                  className="gap-2 font-serif"
+                  onClick={() => {
+                    onAnchorReading(card.id, "single-anchor");
+                    onClose();
+                  }}
+                >
+                  <Sparkles className="w-4 h-4" />
+                  Single-card reading
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="gap-2 font-serif bg-transparent"
+                  onClick={() => {
+                    onAnchorReading(card.id, "three-with-anchor");
+                    onClose();
+                  }}
+                >
+                  <Layers className="w-4 h-4" />
+                  Present position · 3-card
+                </Button>
+              </motion.div>
+            )}
 
             {/* Keywords */}
             <motion.div

@@ -1,6 +1,7 @@
 import { convertToModelMessages, type UIMessage } from "ai";
 import { composeChatReply } from "@/lib/kairis-ai/engine";
 import { streamKairisText } from "@/lib/kairis-ai/stream-response";
+import { buildReadingTrace } from "@/lib/kairis-ai/trace";
 import {
   isProfileMember,
   MEMBERSHIP_REQUIRED_MESSAGE,
@@ -22,6 +23,12 @@ function lastUserText(messages: { role: string; content: unknown }[]): string {
     }
   }
   return "";
+}
+
+function devTraceRequested(req: Request): boolean {
+  if (process.env.NODE_ENV !== "development") return false;
+  const url = new URL(req.url);
+  return url.searchParams.get("trace") === "1";
 }
 
 export async function POST(req: Request) {
@@ -93,7 +100,15 @@ export async function POST(req: Request) {
       priorUserMessages,
     );
 
-    return streamKairisText(text);
+    const headers: Record<string, string> | undefined = devTraceRequested(req)
+      ? {
+          "X-Kairis-Trace-Dev": JSON.stringify(
+            buildReadingTrace(readingContext) ?? { note: "no parsed reading" },
+          ),
+        }
+      : undefined;
+
+    return streamKairisText(text, headers);
   } catch (error) {
     console.error("AI Reading Error:", error);
     const message =

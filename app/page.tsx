@@ -20,7 +20,12 @@ import {
   HOME_WHY_BODY,
   HOME_WHY_QUOTE,
   HOME_WHY_TITLE,
+  COIN_PAIRING_LINE,
 } from "@/lib/site-brand";
+import {
+  setReadingHandoff,
+  type ReadingHandoffIntent,
+} from "@/lib/reading-handoff";
 
 type View = "home" | "gallery" | "reading" | "guidebook" | "spread-builder" | "spin-cycle";
 
@@ -107,6 +112,14 @@ export default function AdinkrarotaApp() {
 
   const handleBackToBuilder = () => {
     setActiveSpread(null);
+  };
+
+  const handleAnchorReading = (
+    cardId: string,
+    intent: ReadingHandoffIntent,
+  ) => {
+    setReadingHandoff(cardId, intent);
+    handleNavigate("reading");
   };
 
   const handleNavigate = (view: View) => {
@@ -245,10 +258,10 @@ export default function AdinkrarotaApp() {
                     The Deck
                   </h1>
                   <p className="text-muted-foreground font-serif max-w-2xl mx-auto">
-                    All 78 fusions—click a card for detail.
+                    {COIN_PAIRING_LINE}
                   </p>
                 </div>
-                <CardGallery />
+                <CardGallery onAnchorReading={handleAnchorReading} />
               </div>
             </motion.div>
           )}

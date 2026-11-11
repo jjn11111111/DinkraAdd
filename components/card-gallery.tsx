@@ -14,11 +14,16 @@ import {
 import { CardThumbnail } from "./card-thumbnail";
 import { ImmersiveCardViewer } from "./immersive-card-viewer";
 import { allCards, type CardType, type CardSuit, suitInfo } from "@/lib/card-data";
+import type { ReadingHandoffIntent } from "@/lib/reading-handoff";
 import { useMouseParallax } from "@/hooks/use-parallax";
 
 const suits: CardSuit[] = ["major", "wands", "cups", "swords", "pentacles"];
 
-export function CardGallery() {
+interface CardGalleryProps {
+  onAnchorReading?: (cardId: string, intent: ReadingHandoffIntent) => void;
+}
+
+export function CardGallery({ onAnchorReading }: CardGalleryProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedSuits, setSelectedSuits] = useState<CardSuit[]>(suits);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
@@ -280,6 +285,7 @@ export function CardGallery() {
           <ImmersiveCardViewer
             card={selectedCard}
             onClose={() => setSelectedCard(null)}
+            onAnchorReading={onAnchorReading}
           />
         )}
       </AnimatePresence>
