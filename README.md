@@ -24,7 +24,8 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Configure as needed for full functionality:
 
-- **Supabase**: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and server-side keys where used
+- **Supabase** (default): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and server-side keys where used
+- **Optional open stack**: Postgres + Better Auth behind `ADINKRAROTA_AUTH_STACK=postgres` — see `docs/BETTER-AUTH-MIGRATION.md` and `docs/ENTITLEMENT-CONTRACT.md`
 - **Stripe**: publishable/secret keys and webhook secret for checkout and webhooks
 - **AI**: KaiRis reading engine (built-in; no external AI API keys)
 
