@@ -5,6 +5,7 @@ import { ChevronDown, BookOpen, Sparkles, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useMouseParallax } from "@/hooks/use-parallax";
 import { FloatingElement } from "@/components/parallax-layers";
+import { PortalDualWheel } from "@/components/portal-dual-wheel";
 import { useRef } from "react";
 import {
   CULTURAL_ATTRIBUTION,
@@ -48,7 +49,7 @@ export function HeroSection({ onExplore, onReading, onSpinCycle }: HeroSectionPr
         style={{ y: smoothBgY }}
       >
         <div 
-          className="absolute inset-0 opacity-20 scale-110"
+          className="absolute inset-0 opacity-[0.26] scale-110 saturate-[1.12]"
           style={{
             backgroundImage: 'url(/images/guidebook/adinkra-symbols-grid.jpeg)',
             backgroundSize: 'cover',
@@ -56,7 +57,7 @@ export function HeroSection({ onExplore, onReading, onSpinCycle }: HeroSectionPr
             transform: `translate(${mousePosition.x * 0.1}px, ${mousePosition.y * 0.1}px)`,
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/45 to-background/75" />
       </motion.div>
       
       {/* Floating orbs - Layer 2 */}
@@ -143,78 +144,12 @@ export function HeroSection({ onExplore, onReading, onSpinCycle }: HeroSectionPr
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.8, type: "spring" }}
-            className="relative w-72 h-72 md:w-96 md:h-96 lg:w-[28rem] lg:h-[28rem] mx-auto mb-8"
+            className="relative mx-auto mb-8"
             style={{
               transform: `translate(${mousePosition.x * 0.15}px, ${mousePosition.y * 0.15}px)`,
             }}
           >
-            {/* Energy cloud layers with mouse parallax */}
-            <motion.div
-              className="absolute inset-[-20%] rounded-full bg-primary/10 blur-3xl"
-              animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.5, 0.3] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              style={{
-                transform: `translate(${mousePosition.x * 0.3}px, ${mousePosition.y * 0.3}px)`,
-              }}
-            />
-            <motion.div
-              className="absolute inset-[-10%] rounded-full bg-accent/10 blur-2xl"
-              animate={{ scale: [1.1, 1, 1.1], opacity: [0.4, 0.2, 0.4] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-              style={{
-                transform: `translate(${mousePosition.x * -0.2}px, ${mousePosition.y * -0.2}px)`,
-              }}
-            />
-            <motion.div
-              className="absolute inset-0 rounded-full bg-primary/5 blur-xl"
-              animate={{ scale: [1, 1.05, 1], opacity: [0.5, 0.3, 0.5] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-            />
-            
-            {/* Portal wheels — centered on image midpoint (original img approach) */}
-            <motion.div
-              className="absolute inset-0"
-              animate={{ y: [-6, 6, -6] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              style={{
-                transform: `translate(${mousePosition.x * 0.08}px, ${mousePosition.y * 0.08}px)`,
-              }}
-            >
-              {/* Back wheel — same size, clockwise, full opacity */}
-              <motion.div
-                className="absolute inset-0 overflow-hidden rounded-full"
-                style={{
-                  filter: 'drop-shadow(0 0 30px rgba(233, 30, 140, 0.3)) drop-shadow(0 0 60px rgba(0, 184, 148, 0.2))',
-                }}
-                animate={{ rotate: 360 }}
-                transition={{ duration: 90, repeat: Infinity, ease: "linear" }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/portal-wheel-circle.png"
-                  alt=""
-                  aria-hidden
-                  className="absolute inset-0 h-full w-full object-contain object-center"
-                />
-              </motion.div>
-
-              {/* Front wheel — same size, counter-clockwise, transparent overlay */}
-              <motion.div
-                className="absolute inset-0 overflow-hidden rounded-full opacity-45"
-                style={{
-                  filter: 'drop-shadow(0 0 20px rgba(0, 184, 148, 0.4)) brightness(1.08)',
-                }}
-                animate={{ rotate: -360 }}
-                transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/portal-wheel-circle.png"
-                  alt="ADINKRAROTA - Tarot + Adinkra Portal"
-                  className="absolute inset-0 h-full w-full object-contain object-center"
-                />
-              </motion.div>
-            </motion.div>
+            <PortalDualWheel size="hero" parallax={mousePosition} />
           </motion.div>
         </FloatingElement>
 

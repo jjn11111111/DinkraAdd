@@ -19,6 +19,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { DEFAULT_MODEL_ID, getAISettings } from "@/lib/ai-settings";
 import { MEMBER_UPSELL, SPIN_CYCLE_INTRO, SPIN_CYCLE_PUBLIC_GATE } from "@/lib/site-brand";
+import { PortalDualWheel } from "@/components/portal-dual-wheel";
 
 const STEPS = [
   { id: 0, label: "Situation" },
@@ -413,6 +414,14 @@ export function SpinCycle({ accessState }: SpinCycleProps) {
   return (
     <div className="max-w-3xl mx-auto px-6 pb-16">
       <header className="text-center mb-10 pt-4">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, type: "spring" }}
+          className="mb-6 flex justify-center"
+        >
+          <PortalDualWheel size="compact" />
+        </motion.div>
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}

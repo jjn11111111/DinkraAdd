@@ -253,7 +253,7 @@ export function ImmersiveCardViewer({
                     src={card.imageUrl}
                     alt={card.name}
                     fill
-                    className="object-contain"
+                    className="object-contain deck-art-clarity"
                     sizes="(max-width: 768px) 300px, 350px"
                   />
                 </div>

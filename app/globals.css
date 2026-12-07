@@ -12,15 +12,15 @@
   --popover: #14111f;
   --popover-foreground: #eae6f4;
   /* Ruby / garnet jewel — CTAs, focus */
-  --primary: #c43c5c;
+  --primary: #d44a6a;
   --primary-foreground: #fdf8fa;
   /* Sapphire midnight */
   --secondary: #15182c;
   --secondary-foreground: #c8c4dc;
   --muted: #1a1628;
-  --muted-foreground: #9d92b0;
+  --muted-foreground: #b0a4c8;
   /* Emerald jewel */
-  --accent: #2a8f72;
+  --accent: #32a885;
   --accent-foreground: #e8f7f2;
   --destructive: #c23b3b;
   --destructive-foreground: #fff5f5;
@@ -31,10 +31,10 @@
   --gold-glow: rgba(196, 60, 92, 0.45);
   --cosmic-purple: #7b4bbd;
   --cosmic-blue: #3d5a9e;
-  --jewel-ruby-mist: rgba(180, 45, 95, 0.32);
-  --jewel-sapphire-mist: rgba(50, 70, 165, 0.26);
-  --jewel-emerald-mist: rgba(28, 115, 95, 0.22);
-  --jewel-amethyst-mist: rgba(110, 55, 160, 0.2);
+  --jewel-ruby-mist: rgba(200, 55, 110, 0.38);
+  --jewel-sapphire-mist: rgba(55, 85, 190, 0.32);
+  --jewel-emerald-mist: rgba(35, 140, 110, 0.28);
+  --jewel-amethyst-mist: rgba(125, 65, 185, 0.26);
   --chart-1: oklch(0.52 0.16 350);
   --chart-2: oklch(0.48 0.14 265);
   --chart-3: oklch(0.55 0.12 165);
@@ -57,13 +57,13 @@
   --card-foreground: #eae6f4;
   --popover: #14111f;
   --popover-foreground: #eae6f4;
-  --primary: #c43c5c;
+  --primary: #d44a6a;
   --primary-foreground: #fdf8fa;
   --secondary: #15182c;
   --secondary-foreground: #c8c4dc;
   --muted: #1a1628;
-  --muted-foreground: #9d92b0;
-  --accent: #2a8f72;
+  --muted-foreground: #b0a4c8;
+  --accent: #32a885;
   --accent-foreground: #e8f7f2;
   --destructive: #c23b3b;
   --destructive-foreground: #fff5f5;
@@ -83,10 +83,10 @@
   --sidebar-accent-foreground: #c8c4dc;
   --sidebar-border: #2a2540;
   --sidebar-ring: #9d4c7a;
-  --jewel-ruby-mist: rgba(180, 45, 95, 0.32);
-  --jewel-sapphire-mist: rgba(50, 70, 165, 0.26);
-  --jewel-emerald-mist: rgba(28, 115, 95, 0.22);
-  --jewel-amethyst-mist: rgba(110, 55, 160, 0.2);
+  --jewel-ruby-mist: rgba(200, 55, 110, 0.38);
+  --jewel-sapphire-mist: rgba(55, 85, 190, 0.32);
+  --jewel-emerald-mist: rgba(35, 140, 110, 0.28);
+  --jewel-amethyst-mist: rgba(125, 65, 185, 0.26);
 }
 
 @theme inline {
@@ -522,9 +522,93 @@ html {
 
 .card-glow:hover {
   box-shadow:
-    0 0 32px rgba(196, 60, 92, 0.35),
-    0 0 64px rgba(61, 90, 158, 0.2),
-    0 0 96px rgba(42, 143, 114, 0.08);
+    0 0 32px rgba(212, 74, 106, 0.42),
+    0 0 64px rgba(61, 90, 158, 0.26),
+    0 0 96px rgba(50, 168, 133, 0.14);
+}
+
+/* Deck art — sharper, richer faces on gallery grid */
+.deck-art-clarity {
+  filter: saturate(1.12) contrast(1.06) brightness(1.03);
+}
+
+/* Counter-rotating portal wheels (hero + Spin Cycle) */
+.portal-dual-wheel {
+  isolation: isolate;
+}
+
+.portal-dual-wheel__halo {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.portal-dual-wheel__halo--outer {
+  inset: -22%;
+  background: radial-gradient(
+    circle,
+    rgba(212, 74, 106, 0.22) 0%,
+    rgba(50, 168, 133, 0.12) 42%,
+    transparent 70%
+  );
+  filter: blur(28px);
+  animation: orb-breathe 7s ease-in-out infinite;
+}
+
+.portal-dual-wheel__halo--inner {
+  inset: -8%;
+  background: radial-gradient(
+    circle,
+    rgba(123, 75, 189, 0.18) 0%,
+    transparent 65%
+  );
+  filter: blur(16px);
+  animation: orb-breathe 5s ease-in-out infinite reverse;
+}
+
+.portal-dual-wheel__rim {
+  position: absolute;
+  inset: 2%;
+  border-radius: 9999px;
+  border: 1px solid rgba(232, 196, 104, 0.35);
+  box-shadow:
+    inset 0 0 24px rgba(212, 74, 106, 0.15),
+    0 0 40px rgba(50, 168, 133, 0.2),
+    0 0 72px rgba(123, 75, 189, 0.12);
+  pointer-events: none;
+}
+
+.portal-dual-wheel__layer {
+  overflow: hidden;
+  border-radius: 9999px;
+}
+
+.portal-dual-wheel__layer--back {
+  filter: drop-shadow(0 0 28px rgba(212, 74, 106, 0.38))
+    drop-shadow(0 0 56px rgba(50, 168, 133, 0.22));
+}
+
+.portal-dual-wheel__layer--front {
+  mix-blend-mode: screen;
+  opacity: 0.78;
+  filter: drop-shadow(0 0 22px rgba(50, 168, 133, 0.45))
+    saturate(1.18)
+    contrast(1.1);
+}
+
+.portal-dual-wheel__img {
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.portal-dual-wheel__img--front {
+  transform: scale(1.018);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-dual-wheel__halo--outer,
+  .portal-dual-wheel__halo--inner {
+    animation: none;
+  }
 }
 
 /* Custom scrollbar */

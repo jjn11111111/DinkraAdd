@@ -49,7 +49,7 @@ export function CardThumbnail({ card, onClick, interactive = true }: CardThumbna
           src={card.imageUrl}
           alt={card.name}
           fill
-          className="object-contain"
+          className="object-contain deck-art-clarity"
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
         />
       ) : (
