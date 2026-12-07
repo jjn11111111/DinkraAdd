@@ -11,6 +11,10 @@ import type { CardType, DrawnCard } from "@/lib/card-data";
 import { suitInfo, CARD_BACK_IMAGE } from "@/lib/card-data";
 import { VIEWER_EPISTEMIC_LABELS } from "@/lib/site-brand";
 import { NodalConvergencePanel } from "./nodal-convergence-panel";
+import {
+  LabyrinthKeywordChip,
+  LabyrinthTagNavigator,
+} from "./labyrinth-tag-navigator";
 
 // Helper to check if card has polarity (is a DrawnCard)
 function hasPolarity(card: CardType | DrawnCard): card is DrawnCard {
@@ -21,12 +25,16 @@ interface ImmersiveCardViewerProps {
   card: CardType | DrawnCard;
   onClose: () => void;
   onAnchorReading?: (cardId: string, intent: "single-anchor" | "three-with-anchor") => void;
+  onNavigateToCard?: (cardId: string) => void;
+  onLabyrinthTagSelect?: (labelFolded: string, label: string) => void;
 }
 
 export function ImmersiveCardViewer({
   card,
   onClose,
   onAnchorReading,
+  onNavigateToCard,
+  onLabyrinthTagSelect,
 }: ImmersiveCardViewerProps) {
   const isReversed = hasPolarity(card) && card.polarity === "reversed";
   const containerRef = useRef<HTMLDivElement>(null);
@@ -340,7 +348,7 @@ export function ImmersiveCardViewer({
                   src={CARD_BACK_IMAGE}
                   alt="Card back"
                   fill
-                  className="object-contain"
+                  className="object-contain deck-art-clarity"
                   sizes="(max-width: 768px) 300px, 350px"
                 />
               </div>
@@ -529,18 +537,28 @@ export function ImmersiveCardViewer({
               </h4>
               <div className="flex flex-wrap gap-2">
                 {card.keywords.map((keyword, index) => (
-                  <motion.span
+                  <motion.div
                     key={keyword}
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.5 + index * 0.05 }}
-                    className="px-3 py-1.5 text-xs rounded-full bg-muted text-foreground/80 font-serif border border-border/50 hover:border-primary/50 transition-colors"
                   >
-                    {keyword}
-                  </motion.span>
+                    <LabyrinthKeywordChip
+                      keyword={keyword}
+                      cardId={card.id}
+                      onSelectTag={onLabyrinthTagSelect}
+                    />
+                  </motion.div>
                 ))}
               </div>
             </motion.div>
+
+            <LabyrinthTagNavigator
+              cardId={card.id}
+              onOpenCard={onNavigateToCard}
+              onSelectTag={onLabyrinthTagSelect}
+              className="pt-2 border-t border-border/60"
+            />
 
             {/* Celestial & Element Row */}
             {(card.celestialBody || card.element) && (
@@ -612,11 +630,20 @@ export function ImmersiveCardViewer({
             </div>
             <div className="flex flex-wrap gap-2">
               {card.keywords.map((keyword) => (
-                <span key={keyword} className="px-2 py-1 text-xs rounded-full bg-muted text-foreground/80 font-serif">
-                  {keyword}
-                </span>
+                <LabyrinthKeywordChip
+                  key={keyword}
+                  keyword={keyword}
+                  cardId={card.id}
+                  onSelectTag={onLabyrinthTagSelect}
+                />
               ))}
             </div>
+            <LabyrinthTagNavigator
+              cardId={card.id}
+              onOpenCard={onNavigateToCard}
+              onSelectTag={onLabyrinthTagSelect}
+              className="pt-2"
+            />
           </div>
         </motion.div>
         

@@ -14,6 +14,10 @@ import {
 import { CardThumbnail } from "./card-thumbnail";
 import { ImmersiveCardViewer } from "./immersive-card-viewer";
 import { allCards, type CardType, type CardSuit, suitInfo } from "@/lib/card-data";
+import {
+  cardMatchesLabyrinthTag,
+  getDeckLabyrinthIndex,
+} from "@/lib/labyrinth-navigator";
 import type { ReadingHandoffIntent } from "@/lib/reading-handoff";
 import { useMouseParallax } from "@/hooks/use-parallax";
 
@@ -28,7 +32,11 @@ export function CardGallery({ onAnchorReading }: CardGalleryProps) {
   const [selectedSuits, setSelectedSuits] = useState<CardSuit[]>(suits);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [selectedCard, setSelectedCard] = useState<CardType | null>(null);
+  const [labyrinthTagFolded, setLabyrinthTagFolded] = useState<string | null>(
+    null,
+  );
   const mousePosition = useMouseParallax({ strength: 15, easing: 0.05 });
+  const labyrinthIndex = useMemo(() => getDeckLabyrinthIndex(), []);
 
   const filteredCards = useMemo(() => {
     return allCards.filter((card) => {
@@ -38,11 +46,24 @@ export function CardGallery({ onAnchorReading }: CardGalleryProps) {
         card.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         card.adinkraSymbol.toLowerCase().includes(searchQuery.toLowerCase()) ||
         card.keywords.some((k) =>
-          k.toLowerCase().includes(searchQuery.toLowerCase())
+          k.toLowerCase().includes(searchQuery.toLowerCase()),
         );
-      return matchesSuit && matchesSearch;
+      const matchesLabyrinth =
+        !labyrinthTagFolded ||
+        cardMatchesLabyrinthTag(labyrinthIndex, card.id, labyrinthTagFolded);
+      return matchesSuit && matchesSearch && matchesLabyrinth;
     });
-  }, [searchQuery, selectedSuits]);
+  }, [searchQuery, selectedSuits, labyrinthTagFolded, labyrinthIndex]);
+
+  const handleLabyrinthTagSelect = (labelFolded: string, label: string) => {
+    setLabyrinthTagFolded(labelFolded);
+    setSearchQuery(label);
+  };
+
+  const handleNavigateToCard = (cardId: string) => {
+    const next = allCards.find((c) => c.id === cardId);
+    if (next) setSelectedCard(next);
+  };
 
   const toggleSuit = (suit: CardSuit) => {
     setSelectedSuits((prev) =>
@@ -76,10 +97,30 @@ export function CardGallery({ onAnchorReading }: CardGalleryProps) {
               type="text"
               placeholder="Search cards, symbols, or keywords..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                if (!e.target.value.trim()) {
+                  setLabyrinthTagFolded(null);
+                }
+              }}
               className="pl-10 bg-card border-border font-serif"
             />
           </div>
+
+          {labyrinthTagFolded ? (
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              className="font-serif shrink-0"
+              onClick={() => {
+                setLabyrinthTagFolded(null);
+                setSearchQuery("");
+              }}
+            >
+              Clear labyrinth tag
+            </Button>
+          ) : null}
 
           {/* Filters */}
           <div className="relative flex items-center gap-2">
@@ -286,6 +327,8 @@ export function CardGallery({ onAnchorReading }: CardGalleryProps) {
             card={selectedCard}
             onClose={() => setSelectedCard(null)}
             onAnchorReading={onAnchorReading}
+            onNavigateToCard={handleNavigateToCard}
+            onLabyrinthTagSelect={handleLabyrinthTagSelect}
           />
         )}
       </AnimatePresence>

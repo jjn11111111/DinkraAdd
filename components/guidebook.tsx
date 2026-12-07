@@ -9,6 +9,14 @@ import { getGuidebookEntry } from "@/lib/guidebook-data";
 import Image from "next/image";
 import { useMouseParallax } from "@/hooks/use-parallax";
 import { GUIDEBOOK_INDEX_BLURB } from "@/lib/site-brand";
+import {
+  LabyrinthKeywordChip,
+  LabyrinthTagNavigator,
+} from "./labyrinth-tag-navigator";
+import {
+  getDeckLabyrinthIndex,
+  getRelatedCardsForBearing,
+} from "@/lib/labyrinth-navigator";
 
 type GuidebookView = "index" | "introduction" | "symbols" | "card-detail";
 
@@ -41,6 +49,22 @@ export function Guidebook({ initialCardId }: GuidebookProps) {
   const handleCardSelect = (card: Card) => {
     setSelectedCard(card);
     setView("card-detail");
+  };
+
+  const handleNavigateToCard = (cardId: string) => {
+    const next = cards.find((c) => c.id === cardId);
+    if (next) handleCardSelect(next);
+  };
+
+  const handleLabyrinthTagSelect = (labelFolded: string, _label: string) => {
+    const index = getDeckLabyrinthIndex();
+    const peerId = getRelatedCardsForBearing(
+      index,
+      labelFolded,
+      selectedCard?.id,
+    )[0];
+    const next = peerId ? cards.find((c) => c.id === peerId) : null;
+    if (next) handleCardSelect(next);
   };
 
   const handleBack = () => {
@@ -525,22 +549,23 @@ export function Guidebook({ initialCardId }: GuidebookProps) {
                       Dual Themes
                     </h3>
                     <div className="flex flex-wrap gap-2">
-                      {selectedCard.keywords.map((keyword, i) => (
-                        <span
+                      {selectedCard.keywords.map((keyword) => (
+                        <LabyrinthKeywordChip
                           key={keyword}
-                          className={`px-3 py-1 rounded-full text-sm font-medium ${
-                            i === 0 
-                              ? "bg-primary/20 text-primary" 
-                              : i === 1 
-                                ? "bg-destructive/20 text-destructive" 
-                                : "bg-muted text-muted-foreground"
-                          }`}
-                        >
-                          {keyword}
-                        </span>
+                          keyword={keyword}
+                          cardId={selectedCard.id}
+                          onSelectTag={handleLabyrinthTagSelect}
+                        />
                       ))}
                     </div>
                   </div>
+
+                  <LabyrinthTagNavigator
+                    cardId={selectedCard.id}
+                    onOpenCard={handleNavigateToCard}
+                    onSelectTag={handleLabyrinthTagSelect}
+                    className="p-4 rounded-lg bg-card/40 border border-border/50"
+                  />
 
                   {/* Traditional Meaning */}
                   <div>
