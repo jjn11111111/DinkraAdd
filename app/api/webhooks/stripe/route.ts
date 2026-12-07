@@ -1,39 +1,16 @@
 import { NextResponse } from "next/server";
-import { syncAuthMembershipMetadata } from "@/lib/auth/sync-auth-membership-metadata";
+import { getEntitlementStore } from "@/lib/entitlement/get-store";
+import { handleStripeWebhookEvent } from "@/lib/entitlement/handle-stripe-webhook";
 import { stripe, isStripeConfigured } from "@/lib/stripe";
-import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import Stripe from "stripe";
-
-/** Webhook invoice payloads use expandable fields (string id or object with id). */
-function stripeExpandableId(value: unknown): string | null {
-  if (value == null) return null;
-  if (typeof value === "string") return value;
-  if (typeof value === "object" && value !== null && "id" in value) {
-    const id = (value as { id: unknown }).id;
-    return typeof id === "string" ? id : null;
-  }
-  return null;
-}
-
-function invoiceSubscriptionId(invoice: Stripe.Invoice): string | null {
-  return stripeExpandableId(
-    (invoice as Stripe.Invoice & { subscription?: unknown }).subscription,
-  );
-}
-
-function invoiceCustomerId(invoice: Stripe.Invoice): string | null {
-  return stripeExpandableId(
-    (invoice as Stripe.Invoice & { customer?: unknown }).customer,
-  );
-}
 
 export async function POST(request: Request) {
   if (!isStripeConfigured() || !stripe) {
     return NextResponse.json({ error: "Service unavailable" }, { status: 503 });
   }
 
-  const supabaseAdmin = getSupabaseAdmin();
-  if (!supabaseAdmin) {
+  const store = getEntitlementStore();
+  if (!store) {
     return NextResponse.json({ error: "Service unavailable" }, { status: 503 });
   }
 
@@ -57,10 +34,12 @@ export async function POST(request: Request) {
         console.error("STRIPE_WEBHOOK_SECRET is required in production");
         return NextResponse.json(
           { error: "Server misconfigured" },
-          { status: 500 }
+          { status: 500 },
         );
       }
-      console.warn("STRIPE_WEBHOOK_SECRET not set - skipping signature verification (dev only)");
+      console.warn(
+        "STRIPE_WEBHOOK_SECRET not set - skipping signature verification (dev only)",
+      );
       event = JSON.parse(body) as Stripe.Event;
     } else {
       event = stripe.webhooks.constructEvent(body, signature, webhookSecret);
@@ -70,116 +49,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
   }
 
-  // Handle subscription events
-  if (event.type === "checkout.session.completed") {
-    const session = event.data.object as Stripe.Checkout.Session;
-
-    // Get user ID from metadata
-    const userId = session.metadata?.userId;
-    const subscriptionId = stripeExpandableId(session.subscription);
-
-    const paid =
-      session.payment_status === "paid" ||
-      session.payment_status === "no_payment_required";
-    // Match membership/success/page.tsx: subscription mode can briefly show
-    // payment_status !== "paid" right after embedded checkout while still complete.
-    const subscriptionCheckoutOk =
-      session.mode === "subscription" &&
-      !!subscriptionId &&
-      session.status === "complete";
-
-    if (userId && subscriptionId && session.status === "complete" && (paid || subscriptionCheckoutOk)) {
-      try {
-        // Update user profile to member
-        const { error } = await supabaseAdmin
-          .from("profiles")
-          .update({
-            account_type: "member",
-            membership_purchased_at: new Date().toISOString(),
-            stripe_customer_id: session.customer as string || null,
-            stripe_payment_id: subscriptionId, // Store subscription ID instead of payment intent
-            updated_at: new Date().toISOString(),
-          })
-          .eq("id", userId);
-
-        if (error) {
-          console.error("Error updating profile:", error);
-        } else {
-          await syncAuthMembershipMetadata(supabaseAdmin, userId, "member");
-          console.log(`User ${userId} subscribed to membership`);
-        }
-      } catch (err) {
-        console.error("Webhook handler error:", err);
-      }
+  try {
+    const result = await handleStripeWebhookEvent(event, store);
+    for (const line of result.logs) {
+      console.log(line);
     }
-  }
-
-  // Handle subscription renewal
-  if (event.type === "invoice.payment_succeeded") {
-    const invoice = event.data.object as Stripe.Invoice;
-    const subscriptionId = invoiceSubscriptionId(invoice);
-
-    if (subscriptionId && invoice.status === "paid") {
-      // Subscription renewed successfully - ensure user remains a member
-      // The subscription is active, so user should already be a member
-      // This is mainly for logging and ensuring status is correct
-      console.log(`Subscription ${subscriptionId} renewed successfully`);
-    }
-  }
-
-  // Handle subscription cancellation or failure
-  if (event.type === "customer.subscription.deleted" || event.type === "invoice.payment_failed") {
-    let subscriptionId: string | null = null;
-    let customerId: string | null = null;
-
-    if (event.type === "customer.subscription.deleted") {
-      const subscription = event.data.object as Stripe.Subscription;
-      subscriptionId = subscription.id;
-      customerId = typeof subscription.customer === "string" 
-        ? subscription.customer 
-        : subscription.customer?.id || null;
-    } else {
-      // invoice.payment_failed
-      const invoice = event.data.object as Stripe.Invoice;
-      subscriptionId = invoiceSubscriptionId(invoice);
-      customerId = invoiceCustomerId(invoice);
-    }
-
-    if (subscriptionId) {
-      try {
-        // Find user by subscription ID or customer ID
-        let query = supabaseAdmin.from("profiles").select("id");
-        
-        if (customerId) {
-          query = query.eq("stripe_customer_id", customerId);
-        } else {
-          query = query.eq("stripe_payment_id", subscriptionId);
-        }
-
-        const { data: profiles } = await query;
-
-        if (profiles && profiles.length > 0) {
-          const userIds = profiles.map((p) => p.id);
-          await supabaseAdmin
-            .from("profiles")
-            .update({
-              account_type: "guest",
-              updated_at: new Date().toISOString(),
-            })
-            .in("id", userIds);
-
-          await Promise.all(
-            userIds.map((id) =>
-              syncAuthMembershipMetadata(supabaseAdmin, id, "guest"),
-            ),
-          );
-
-          console.log(`Users downgraded to guest due to subscription ${subscriptionId} cancellation/failure`);
-        }
-      } catch (err) {
-        console.error("Error handling subscription cancellation:", err);
-      }
-    }
+  } catch (err) {
+    console.error("Webhook handler error:", err);
   }
 
   return NextResponse.json({ received: true });
