@@ -17,6 +17,7 @@ import {
   BookOpen,
   Save,
   Check,
+  Sprout,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -32,6 +33,9 @@ import { getReadingContext } from "@/lib/ai-wisdom-prompt";
 import { KAIRIS_PROVIDER_LABEL, KAIRIS_UNAVAILABLE_HINT } from "@/lib/ai-models";
 import {
   buildLocalBibleContextBlock,
+  hasImportedBundledFieldBibleSeed,
+  importBundledFieldBibleSeed,
+  importLocalBibleSeed,
   loadLocalBibleProfile,
   recordLifeWitness,
 } from "@/lib/local-bible";
@@ -65,6 +69,8 @@ export function AIReadingChat({
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved">("idle");
   const [apiError, setApiError] = useState<string | null>(null);
   const [calibrationTick, setCalibrationTick] = useState(0);
+  const [seedNotice, setSeedNotice] = useState<string | null>(null);
+  const seedFileRef = useRef<HTMLInputElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const setApiErrorRef = useRef(setApiError);
   setApiErrorRef.current = setApiError;
@@ -164,6 +170,47 @@ export function AIReadingChat({
     void calibrationTick;
     return loadLocalBibleProfile().witnesses.length;
   }, [calibrationTick, isVisible]);
+
+  const bundledSeedImported = useMemo(() => {
+    void calibrationTick;
+    return hasImportedBundledFieldBibleSeed();
+  }, [calibrationTick, isVisible]);
+
+  const applySeedImportResult = (result: ReturnType<typeof importBundledFieldBibleSeed>) => {
+    if (!result.ok) {
+      setSeedNotice(result.error);
+      return;
+    }
+    if (result.skipped) {
+      setSeedNotice("Field bible seed already on this device.");
+    } else {
+      setSeedNotice(
+        `Imported ${result.seedId} (+${result.addedWitnesses} template witness${result.addedWitnesses === 1 ? "" : "es"}).`,
+      );
+    }
+    setCalibrationTick((t) => t + 1);
+    requestBodyRef.current.localBibleContext = buildLocalBibleContextBlock();
+  };
+
+  const handleImportBundledSeed = () => {
+    applySeedImportResult(importBundledFieldBibleSeed("merge"));
+  };
+
+  const handleSeedFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const text = typeof reader.result === "string" ? reader.result : "";
+      try {
+        applySeedImportResult(importLocalBibleSeed(text, "merge"));
+      } catch {
+        setSeedNotice("Could not parse seed JSON.");
+      }
+    };
+    reader.readAsText(file);
+  };
 
   const noteLifeEventFromChat = (text: string) => {
     const witness = recordLifeWitness({
@@ -328,12 +375,44 @@ export function AIReadingChat({
                   </p>
                 ) : (
                   <p className="text-[10px] text-muted-foreground font-serif mt-0.5">
-                    Share what happened in real life—deck calibrates via Living Ten Worlds
+                    Share what happened in real life—or import the field bible seed
                   </p>
                 )}
+                {seedNotice ? (
+                  <p className="text-[10px] text-primary/90 font-serif mt-0.5">{seedNotice}</p>
+                ) : null}
               </div>
             </div>
             <div className="flex items-center gap-1">
+              <input
+                ref={seedFileRef}
+                type="file"
+                accept="application/json,.json"
+                className="hidden"
+                onChange={handleSeedFileChange}
+              />
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={handleImportBundledSeed}
+                className="h-8 w-8"
+                title={
+                  bundledSeedImported
+                    ? "Field bible seed merged (tap to ensure import)"
+                    : "Import field bible seed (Living Ten Worlds)"
+                }
+              >
+                <Sprout className={`w-4 h-4 ${bundledSeedImported ? "text-primary" : ""}`} />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => seedFileRef.current?.click()}
+                className="h-8 w-8"
+                title="Import local bible seed from JSON file"
+              >
+                <BookOpen className="w-4 h-4" />
+              </Button>
               {/* Save button - only show when there are messages and a reading ID */}
               {readingId && messages.some(m => m.role === "assistant") && (
                 <Button

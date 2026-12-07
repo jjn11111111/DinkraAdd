@@ -21,7 +21,7 @@ export type LifeEventWitness = {
   worldId: TenWorldId;
   worldLabel: string;
   excerpt: string;
-  source: "chat" | "manual";
+  source: "chat" | "manual" | "seed";
 };
 
 export type LocalBibleProfile = {
@@ -33,6 +33,8 @@ export type LocalBibleProfile = {
   cardWorldWeights: Record<string, Partial<Record<TenWorldId, number>>>;
   /** rolling world frequency */
   worldCounts: Partial<Record<TenWorldId, number>>;
+  /** seed packages merged into this profile (idempotent on re-import) */
+  importedSeedIds?: string[];
 };
 
 export const LOCAL_BIBLE_STORAGE_KEY = "adinkrarota-local-bible-v0";

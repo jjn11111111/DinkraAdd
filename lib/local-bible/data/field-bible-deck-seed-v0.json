@@ -1,0 +1,91 @@
+{
+  "schema": "ADINKRAROTA_LOCAL_BIBLE_SEED/1.0",
+  "seedId": "KS-FIELD-BIBLE-DECK-SEED-v0",
+  "label": "Field Bible deck calibration (Living Ten Worlds)",
+  "provenance": {
+    "lineage": "KS-PKG-KOVACH-FIELD-BIBLE-LIVING-CASCADE-0003",
+    "tenWorldsRef": "Living_Ten_Worlds_Provisional_Figures_FINAL_v2",
+    "navigatorRef": "KS-LIVING-TEN-WORLDS-DECK",
+    "notes": "Bundled major-arcana lean weights + contemplative template witnesses (not personal data)."
+  },
+  "cardWorldWeights": {
+    "fool": { "rapture": 2, "buddhahood": 1 },
+    "magician": { "learning": 2, "realization": 1 },
+    "high-priestess": { "realization": 2, "bodhisattva": 1 },
+    "empress": { "humanity": 2, "rapture": 1 },
+    "emperor": { "anger": 2, "humanity": 1 },
+    "hierophant": { "learning": 2, "bodhisattva": 1 },
+    "lovers": { "humanity": 2, "rapture": 1 },
+    "chariot": { "anger": 2, "realization": 1 },
+    "strength": { "humanity": 2, "bodhisattva": 1 },
+    "hermit": { "learning": 2, "realization": 1 },
+    "wheel-of-fortune": { "hunger": 2, "rapture": 1 },
+    "justice": { "anger": 2, "humanity": 1 },
+    "hanged-man": { "realization": 2, "bodhisattva": 1 },
+    "death": { "hell": 2, "realization": 1 },
+    "temperance": { "bodhisattva": 2, "buddhahood": 1 },
+    "devil": { "hell": 2, "hunger": 1 },
+    "tower": { "hell": 2, "anger": 1 },
+    "star": { "rapture": 2, "buddhahood": 1 },
+    "moon": { "animality": 2, "hell": 1 },
+    "sun": { "buddhahood": 2, "rapture": 1 },
+    "judgement": { "realization": 2, "buddhahood": 1 },
+    "world": { "buddhahood": 2, "bodhisattva": 1 }
+  },
+  "worldCounts": {
+    "rapture": 6,
+    "buddhahood": 6,
+    "learning": 3,
+    "realization": 6,
+    "bodhisattva": 5,
+    "humanity": 5,
+    "anger": 4,
+    "hunger": 2,
+    "hell": 4,
+    "animality": 1
+  },
+  "templateWitnesses": [
+    {
+      "id": "SEED-LWIT-v0-001",
+      "worldId": "learning",
+      "spreadName": "Field Bible — opening aperture",
+      "cardIds": ["magician", "high-priestess"],
+      "excerpt": "When craft and stillness meet, a reading can name the skill you are actually building—not the performance."
+    },
+    {
+      "id": "SEED-LWIT-v0-002",
+      "worldId": "humanity",
+      "spreadName": "Field Bible — hearth lane",
+      "cardIds": ["strength", "empress"],
+      "excerpt": "Ordinary kindness after a hard week is its own spread: the cards lean humane when you speak from patience, not spectacle."
+    },
+    {
+      "id": "SEED-LWIT-v0-003",
+      "worldId": "bodhisattva",
+      "spreadName": "Field Bible — cascade caret",
+      "cardIds": ["temperance", "hierophant"],
+      "excerpt": "Serving others without losing your center is calibration work—the deck remembers when you describe care that costs something."
+    },
+    {
+      "id": "SEED-LWIT-v0-004",
+      "worldId": "realization",
+      "spreadName": "Field Bible — mirrored maiden",
+      "cardIds": ["hanged-man", "hermit"],
+      "excerpt": "A pause that rearranges meaning (not just schedule) belongs in Realization—name what inverted, not what you wish had happened."
+    },
+    {
+      "id": "SEED-LWIT-v0-005",
+      "worldId": "anger",
+      "spreadName": "Field Bible — boundary flare",
+      "cardIds": ["tower", "justice"],
+      "excerpt": "Righteous heat that names a broken rule is witness material; bridge one card to the boundary you are trying to hold."
+    },
+    {
+      "id": "SEED-LWIT-v0-006",
+      "worldId": "rapture",
+      "spreadName": "Field Bible — lift without bypass",
+      "cardIds": ["sun", "star"],
+      "excerpt": "Joy that includes grief is Rapture, not escape—let KaiRis tie a card to the gratitude you almost hid."
+    }
+  ]
+}

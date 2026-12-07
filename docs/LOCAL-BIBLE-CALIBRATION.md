@@ -28,6 +28,18 @@ Adapts the **Dialectically Generated Local Bible** idea (blk8755 / KaiRis Drive 
 4. Next messages include a **LOCAL BIBLE CALIBRATION** block so replies bridge cards ↔ your recent events.
 5. **Card world weights** accumulate (e.g. Magician often appears when you speak from Learning).
 
+## Import a seed
+
+The bundled **Field Bible** pack (`KS-FIELD-BIBLE-DECK-SEED-v0`) lives at `lib/local-bible/data/field-bible-deck-seed-v0.json`. It carries major-arcana **world lean weights** plus contemplative **template witnesses** (not personal data), aligned with the KS-PKG-KOVACH-FIELD-BIBLE / Living Ten Worlds lineage.
+
+| Action | How |
+|--------|-----|
+| One-click | KaiRis chat header → sprout icon |
+| JSON file | Book icon → choose `ADINKRAROTA_LOCAL_BIBLE_SEED/1.0` export |
+| API | `GET /api/local-bible/seed` (same bundled JSON) |
+
+`importLocalBibleSeed()` merges weights and witnesses idempotently (`importedSeedIds` on the profile). Your chat-derived witnesses are kept unless you later add a replace mode in tooling.
+
 ## Export
 
 From devtools console on the reading page:
@@ -46,5 +58,5 @@ Or use `exportLocalBibleJson()` from `@/lib/local-bible` in a future settings pa
 ## Future (not in this slice)
 
 - Optional **Supabase** sync of witnesses for signed-in members
-- Import seed from **KS-PKG-KOVACH-FIELD-BIBLE** / FYREMIND packs on Drive
+- Heavier Drive packs (FYREMIND full memory archives) as optional downloadable seeds
 - UI world picker when inference is ambiguous

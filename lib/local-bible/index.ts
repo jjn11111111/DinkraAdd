@@ -17,3 +17,15 @@ export {
   recordLifeWitness,
   saveLocalBibleProfile,
 } from "@/lib/local-bible/calibration-client";
+export type {
+  LocalBibleImportMode,
+  LocalBibleImportResult,
+  LocalBibleSeed,
+} from "@/lib/local-bible/seed-types";
+export {
+  getBundledFieldBibleSeed,
+  hasImportedBundledFieldBibleSeed,
+  importBundledFieldBibleSeed,
+  importLocalBibleSeed,
+  parseLocalBibleSeed,
+} from "@/lib/local-bible/import-seed";
