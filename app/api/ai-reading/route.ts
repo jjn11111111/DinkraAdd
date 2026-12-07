@@ -60,6 +60,7 @@ export async function POST(req: Request) {
     const rawMessages = body?.messages as UIMessage[] | undefined;
     const modelId = body?.modelId as string | undefined;
     const readingContext = body?.readingContext as string | undefined;
+    const localBibleContext = body?.localBibleContext as string | undefined;
 
     if (!Array.isArray(rawMessages) || rawMessages.length === 0) {
       return Response.json(
@@ -68,7 +69,12 @@ export async function POST(req: Request) {
       );
     }
 
-    const isSpreadBuilder = readingContext?.includes("SPREAD_BUILDER_MODE") ?? false;
+    const mergedReadingContext = [readingContext, localBibleContext]
+      .filter((s) => typeof s === "string" && s.trim())
+      .join("\n\n");
+
+    const isSpreadBuilder =
+      readingContext?.includes("SPREAD_BUILDER_MODE") ?? false;
 
     const modelMessages = await convertToModelMessages(rawMessages);
     if (modelMessages.length === 0) {
@@ -94,7 +100,7 @@ export async function POST(req: Request) {
 
     const text = composeChatReply(
       userMessage,
-      readingContext,
+      mergedReadingContext || undefined,
       isSpreadBuilder,
       modelId,
       priorUserMessages,
@@ -103,7 +109,9 @@ export async function POST(req: Request) {
     const headers: Record<string, string> | undefined = devTraceRequested(req)
       ? {
           "X-Kairis-Trace-Dev": JSON.stringify(
-            buildReadingTrace(readingContext) ?? { note: "no parsed reading" },
+            buildReadingTrace(mergedReadingContext) ?? {
+              note: "no parsed reading",
+            },
           ),
         }
       : undefined;

@@ -2,6 +2,11 @@ import type { DrawnCard } from "@/lib/card-data";
 import { getGuidebookEntry } from "@/lib/guidebook-data";
 import { isDepthModel } from "@/lib/ai-models";
 import {
+  inferTenWorldFromText,
+  looksLikeLifeEventChat,
+} from "@/lib/local-bible/infer-world";
+import { getWorldDef } from "@/lib/local-bible/ten-worlds";
+import {
   parseReadingContext,
   type ParsedCardPosition,
   type ParsedReading,
@@ -229,6 +234,29 @@ export function composeFollowUp(
         ? "Where can you show up with both boundaries and openness? The spread rarely asks you to abandon either."
         : "One honest conversation—or one clean boundary—may align you more than waiting for certainty.",
     ].join("\n\n");
+  }
+
+  if (looksLikeLifeEventChat(userMessage)) {
+    const world = inferTenWorldFromText(userMessage);
+    const wdef = getWorldDef(world.worldId);
+    const cardBridge = focus
+      .map(
+        (c) =>
+          `${c.cardName} (${c.positionName}): in your ${wdef.label.toLowerCase()} season, this symbol—${c.adinkraSymbol}—often names ${c.keywords[0] ?? "the tension you're carrying"}.`,
+      )
+      .slice(0, 2);
+
+    return [
+      `I hear this in the ${wdef.label} world (${wdef.short}). That is a life-state lane, not a verdict—one moment can hold many worlds.`,
+      "",
+      "Mapping your spread to what you shared (not inventing details beyond your words):",
+      "",
+      ...cardBridge,
+      "",
+      depth
+        ? "Local bible calibration: if this resonance lands, tell me what was literally true in the last 72 hours—we'll strengthen the deck's memory of your path."
+        : "What happened in plain facts—who, where, when—for one card you want anchored to real life?",
+    ].join("\n");
   }
 
   if (/work|career|job|money|finance/.test(lower)) {

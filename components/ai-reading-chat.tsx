@@ -30,6 +30,11 @@ import type { DrawnCard } from "@/lib/card-data";
 import { getGuidebookEntry } from "@/lib/guidebook-data";
 import { getReadingContext } from "@/lib/ai-wisdom-prompt";
 import { KAIRIS_PROVIDER_LABEL, KAIRIS_UNAVAILABLE_HINT } from "@/lib/ai-models";
+import {
+  buildLocalBibleContextBlock,
+  loadLocalBibleProfile,
+  recordLifeWitness,
+} from "@/lib/local-bible";
 
 interface AIReadingChatProps {
   cards: DrawnCard[];
@@ -59,6 +64,7 @@ export function AIReadingChat({
   const [inputValue, setInputValue] = useState("");
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved">("idle");
   const [apiError, setApiError] = useState<string | null>(null);
+  const [calibrationTick, setCalibrationTick] = useState(0);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const setApiErrorRef = useRef(setApiError);
   setApiErrorRef.current = setApiError;
@@ -139,13 +145,35 @@ export function AIReadingChat({
   };
 
   // Ref for current request body - prepareSendMessagesRequest needs latest values (avoids stale closure)
-  const requestBodyRef = useRef<{ modelId: string; readingContext: string }>({
+  const requestBodyRef = useRef<{
+    modelId: string;
+    readingContext: string;
+    localBibleContext: string;
+  }>({
     modelId: DEFAULT_MODEL_ID,
     readingContext: "",
+    localBibleContext: "",
   });
   requestBodyRef.current = {
     modelId: aiSettings?.modelId || DEFAULT_MODEL_ID,
     readingContext: buildReadingContext(),
+    localBibleContext: buildLocalBibleContextBlock(),
+  };
+
+  const witnessCount = useMemo(() => {
+    void calibrationTick;
+    return loadLocalBibleProfile().witnesses.length;
+  }, [calibrationTick, isVisible]);
+
+  const noteLifeEventFromChat = (text: string) => {
+    const witness = recordLifeWitness({
+      excerpt: text,
+      spreadName,
+      cardIds: cards.map((c) => c.id),
+      readingId,
+      source: "chat",
+    });
+    if (witness) setCalibrationTick((t) => t + 1);
   };
 
   const transport = useMemo(
@@ -196,6 +224,7 @@ export function AIReadingChat({
             messages,
             modelId: requestBodyRef.current.modelId,
             readingContext: requestBodyRef.current.readingContext,
+            localBibleContext: requestBodyRef.current.localBibleContext,
           },
         }),
       }),
@@ -241,13 +270,16 @@ export function AIReadingChat({
     e.preventDefault();
     if (!inputValue.trim() || !aiSettings?.enabled || status !== "ready") return;
     setApiError(null);
-    sendMessage({ text: inputValue });
+    const text = inputValue.trim();
+    noteLifeEventFromChat(text);
+    sendMessage({ text });
     setInputValue("");
   };
 
   const handleQuickPrompt = (prompt: string) => {
     if (!aiSettings?.enabled || status !== "ready") return;
     setApiError(null);
+    noteLifeEventFromChat(prompt);
     sendMessage({ text: prompt });
   };
 
@@ -286,8 +318,19 @@ export function AIReadingChat({
               <div>
                 <h3 className="font-semibold text-foreground text-sm">{KAIRIS_PROVIDER_LABEL}</h3>
                 <p className="text-xs text-muted-foreground">
-                  {aiSettings?.enabled && selectedModel ? `${selectedModel.name} — chat about your spread` : "Chat about your reading"}
+                  {aiSettings?.enabled && selectedModel
+                    ? `${selectedModel.name} — spread + life calibration`
+                    : "Chat about your reading"}
                 </p>
+                {witnessCount > 0 ? (
+                  <p className="text-[10px] text-primary/80 font-serif mt-0.5">
+                    Local bible: {witnessCount} life witness{witnessCount === 1 ? "" : "es"} on this device
+                  </p>
+                ) : (
+                  <p className="text-[10px] text-muted-foreground font-serif mt-0.5">
+                    Share what happened in real life—deck calibrates via Living Ten Worlds
+                  </p>
+                )}
               </div>
             </div>
             <div className="flex items-center gap-1">

@@ -30,3 +30,7 @@ Response fields mirror OG naming (`bearing_id`, `label_folded`, `mention_count`)
 
 - `lib/labyrinth-navigator/deck-index.ts` — inverted index
 - `components/labyrinth-tag-navigator.tsx` — concordance UI
+
+## Related
+
+- `docs/LOCAL-BIBLE-CALIBRATION.md` — map those symbolic threads to your life events over time via KaiRis chat
