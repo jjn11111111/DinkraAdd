@@ -9,6 +9,7 @@ import { useAuth } from "@/components/auth-provider";
 import { syncMembershipFromStripe } from "@/app/actions/membership-sync";
 import { MEMBER_UPSELL } from "@/lib/site-brand";
 import { DailyWisdom } from "@/components/daily-wisdom";
+import { StudioCodeEntry } from "@/components/studio-code-entry";
 import { Button } from "@/components/ui/button";
 import {
   Sparkles,
@@ -28,15 +29,27 @@ import {
   RefreshCw,
 } from "lucide-react";
 
+interface SavedCard {
+  id?: string;
+  name: string;
+  polarity?: string;
+  adinkraSymbol?: string;
+}
+
 interface ReadingRecord {
   id: string;
   spread_type: string;
   spread_name: string;
-  cards: unknown;
+  cards: SavedCard[];
   question: string | null;
   ai_interpretation: string | null;
   is_favorited: boolean;
   created_at: string;
+}
+
+function parseSavedCards(raw: unknown): SavedCard[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.filter((c): c is SavedCard => typeof c === "object" && c !== null && "name" in c);
 }
 
 export default function PortalPage() {
@@ -229,6 +242,14 @@ export default function PortalPage() {
             </Button>
           </div>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-6"
+        >
+          <StudioCodeEntry />
+        </motion.div>
 
         {/* Profile Card */}
         <motion.div
@@ -449,25 +470,23 @@ export default function PortalPage() {
                           }`}
                         />
                       </Button>
-                      {reading.ai_interpretation && (
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-8 w-8"
-                          onClick={() =>
-                            setExpandedReading(
-                              expandedReading === reading.id ? null : reading.id
-                            )
-                          }
-                          title="View AI interpretation"
-                        >
-                          {expandedReading === reading.id ? (
-                            <ChevronUp className="w-4 h-4" />
-                          ) : (
-                            <ChevronDown className="w-4 h-4" />
-                          )}
-                        </Button>
-                      )}
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8"
+                        onClick={() =>
+                          setExpandedReading(
+                            expandedReading === reading.id ? null : reading.id
+                          )
+                        }
+                        title="View spread cards"
+                      >
+                        {expandedReading === reading.id ? (
+                          <ChevronUp className="w-4 h-4" />
+                        ) : (
+                          <Eye className="w-4 h-4" />
+                        )}
+                      </Button>
                       <Button
                         variant="ghost"
                         size="icon"
@@ -480,24 +499,55 @@ export default function PortalPage() {
                     </div>
                   </div>
 
-                  {/* Expanded AI interpretation */}
+                  {/* Expanded spread + optional AI interpretation */}
                   <AnimatePresence>
-                    {expandedReading === reading.id && reading.ai_interpretation && (
+                    {expandedReading === reading.id && (
                       <motion.div
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="mt-4 pt-4 border-t border-border overflow-hidden"
+                        className="mt-4 pt-4 border-t border-border overflow-hidden space-y-4"
                       >
-                        <div className="flex items-center gap-2 mb-2">
-                          <Sparkles className="w-4 h-4 text-primary" />
-                          <span className="text-xs font-semibold text-foreground">
-                            AI Interpretation
-                          </span>
-                        </div>
-                        <p className="text-sm text-muted-foreground whitespace-pre-wrap font-serif leading-relaxed">
-                          {reading.ai_interpretation}
-                        </p>
+                        {parseSavedCards(reading.cards).length > 0 && (
+                          <div>
+                            <div className="flex items-center gap-2 mb-2">
+                              <Eye className="w-4 h-4 text-primary" />
+                              <span className="text-xs font-semibold text-foreground">
+                                Cards drawn
+                              </span>
+                            </div>
+                            <ul className="space-y-1.5 text-sm font-serif text-muted-foreground">
+                              {parseSavedCards(reading.cards).map((card, index) => (
+                                <li key={`${reading.id}-${card.id ?? index}`}>
+                                  <span className="text-foreground">{card.name}</span>
+                                  {card.polarity && (
+                                    <span className="text-xs ml-2 opacity-80">
+                                      [{card.polarity}]
+                                    </span>
+                                  )}
+                                  {card.adinkraSymbol && (
+                                    <span className="text-xs ml-2 text-primary/90">
+                                      {card.adinkraSymbol}
+                                    </span>
+                                  )}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                        {reading.ai_interpretation && (
+                          <div>
+                            <div className="flex items-center gap-2 mb-2">
+                              <Sparkles className="w-4 h-4 text-primary" />
+                              <span className="text-xs font-semibold text-foreground">
+                                AI Interpretation
+                              </span>
+                            </div>
+                            <p className="text-sm text-muted-foreground whitespace-pre-wrap font-serif leading-relaxed">
+                              {reading.ai_interpretation}
+                            </p>
+                          </div>
+                        )}
                       </motion.div>
                     )}
                   </AnimatePresence>

@@ -15,8 +15,16 @@ import type { User } from "@supabase/supabase-js";
 import { syncMembershipFromStripe } from "@/app/actions/membership-sync";
 import { ensureUserProfile } from "@/app/actions/ensure-profile";
 import { userWantsMembershipCheckout } from "@/lib/auth/registration-intent";
+import {
+  isDailyDrawSpread,
+  isTrialSpread,
+  type PremiumTrialFlags,
+} from "@/lib/reading-allowance";
+import { readingLimitsBypass } from "@/lib/access-bypass";
 
 export type AccountType = "guest" | "member";
+
+const EMPTY_TRIALS: PremiumTrialFlags = { threeUsed: false, celticUsed: false };
 
 export interface UserProfile {
   id: string;
@@ -45,7 +53,15 @@ interface AuthContextType {
   readingMessage: string;
   refreshProfile: () => Promise<void>;
   signOut: () => Promise<void>;
-  recordReading: (spreadType: string, spreadName: string, cardsData: unknown, question?: string) => Promise<string | false>;
+  recordReading: (
+    spreadType: string,
+    spreadName: string,
+    cardsData: unknown,
+    question?: string,
+    options?: { skipQuota?: boolean },
+  ) => Promise<string | false>;
+  premiumTrials: PremiumTrialFlags;
+  refreshPremiumTrials: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -66,6 +82,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
+  const [premiumTrials, setPremiumTrials] = useState<PremiumTrialFlags>(EMPTY_TRIALS);
   const [isLoading, setIsLoading] = useState(true);
   /** One automatic Stripe→profile check per page session for guests (avoids duplicate calls). */
   const guestMembershipSyncDone = useRef(false);
@@ -182,16 +199,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [fetchProfile],
   );
 
+  const refreshPremiumTrials = useCallback(async (userId?: string) => {
+    const id = userId ?? user?.id;
+    if (!id || !supabase) {
+      setPremiumTrials(EMPTY_TRIALS);
+      return;
+    }
+    const { data, error } = await supabase
+      .from("readings")
+      .select("spread_type")
+      .eq("user_id", id)
+      .in("spread_type", ["three", "celtic"]);
+    if (error) {
+      console.warn("Premium trial lookup failed:", error.message);
+      return;
+    }
+    setPremiumTrials({
+      threeUsed: data?.some((row) => row.spread_type === "three") ?? false,
+      celticUsed: data?.some((row) => row.spread_type === "celtic") ?? false,
+    });
+  }, [user, supabase]);
+
   const refreshProfile = useCallback(async () => {
     if (user) {
       const newProfile = await fetchProfile(user);
       setProfile(newProfile);
+      await refreshPremiumTrials();
       if (newProfile.accountType !== "member") {
         guestMembershipSyncDone.current = false;
         void tryStripeMembershipSync(user, newProfile, true);
       }
     }
-  }, [user, fetchProfile, tryStripeMembershipSync]);
+  }, [user, fetchProfile, tryStripeMembershipSync, refreshPremiumTrials]);
 
   useEffect(() => {
     if (!supabase) {
@@ -234,6 +273,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             await ensureUserProfile();
             const userProfile = await fetchProfile(currentUser!);
             setProfile(userProfile);
+            void refreshPremiumTrials(currentUser!.id);
             void tryStripeMembershipSync(currentUser!, userProfile);
           })();
         }
@@ -253,16 +293,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           await ensureUserProfile();
           const userProfile = await fetchProfile(session.user);
           setProfile(userProfile);
+          void refreshPremiumTrials(session.user.id);
           void tryStripeMembershipSync(session.user, userProfile);
         })();
       } else {
         guestMembershipSyncDone.current = false;
         setProfile(null);
+        setPremiumTrials(EMPTY_TRIALS);
       }
     });
 
     return () => subscription.unsubscribe();
-  }, [supabase, fetchProfile, tryStripeMembershipSync]);
+  }, [supabase, fetchProfile, tryStripeMembershipSync, refreshPremiumTrials]);
 
   const signOut = async () => {
     guestMembershipSyncDone.current = false;
@@ -271,27 +313,42 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     setUser(null);
     setProfile(null);
+    setPremiumTrials(EMPTY_TRIALS);
   };
 
   const recordReading = async (
     spreadType: string,
     spreadName: string,
     cardsData: unknown,
-    question?: string
+    question?: string,
+    options?: { skipQuota?: boolean },
   ): Promise<string | false> => {
     if (!user || !profile || !supabase) return false;
 
+    const skipQuota =
+      options?.skipQuota === true || readingLimitsBypass(profile.email);
     const today = new Date().toISOString().split("T")[0];
     const currentYear = new Date().getFullYear();
 
-    if (profile.accountType === "guest") {
-      if (profile.readingsThisYear >= 7) {
+    if (!skipQuota) {
+      if (spreadType === "custom" && profile.accountType !== "member") {
         return false;
       }
-    } else {
-      const lastDate = profile.lastReadingDate?.split("T")[0];
-      if (lastDate === today) {
-        return false;
+      if (isTrialSpread(spreadType)) {
+        if (profile.accountType !== "member") {
+          const used =
+            spreadType === "three" ? premiumTrials.threeUsed : premiumTrials.celticUsed;
+          if (used) return false;
+        }
+      } else if (isDailyDrawSpread(spreadType)) {
+        if (profile.accountType === "guest") {
+          const yearlyCount =
+            profile.yearStarted === currentYear ? profile.readingsThisYear : 0;
+          if (yearlyCount >= 7) return false;
+        } else {
+          const lastDate = profile.lastReadingDate?.split("T")[0];
+          if (lastDate === today) return false;
+        }
       }
     }
 
@@ -308,22 +365,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return false;
     }
 
-    const newReadingsThisYear = profile.yearStarted === currentYear
-      ? profile.readingsThisYear + 1
-      : 1;
-
-    const { error: updateError } = await supabase
-      .from("profiles")
-      .update({
-        readings_this_year: newReadingsThisYear,
-        last_reading_date: today,
+    if (!skipQuota && isDailyDrawSpread(spreadType)) {
+      const newReadingsThisYear =
+        profile.yearStarted === currentYear ? profile.readingsThisYear + 1 : 1;
+      const patch: Record<string, unknown> = {
         year_started: currentYear,
         updated_at: new Date().toISOString(),
-      })
-      .eq("id", user.id);
-
-    if (updateError) {
-      console.error("Error updating profile:", updateError);
+      };
+      if (profile.accountType === "guest") {
+        patch.readings_this_year = newReadingsThisYear;
+      } else {
+        patch.last_reading_date = today;
+        patch.readings_this_year = newReadingsThisYear;
+      }
+      const { error: updateError } = await supabase
+        .from("profiles")
+        .update(patch)
+        .eq("id", user.id);
+      if (updateError) {
+        console.error("Error updating profile:", updateError);
+      }
     }
 
     await refreshProfile();
@@ -351,8 +412,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         canPerformReading: remaining > 0,
         remainingReadings: remaining,
         readingMessage: remaining > 0
-          ? `${remaining} reading${remaining !== 1 ? "s" : ""} remaining this year`
-          : "You have used all 7 guest readings this year. Upgrade to Member for daily readings.",
+          ? `${remaining} single-card reading${remaining !== 1 ? "s" : ""} remaining this year`
+          : "You have used all guest single-card readings this year. Upgrade for a daily draw plus premium spreads.",
       };
     }
 
@@ -362,8 +423,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       canPerformReading: canRead,
       remainingReadings: canRead ? 1 : 0,
       readingMessage: canRead
-        ? "1 daily reading available"
-        : "You have used your daily reading. Return tomorrow for more guidance.",
+        ? "1 daily single-card draw available"
+        : "Today's daily single-card draw is used. Three-card and Celtic are not daily draws—membership unlocks unlimited use after your one free taste.",
     };
   };
 
@@ -382,6 +443,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         refreshProfile,
         signOut,
         recordReading,
+        premiumTrials,
+        refreshPremiumTrials,
       }}
     >
       {children}

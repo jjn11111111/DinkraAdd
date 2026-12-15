@@ -4,6 +4,7 @@ import { Bebas_Neue, Jost, Oswald } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { AuthProvider } from '@/components/auth-provider'
+import { StudioAccessProvider } from '@/components/studio-access-provider'
 import { AuthReturnRedirect } from '@/components/auth-return-redirect'
 import { SupabaseRuntimeConfig } from '@/components/supabase-runtime-config'
 import { CANONICAL_SITE_URL, FUSION_HEADLINE, FUSION_TAGLINE, SITE_NAME } from '@/lib/site-brand'
@@ -82,7 +83,9 @@ export default function RootLayout({
       <body className={`${bebasNeue.variable} ${oswald.variable} ${jost.variable} font-sans antialiased`}>
         <SupabaseRuntimeConfig />
         <AuthReturnRedirect />
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider>
+          <StudioAccessProvider>{children}</StudioAccessProvider>
+        </AuthProvider>
         <Analytics />
       </body>
     </html>
