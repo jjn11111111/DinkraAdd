@@ -1,4 +1,5 @@
 import type { CardPolarity, DrawnCard } from "@/lib/card-data";
+import type { GateVerifyResponse } from "@/lib/adinkra-gate/verify";
 
 export type FirstLightStance = "accept" | "challenge" | "revise" | "unresolved";
 
@@ -26,6 +27,19 @@ export type FirstLightEncounterExport = {
   participant_stance: FirstLightStance | null;
   participant_note: string;
   welcoming_law: typeof FIRST_LIGHT_WELCOMING_LAW;
+  /** Coin-layer shores, diag, and hypercube gate seals (fail-closed when diag ≠ OK). */
+  gatekeeper?: Pick<
+    GateVerifyResponse,
+    | "diag_verdict"
+    | "gates_open"
+    | "parent_sha256"
+    | "shores"
+    | "wire"
+    | "card_gate"
+    | "glyph_gate"
+    | "commute_binding_sha"
+    | "hypercube_pilot"
+  >;
 };
 
 export function buildFirstLightEncounterExport(input: {
@@ -33,6 +47,7 @@ export function buildFirstLightEncounterExport(input: {
   authoredInterpretation: string;
   stance: FirstLightStance | null;
   note: string;
+  gatekeeper?: FirstLightEncounterExport["gatekeeper"];
 }): FirstLightEncounterExport {
   return {
     format: "adinkrarota-first-light-encounter-v0",
@@ -45,6 +60,7 @@ export function buildFirstLightEncounterExport(input: {
     participant_stance: input.stance,
     participant_note: input.note.trim(),
     welcoming_law: FIRST_LIGHT_WELCOMING_LAW,
+    gatekeeper: input.gatekeeper,
   };
 }
 

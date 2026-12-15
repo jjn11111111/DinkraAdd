@@ -1,0 +1,722 @@
+{
+  "schema": "ADINKRAROTA_PRIMARY_78_MANIFEST/1",
+  "source": "https://adinkrarota.3eyecrosstrain.com/_next/static/chunks/833c732bbe8a0580.js",
+  "observed_utc": "2026-12-06T05:00:00Z",
+  "deck_id": "adinkrarota-primary-78",
+  "schema_version": "0.1.0",
+  "exported_at": "2026-11-11T02:11:05.452Z",
+  "product_head_sha256": "84cecc0fe94b3ede314b7812d3e393b3de7baeda",
+  "mapping_sets": [
+    {
+      "mapping_set_id": "adinkrarota-primary-78",
+      "label": "Primary Jeremy fusion deck",
+      "status": "primary",
+      "author": "Jeremy John Nelson",
+      "effective_from": "2026-11-10"
+    }
+  ],
+  "cards": [
+    {
+      "id": "fool",
+      "tarot_name": "The Fool",
+      "tarot_number": 0,
+      "adinkra_symbol": "Nyame Nti",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/fool.jpeg",
+      "face_sha256": "bc024cd70a0a5acc756af6bef98f3cf818343f3d5a00bb2085a3e148854f80e3"
+    },
+    {
+      "id": "magician",
+      "tarot_name": "The Magician",
+      "tarot_number": 1,
+      "adinkra_symbol": "Ananse Ntentan",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/magician.jpeg",
+      "face_sha256": "0d9a858d6a3fdd709de9e0b1fc911afcc93adc391a71290dceeda1efdee1ba94"
+    },
+    {
+      "id": "high-priestess",
+      "tarot_name": "The High Priestess",
+      "tarot_number": 2,
+      "adinkra_symbol": "Hye Wonhye",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/high-priestess.jpeg",
+      "face_sha256": "6bebcda6fbf2d76102fa2d4fc5b5c0827cf3d045df8c5a6355df5789fbb39d21"
+    },
+    {
+      "id": "empress",
+      "tarot_name": "The Empress",
+      "tarot_number": 3,
+      "adinkra_symbol": "Asase Ye Duru",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/empress.jpeg",
+      "face_sha256": "96088764d0f016229d72006137475bddf447f76ead167f0064a599e3d68bee8e"
+    },
+    {
+      "id": "emperor",
+      "tarot_name": "The Emperor",
+      "tarot_number": 4,
+      "adinkra_symbol": "Ohen Adwae",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/emperor.jpeg",
+      "face_sha256": "dc8a88ab032e1c4056e0e351c2e348fac5f805618b3f251de654abc7fabf7d32"
+    },
+    {
+      "id": "hierophant",
+      "tarot_name": "The Hierophant",
+      "tarot_number": 5,
+      "adinkra_symbol": "Mpuannum",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/hierophant.jpeg",
+      "face_sha256": "cd6f3bf853c8a2c1e9c702f7a8720212fc39b3e35251b693e11461436a8bdeb6"
+    },
+    {
+      "id": "lovers",
+      "tarot_name": "The Lovers",
+      "tarot_number": 6,
+      "adinkra_symbol": "Odo Nnyew Fie Kwan",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/lovers.jpeg",
+      "face_sha256": "cd431ecfcb722c951a4470e35bc9ef9bf212a2be9ed24d2f16b28714bf3b369f"
+    },
+    {
+      "id": "chariot",
+      "tarot_name": "The Chariot",
+      "tarot_number": 7,
+      "adinkra_symbol": "Woforo Dua Pa A",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/chariot.jpeg",
+      "face_sha256": "acdbe43450627a8adc3bb550fa54bb99ebe608e81ea37b9790d1d06f6d46cffe"
+    },
+    {
+      "id": "strength",
+      "tarot_name": "Strength",
+      "tarot_number": 8,
+      "adinkra_symbol": "Dwennimmen",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/strength.jpeg",
+      "face_sha256": "4597b861c9bd64cadaecd9b079c1c82712789ff5d3b0f32db4c41abb6703dc00"
+    },
+    {
+      "id": "hermit",
+      "tarot_name": "The Hermit",
+      "tarot_number": 9,
+      "adinkra_symbol": "Owo Foro Adobe",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/hermit.jpeg",
+      "face_sha256": "e6cb28b54c75873699da35cc58d4ec7a6ccccdd1db6c2f431568f1fe171fb2f6"
+    },
+    {
+      "id": "wheel-of-fortune",
+      "tarot_name": "Wheel of Fortune",
+      "tarot_number": 10,
+      "adinkra_symbol": "Mmusuyidee",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/wheel-of-fortune.jpeg",
+      "face_sha256": "21d990a22e08ca9afe4ad2882b01edc773a23f1d724f8e25da851b92879c5ef3"
+    },
+    {
+      "id": "justice",
+      "tarot_name": "Justice",
+      "tarot_number": 11,
+      "adinkra_symbol": "Sepow",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/justice.jpeg",
+      "face_sha256": "f6fcbd55a8120fea960e6fa82503b0ab8b5f0aedd082f3331aa92a6b226826f3"
+    },
+    {
+      "id": "hanged-man",
+      "tarot_name": "The Hanged Man",
+      "tarot_number": 12,
+      "adinkra_symbol": "Sankofa",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/hanged-man.jpeg",
+      "face_sha256": "32da86294fdccd5280297605ffe1b394023942400e6b355a71880fb7fc1b628a"
+    },
+    {
+      "id": "death",
+      "tarot_name": "Death",
+      "tarot_number": 13,
+      "adinkra_symbol": "Owuo Atwedee",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/death.jpeg",
+      "face_sha256": "b2c9bf01496fb0f230ac7bf6857bbdc0737b2e3cd9092cd9c90c35ae922414e1"
+    },
+    {
+      "id": "temperance",
+      "tarot_name": "Temperance",
+      "tarot_number": 14,
+      "adinkra_symbol": "Sesa Wo Suban",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/temperance.jpeg",
+      "face_sha256": "db756f716d6e5737887947a1049e0d97f8d8a1d77fb7e59fffe802d2962940f2"
+    },
+    {
+      "id": "devil",
+      "tarot_name": "The Devil",
+      "tarot_number": 15,
+      "adinkra_symbol": "Nea Ope Se Obedi Hene",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/devil.jpeg",
+      "face_sha256": "409d763333ec3d93f027f50c6278d4aff2fdafdf8612f011678413c91edf1313"
+    },
+    {
+      "id": "tower",
+      "tarot_name": "The Tower",
+      "tarot_number": 16,
+      "adinkra_symbol": "Mrammuo",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/tower.jpeg",
+      "face_sha256": "5ed29f6600ed65e6e51178c08ea5b8cfdea5c105d40a94c6e491048afefd3768"
+    },
+    {
+      "id": "star",
+      "tarot_name": "The Star",
+      "tarot_number": 17,
+      "adinkra_symbol": "Nsoromma",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/star.jpeg",
+      "face_sha256": "c3b71958bf0573b9afbcbe832c5327a6743fe39a5aaf53667563613738522c02"
+    },
+    {
+      "id": "moon",
+      "tarot_name": "The Moon",
+      "tarot_number": 18,
+      "adinkra_symbol": "Duafe",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/moon.jpeg",
+      "face_sha256": "231badcee7225e22da1e99ea34960280ca6c94f9ee362ce5a382e8be4c0afaa7"
+    },
+    {
+      "id": "sun",
+      "tarot_name": "The Sun",
+      "tarot_number": 19,
+      "adinkra_symbol": "Adinkrahene",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/sun.jpeg",
+      "face_sha256": "630faa7682b6279b50d9f900519e54dd9b958d7175b59a81b2864fb74e938664"
+    },
+    {
+      "id": "judgement",
+      "tarot_name": "Judgement",
+      "tarot_number": 20,
+      "adinkra_symbol": "Nyame Nnwu Na Mawu",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/judgement.jpeg",
+      "face_sha256": "4919c54fb53a94ba07a319cadac412e7a2fa6a42f631fc624dac8e26f49da091"
+    },
+    {
+      "id": "world",
+      "tarot_name": "The World",
+      "tarot_number": 21,
+      "adinkra_symbol": "Mmere Dane",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/world.jpeg",
+      "face_sha256": "39f23a4f3b99a1be4e38d7f53df36cce6fb7d73ac8f7b834a2a12260f9b87487"
+    },
+    {
+      "id": "ace-wands",
+      "tarot_name": "Ace of Wands",
+      "tarot_number": 1,
+      "adinkra_symbol": "Sunsum",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/ace-wands.jpeg",
+      "face_sha256": "71b9f0936822a2e7ac51f953519561e246128f68cbf1ccefbc1f36eb0ddf620e"
+    },
+    {
+      "id": "two-wands",
+      "tarot_name": "Two of Wands",
+      "tarot_number": 2,
+      "adinkra_symbol": "Nyame Akruma",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/2-wands.jpeg",
+      "face_sha256": "a1a3a7f8836f504f9bcf0d9b1087e37786a79ff8f42f79f9b28ab2fe7b006ee7"
+    },
+    {
+      "id": "three-wands",
+      "tarot_name": "Three of Wands",
+      "tarot_number": 3,
+      "adinkra_symbol": "Okuafo Pa",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/3-wands.jpeg",
+      "face_sha256": "ab9895bbb0098731f5ca1a79f9d3fc263e7d88c1b9421ac7f800eeef6d3ee1f5"
+    },
+    {
+      "id": "four-wands",
+      "tarot_name": "Four of Wands",
+      "tarot_number": 4,
+      "adinkra_symbol": "Me Ware Wo",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/4-wands.jpeg",
+      "face_sha256": "35dc73d27c5948620d4ee1c90c2292018d5a8e1f4b51153905920128ce6694cc"
+    },
+    {
+      "id": "five-wands",
+      "tarot_name": "Five of Wands",
+      "tarot_number": 5,
+      "adinkra_symbol": "Pa Gya",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/5-wands.jpeg",
+      "face_sha256": "d0d84517fb59775351226d5fe1438e93aaabe172a14155e156c0eb68b949a58b"
+    },
+    {
+      "id": "six-wands",
+      "tarot_name": "Six of Wands",
+      "tarot_number": 6,
+      "adinkra_symbol": "Kwatakye Atiko",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/6-wands.jpeg",
+      "face_sha256": "2f5b86500df599e402f8f2fd7c956b67bb041ffccb115b6cfd3f42a2a418d097"
+    },
+    {
+      "id": "seven-wands",
+      "tarot_name": "Seven of Wands",
+      "tarot_number": 7,
+      "adinkra_symbol": "Mframadan",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/7-wands.jpeg",
+      "face_sha256": "1b54a7306dd7fcbf140926564bf4a95c3e6f8998b2ae4c9028e3c10e72d61013"
+    },
+    {
+      "id": "eight-wands",
+      "tarot_name": "Eight of Wands",
+      "tarot_number": 8,
+      "adinkra_symbol": "Akoben",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/8-wands.jpeg",
+      "face_sha256": "fa007d7d6481ba9eba302f3d96fa1751ef4b8be7e93763e8d2493aec6d6244d9"
+    },
+    {
+      "id": "nine-wands",
+      "tarot_name": "Nine of Wands",
+      "tarot_number": 9,
+      "adinkra_symbol": "Aya",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/9-wands.jpeg",
+      "face_sha256": "a0d47745175f68d8c746b5ada6ecc5532f93b25cdff87d94514a23d3896d6dc7"
+    },
+    {
+      "id": "ten-wands",
+      "tarot_name": "Ten of Wands",
+      "tarot_number": 10,
+      "adinkra_symbol": "Ani Bere",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/10-wands.jpeg",
+      "face_sha256": "49d9821a551393f9e1d94b6ba4b5a472391005ffe76d7c9d95533ab1a03490f0"
+    },
+    {
+      "id": "boy-wands",
+      "tarot_name": "Boy of Wands",
+      "tarot_number": "Boy",
+      "adinkra_symbol": "Pempamsie",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/boy-wands.jpeg",
+      "face_sha256": "b985b9cecf42790233528a02540420753b87fefcfbcb1ee5104e7245e847bbaf"
+    },
+    {
+      "id": "girl-wands",
+      "tarot_name": "Girl of Wands",
+      "tarot_number": "Girl",
+      "adinkra_symbol": "Dame-Dame",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/girl-wands.jpeg",
+      "face_sha256": "ed0d72adacaa05167b07a0bc12fbd2c1b6e64f79c73942ccf98a109104849b71"
+    },
+    {
+      "id": "woman-wands",
+      "tarot_name": "Woman of Wands",
+      "tarot_number": "Woman",
+      "adinkra_symbol": "Nyansapo",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/woman-wands.jpeg",
+      "face_sha256": "562aeb53a69990e81b2f8323605833aebbb2321d4cd1ed887949bf17464ec785"
+    },
+    {
+      "id": "man-wands",
+      "tarot_name": "Man of Wands",
+      "tarot_number": "Man",
+      "adinkra_symbol": "Nea Ope Se Obedi Hene",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/man-wands.jpeg",
+      "face_sha256": "17887fd2147eb3fe6388d7636e00e188f9e7ff887c1712b87d6801d8d16e24bd"
+    },
+    {
+      "id": "ace-cups",
+      "tarot_name": "Ace of Cups",
+      "tarot_number": 1,
+      "adinkra_symbol": "Mpatapo",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/ace-cups.jpeg",
+      "face_sha256": "0071d7e7becac7c5bda79de1813558490393c02c3fa3f73518f410d4ea227806"
+    },
+    {
+      "id": "two-cups",
+      "tarot_name": "Two of Cups",
+      "tarot_number": 2,
+      "adinkra_symbol": "Akoka Sun",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/2-cups.jpeg",
+      "face_sha256": "589ae318f3b41ab46f8bc88f2656481afb52d34ab054624feca707402ab7ed68"
+    },
+    {
+      "id": "three-cups",
+      "tarot_name": "Three of Cups",
+      "tarot_number": 3,
+      "adinkra_symbol": "Dono",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/3-cups.jpeg",
+      "face_sha256": "e30a74463fed5d9e7ca6914fecbe427467a790f6b4165a2295395211da256d25"
+    },
+    {
+      "id": "four-cups",
+      "tarot_name": "Four of Cups",
+      "tarot_number": 4,
+      "adinkra_symbol": "Menso Wo Kenten",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/4-cups.jpeg",
+      "face_sha256": "e0bf96f686dfeda64a2aa706b65ffc7ebb38077ffd6881f54eb51836408eeb46"
+    },
+    {
+      "id": "five-cups",
+      "tarot_name": "Five of Cups",
+      "tarot_number": 5,
+      "adinkra_symbol": "Mmere Dane",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/5-cups.jpeg",
+      "face_sha256": "0956601cbbc8a107b03c0b14e87257d5d4fa67d9b3aaeaec593fe3778da1e737"
+    },
+    {
+      "id": "six-cups",
+      "tarot_name": "Six of Cups",
+      "tarot_number": 6,
+      "adinkra_symbol": "Yebehyia Bio",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/6-cups.jpeg",
+      "face_sha256": "8bb87563869e8d5704c2c5b014f22f3d343583b61e0d3d3d932bb99094aa32fb"
+    },
+    {
+      "id": "seven-cups",
+      "tarot_name": "Seven of Cups",
+      "tarot_number": 7,
+      "adinkra_symbol": "Tuo Ne Akofena",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/7-cups.jpeg",
+      "face_sha256": "83862fe8ad93a4e63f80c641bddc2e7f471f763c7b7778fcfc42df47cb4608ba"
+    },
+    {
+      "id": "eight-cups",
+      "tarot_name": "Eight of Cups",
+      "tarot_number": 8,
+      "adinkra_symbol": "Wawa Aba",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/8-cups.jpeg",
+      "face_sha256": "b4e7fbf90aebbf45c4802220dd0305db16c007f511ba31985425fcfe08a5f462"
+    },
+    {
+      "id": "nine-cups",
+      "tarot_name": "Nine of Cups",
+      "tarot_number": 9,
+      "adinkra_symbol": "Kintinkantan",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/9-cups.jpeg",
+      "face_sha256": "e0ecdd575f68a236fc2c2ab9bdead5cbb1375bdc2005d4300765606cff92636d"
+    },
+    {
+      "id": "ten-cups",
+      "tarot_name": "Ten of Cups",
+      "tarot_number": 10,
+      "adinkra_symbol": "Bese Saka",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/10-cups.jpeg",
+      "face_sha256": "a2f0fdeb714f3b45ee391556a95b3ec82d03e34902130d131e145f867996f88a"
+    },
+    {
+      "id": "boy-cups",
+      "tarot_name": "Boy of Cups",
+      "tarot_number": "Boy",
+      "adinkra_symbol": "Agyinduwura",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/boy-cups.jpeg",
+      "face_sha256": "19aa0e0235bf3aca40d9b531333989547448c5251b0195adc06d3744c7e0054e"
+    },
+    {
+      "id": "girl-cups",
+      "tarot_name": "Girl of Cups",
+      "tarot_number": "Girl",
+      "adinkra_symbol": "Fafanto",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/girl-cups.jpeg",
+      "face_sha256": "7a0786881c53192b386736102c50afc5400f1adcb5dd303b0dd7aa3bad5c6114"
+    },
+    {
+      "id": "woman-cups",
+      "tarot_name": "Woman of Cups",
+      "tarot_number": "Woman",
+      "adinkra_symbol": "Osram Ne Nsoromma",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/woman-cups.jpeg",
+      "face_sha256": "6e67e194f3fe71701bcbc49b79e807692c61418d69debe372b4d7775ba666907"
+    },
+    {
+      "id": "man-cups",
+      "tarot_name": "Man of Cups",
+      "tarot_number": "Man",
+      "adinkra_symbol": "Kete Pa",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/man-cups.jpeg",
+      "face_sha256": "02aab039ca3cfc9ccaa861c2bd71c31458f0e7a1c7421bf8dc7e18f9f303cc89"
+    },
+    {
+      "id": "ace-swords",
+      "tarot_name": "Ace of Swords",
+      "tarot_number": 1,
+      "adinkra_symbol": "Nea Onnim No Sua A, Ohu",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/ace-swords.jpeg",
+      "face_sha256": "b5667272436c6bc1bdcb8b45c8041eaa9347106d4c433c2a27c5c378cdeb25e8"
+    },
+    {
+      "id": "two-swords",
+      "tarot_name": "Two of Swords",
+      "tarot_number": 2,
+      "adinkra_symbol": "Mrammuo",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/2-swords.jpeg",
+      "face_sha256": "acedc7299aee7d6c6621a1c504fbb61a2892bcf69cc2ef2dafeb24ada040de25"
+    },
+    {
+      "id": "three-swords",
+      "tarot_name": "Three of Swords",
+      "tarot_number": 3,
+      "adinkra_symbol": "Odo Nnyew Fie Kwan",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/3-swords.jpeg",
+      "face_sha256": "2651da30669a9676a6bc72b11fa9e44a8d3af44e0873fdc7ceec5588e8536551"
+    },
+    {
+      "id": "four-swords",
+      "tarot_name": "Four of Swords",
+      "tarot_number": 4,
+      "adinkra_symbol": "Akoma",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/4-swords.jpeg",
+      "face_sha256": "aa331aabad17e7c59b61e7a8ace78d6f26c3fdc4d4feae34636c4b6bd6a43fcb"
+    },
+    {
+      "id": "five-swords",
+      "tarot_name": "Five of Swords",
+      "tarot_number": 5,
+      "adinkra_symbol": "Tumi Te Se Kosua",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/5-swords.jpeg",
+      "face_sha256": "0c1735ba34f506d14b5d84d59c7b17ce26fff8388f7735a0eaf92b60b4b85c61"
+    },
+    {
+      "id": "six-swords",
+      "tarot_name": "Six of Swords",
+      "tarot_number": 6,
+      "adinkra_symbol": "Tabono",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/6-swords.jpeg",
+      "face_sha256": "3e49b6a84f29da5ffbfe1c384aaf0ad4de4c0d18d46ae110a41b1f78f48ade06"
+    },
+    {
+      "id": "seven-swords",
+      "tarot_name": "Seven of Swords",
+      "tarot_number": 7,
+      "adinkra_symbol": "Kramo Bone",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/7-swords.jpeg",
+      "face_sha256": "06d19eb963db78f87bfc84c3f458643ef97c0f38f4f8a7c440a6d7a387cf7977"
+    },
+    {
+      "id": "eight-swords",
+      "tarot_name": "Eight of Swords",
+      "tarot_number": 8,
+      "adinkra_symbol": "Epa",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/8-swords.jpeg",
+      "face_sha256": "ad692704c536faf1e3eb0fe35cfd8dc76b0ac2f416bb92f5a9c11ba5c0602488"
+    },
+    {
+      "id": "nine-swords",
+      "tarot_name": "Nine of Swords",
+      "tarot_number": 9,
+      "adinkra_symbol": "Denkyem",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/9-swords.jpeg",
+      "face_sha256": "fc2bd0fbcbd2a159dc1c8d732092fc84530cf3f1f67f4932504f4d0ef5ac4f61"
+    },
+    {
+      "id": "ten-swords",
+      "tarot_name": "Ten of Swords",
+      "tarot_number": 10,
+      "adinkra_symbol": "Okodee Mmowere",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/10-swords.jpeg",
+      "face_sha256": "a3a22cfa8094758dda4223d8190f40129659a27e7a1b382c773ba9e860d2fe1e"
+    },
+    {
+      "id": "boy-swords",
+      "tarot_name": "Boy of Swords",
+      "tarot_number": "Boy",
+      "adinkra_symbol": "Akofena",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/boy-swords.jpeg",
+      "face_sha256": "651fdc87aa2f2051934c4622c1fcced7068f999d386a61a16327e56fc704d4cd"
+    },
+    {
+      "id": "girl-swords",
+      "tarot_name": "Girl of Swords",
+      "tarot_number": "Girl",
+      "adinkra_symbol": "Hwemudua",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/girl-swords.jpeg",
+      "face_sha256": "15ea5f3bb4bc4eef9731376b534de424392654bd2704f729cf636fa5ee767491"
+    },
+    {
+      "id": "woman-swords",
+      "tarot_name": "Woman of Swords",
+      "tarot_number": "Woman",
+      "adinkra_symbol": "Fawohodie",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/woman-swords.jpeg",
+      "face_sha256": "844fc9f07eba556db546e40e905bcf43d1863aa68a5b5b94ecc2b8f1c2463777"
+    },
+    {
+      "id": "man-swords",
+      "tarot_name": "Man of Swords",
+      "tarot_number": "Man",
+      "adinkra_symbol": "Mate Masie",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/man-swords.jpeg",
+      "face_sha256": "80c4be11e3451f4912ec65ea07a25628989e99c834830c6f95e1c32802c68ef8"
+    },
+    {
+      "id": "ace-pentacles",
+      "tarot_name": "Ace of Pentacles",
+      "tarot_number": 1,
+      "adinkra_symbol": "Obohemmaa",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/ace-pentacles.jpeg",
+      "face_sha256": "2f63bdbde3c0e6cf1015d0f6ec55aee9a58b0a2c99baba6a62550544446dcf95"
+    },
+    {
+      "id": "two-pentacles",
+      "tarot_name": "Two of Pentacles",
+      "tarot_number": 2,
+      "adinkra_symbol": "Nkyinkyi",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/2-pentacles.jpeg",
+      "face_sha256": "d5f26c52737efe9c8eb2238a8534d31df941e92afea8c83ff0338521d4d7e4d6"
+    },
+    {
+      "id": "three-pentacles",
+      "tarot_name": "Three of Pentacles",
+      "tarot_number": 3,
+      "adinkra_symbol": "Boa Me Ne Me Mmoa Wo",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/3-pentacles.jpeg",
+      "face_sha256": "bc924475c83062db67243f0e872d00b66725a820ab66b0f4943be0ece5b45f68"
+    },
+    {
+      "id": "four-pentacles",
+      "tarot_name": "Four of Pentacles",
+      "tarot_number": 4,
+      "adinkra_symbol": "Aban",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/4-pentacles.jpeg",
+      "face_sha256": "50c5cdba0c3492908a70acb7bf25877dc71a0cceeddd838decce5b1862904f85"
+    },
+    {
+      "id": "five-pentacles",
+      "tarot_name": "Five of Pentacles",
+      "tarot_number": 5,
+      "adinkra_symbol": "Onyankopon Adom Ntibiribiara Bey Eyie",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/5-pentacles.jpeg",
+      "face_sha256": "105df3cb9ef66450f4cc22601484e9f6bf8a3c6faa5bd67bf4d684153c257e05"
+    },
+    {
+      "id": "six-pentacles",
+      "tarot_name": "Six of Pentacles",
+      "tarot_number": 6,
+      "adinkra_symbol": "Woforo Dua Pa A",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/6-pentacles.jpeg",
+      "face_sha256": "9650482d6b2c15a403582c3759da59e59de1133e4567438925b41ebca6237053"
+    },
+    {
+      "id": "seven-pentacles",
+      "tarot_name": "Seven of Pentacles",
+      "tarot_number": 7,
+      "adinkra_symbol": "Hwe Mu Dua",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/7-pentacles.jpeg",
+      "face_sha256": "b38ee9691327dd6afbc10a75c1d996143f2f687920f0f63ded85f60535f20dc7"
+    },
+    {
+      "id": "eight-pentacles",
+      "tarot_name": "Eight of Pentacles",
+      "tarot_number": 8,
+      "adinkra_symbol": "Nkyimu",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/8-pentacles.jpeg",
+      "face_sha256": "e1a6ed08e6d0f322004e3cf44244fb4bad574fabddf25d90aafe02041ed3c01d"
+    },
+    {
+      "id": "nine-pentacles",
+      "tarot_name": "Nine of Pentacles",
+      "tarot_number": 9,
+      "adinkra_symbol": "Abe Dua",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/9-pentacles.jpeg",
+      "face_sha256": "b9b74e80aff890297f8b2a7f91bc5a37be3397a4ba39237a1254f3d8248753e8"
+    },
+    {
+      "id": "ten-pentacles",
+      "tarot_name": "Ten of Pentacles",
+      "tarot_number": 10,
+      "adinkra_symbol": "Nserewa",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/10-pentacles.jpeg",
+      "face_sha256": "4996a4277eb9c5a5afe827240f55a8399ed563e799ba18ae6b04099313de3d07"
+    },
+    {
+      "id": "boy-pentacles",
+      "tarot_name": "Boy of Pentacles",
+      "tarot_number": "Boy",
+      "adinkra_symbol": "Ahoden",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/boy-pentacles.jpeg",
+      "face_sha256": "adb5f84557b89064db238d74174e4eda0aa7ec382e5058a4f4bf4617793c3bc4"
+    },
+    {
+      "id": "girl-pentacles",
+      "tarot_name": "Girl of Pentacles",
+      "tarot_number": "Girl",
+      "adinkra_symbol": "Ese Ne Tekrema",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/girl-pentacles.jpeg",
+      "face_sha256": "86a12eb5484246ab32d5da365dfe574becd42d68f11ca7f11544d83ad3852ed8"
+    },
+    {
+      "id": "woman-pentacles",
+      "tarot_name": "Woman of Pentacles",
+      "tarot_number": "Woman",
+      "adinkra_symbol": "Awurade Baatanfo",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/woman-pentacles.jpeg",
+      "face_sha256": "2f2ec69fcaecca5ad9581d4bf8e9abb31e9f8db4b106f36e92160a060596bda2"
+    },
+    {
+      "id": "man-pentacles",
+      "tarot_name": "Man of Pentacles",
+      "tarot_number": "Man",
+      "adinkra_symbol": "Bese Saka",
+      "mapping_set_id": "adinkrarota-primary-78",
+      "face_image": "/images/cards/man-pentacles.jpeg",
+      "face_sha256": "ef1f82c9c7179f8f07ded83de944e2dd6714ba96b87eb1b65f197258aef4737b"
+    }
+  ]
+}

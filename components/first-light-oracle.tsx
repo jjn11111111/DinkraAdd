@@ -54,14 +54,45 @@ export function FirstLightOracle() {
     }, 600);
   }, []);
 
-  const onExport = () => {
+  const onExport = async () => {
     if (!card) return;
+    let gatekeeper:
+      | Awaited<ReturnType<typeof buildFirstLightEncounterExport>>["gatekeeper"]
+      | undefined;
+    try {
+      const res = await fetch("/api/gate/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          card_id: card.id,
+          branch_id: "first-light-lab",
+          stance,
+        }),
+      });
+      if (res.ok) {
+        const gate = await res.json();
+        gatekeeper = {
+          diag_verdict: gate.diag_verdict,
+          gates_open: gate.gates_open,
+          parent_sha256: gate.parent_sha256,
+          shores: gate.shores,
+          wire: gate.wire,
+          card_gate: gate.card_gate,
+          glyph_gate: gate.glyph_gate,
+          commute_binding_sha: gate.commute_binding_sha,
+          hypercube_pilot: gate.hypercube_pilot,
+        };
+      }
+    } catch {
+      /* export still allowed without gate bundle */
+    }
     downloadFirstLightEncounter(
       buildFirstLightEncounterExport({
         card,
         authoredInterpretation: interpretation,
         stance,
         note,
+        gatekeeper,
       }),
     );
   };
