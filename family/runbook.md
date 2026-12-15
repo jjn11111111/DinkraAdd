@@ -32,6 +32,7 @@ Then run **Start First Light LAB** again.
 | Page won’t load | Same Wi‑Fi? Firewall blocking? Use this Mac’s `localhost` link. |
 | “command not found: npm” | Install Node.js LTS from [nodejs.org](https://nodejs.org), then in `~/DinkraAdd` run `npm install` once. |
 | Port busy | Quit other Terminal windows running `npm run dev`. |
+| `turbopack` / `Jost` font build error | `rm -rf .next` then `npm run build` again (project uses **webpack** for dev/build). |
 
 ## Not included in living room mode
 
