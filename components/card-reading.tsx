@@ -10,6 +10,7 @@ import { AIReadingChat } from "./ai-reading-chat";
 import { CardPicker } from "./card-picker";
 import { ReadingGate } from "./reading-gate";
 import { useAuth } from "./auth-provider";
+import { useStudioAccess } from "./studio-access-provider";
 import {
   drawCardsWithPolarity,
   getCardById,
@@ -107,7 +108,8 @@ interface CardReadingProps {
 
 export function CardReading({ customSpread, onBackToBuilder }: CardReadingProps) {
   const { recordReading } = useAuth();
-  const [spreadType, setSpreadType] = useState<SpreadType>(customSpread ? "custom" : "three");
+  const { studioUnlocked } = useStudioAccess();
+  const [spreadType, setSpreadType] = useState<SpreadType>(customSpread ? "custom" : "single");
   const [drawnCards, setDrawnCards] = useState<DrawnCard[]>([]);
   const [revealedIndices, setRevealedIndices] = useState<Set<number>>(new Set());
   const [selectedCard, setSelectedCard] = useState<DrawnCard | null>(null);
@@ -169,10 +171,12 @@ export function CardReading({ customSpread, onBackToBuilder }: CardReadingProps)
           polarity: card.polarity,
           adinkraSymbol: card.adinkraSymbol,
         })),
+        undefined,
+        { skipQuota: studioUnlocked },
       );
       setReadingId(typeof id === "string" ? id : undefined);
     },
-    [recordReading, spread.name, spreadType],
+    [recordReading, spread.name, spreadType, studioUnlocked],
   );
 
   useEffect(() => {
@@ -181,27 +185,12 @@ export function CardReading({ customSpread, onBackToBuilder }: CardReadingProps)
     const base = getCardById(handoff.cardId);
     if (!base) return;
 
-    const save = async (cards: DrawnCard[], type: "single" | "three", name: string) => {
-      const id = await recordReading(
-        type,
-        name,
-        cards.map((card) => ({
-          id: card.id,
-          name: card.name,
-          polarity: card.polarity,
-          adinkraSymbol: card.adinkraSymbol,
-        })),
-      );
-      setReadingId(typeof id === "string" ? id : undefined);
-    };
-
     if (handoff.intent === "single-anchor") {
       setSpreadType("single");
       const anchored = withCosmicPolarity(base);
       setDrawnCards([anchored]);
       setRevealedIndices(new Set([0]));
       setHandoffNote(`${base.name} · anchored from the gallery`);
-      void save([anchored], "single", spreadConfigs.single.name);
     } else {
       setSpreadType("three");
       const anchor = withCosmicPolarity(base);
@@ -210,7 +199,6 @@ export function CardReading({ customSpread, onBackToBuilder }: CardReadingProps)
       setDrawnCards(fresh);
       setRevealedIndices(new Set());
       setHandoffNote(`${base.name} · Present position (from gallery)`);
-      void save(fresh, "three", spreadConfigs.three.name);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- one-shot gallery bridge
   }, [recordReading]);
@@ -225,9 +213,8 @@ export function CardReading({ customSpread, onBackToBuilder }: CardReadingProps)
       const cards = drawCardsWithPolarity(spread.positions.length);
       setDrawnCards(cards);
       setIsDrawing(false);
-      void persistReading(cards);
     }, 800);
-  }, [spread.positions.length, persistReading]);
+  }, [spread.positions.length]);
 
   const revealCard = (index: number) => {
     setRevealedIndices((prev) => new Set([...prev, index]));
@@ -253,11 +240,18 @@ export function CardReading({ customSpread, onBackToBuilder }: CardReadingProps)
     setShowCardPicker(false);
     setAIDismissedForSpread(false);
     setReadingId(undefined);
-    void persistReading(cards);
   };
 
+  // Charge daily allowance only after the full spread is revealed (not on initial draw).
+  useEffect(() => {
+    if (drawnCards.length === 0) return;
+    if (revealedIndices.size !== drawnCards.length) return;
+    if (readingId) return;
+    void persistReading(drawnCards);
+  }, [drawnCards, revealedIndices.size, readingId, persistReading]);
+
   return (
-    <ReadingGate spreadType={spreadType}>
+    <ReadingGate spreadType={spreadType} readingInProgress={drawnCards.length > 0}>
       <div className="w-full max-w-6xl mx-auto px-6 py-12">
         {/* Back button for custom spreads */}
         {customSpread && onBackToBuilder && (

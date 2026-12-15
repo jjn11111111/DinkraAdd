@@ -10,7 +10,7 @@ export type MemberUpsellVariant = "signin" | "upgrade" | "limit";
 
 interface MemberUpsellProps {
   variant: MemberUpsellVariant;
-  spreadType?: "celtic" | "custom";
+  spreadType?: "celtic" | "three" | "custom";
   readingMessage?: string;
   /** When false (e.g. member at daily limit), hide upgrade pitch. */
   showUpgrade?: boolean;
@@ -100,8 +100,10 @@ export function MemberUpsell({
   if (variant === "upgrade") {
     const spreadNote =
       spreadType === "celtic"
-        ? "The Celtic Cross spread is for members."
-        : "Custom spreads are for members.";
+        ? "You have used your free Celtic Cross. Membership unlocks unlimited Celtic and three-card readings."
+        : spreadType === "three"
+          ? "You have used your free three-card spread. Membership unlocks unlimited three-card and Celtic readings."
+          : "Custom spreads are for members.";
 
     return (
       <div className="text-center max-w-md">
