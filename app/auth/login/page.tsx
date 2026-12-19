@@ -16,10 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Eye, EyeOff, Sparkles, ArrowLeft } from "lucide-react";
-import {
-  isEmailNotConfirmedMessage,
-  mapAuthErrorMessage,
-} from "@/lib/auth/map-auth-error";
+import { mapAuthErrorMessage } from "@/lib/auth/map-auth-error";
 import { mapNetworkAuthError } from "@/lib/auth/map-network-error";
 
 /** Internal paths only — avoids open redirects from ?next= */
@@ -38,6 +35,7 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [authErrorCode, setAuthErrorCode] = useState<string | null>(null);
   const [resendStatus, setResendStatus] = useState<"idle" | "sending" | "sent">("idle");
 
   const configError =
@@ -81,6 +79,7 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     setError(null);
+    setAuthErrorCode(null);
 
     if (supabaseReady === false) {
       setError(AUTH_UNAVAILABLE_MESSAGE);
@@ -106,6 +105,7 @@ export default function LoginPage() {
       };
 
       if (!res.ok) {
+        setAuthErrorCode(payload.code ?? null);
         setError(mapNetworkAuthError(payload.error ?? "Could not sign in."));
         setLoading(false);
         return;
@@ -205,7 +205,7 @@ export default function LoginPage() {
               <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/30 text-destructive text-sm">
                 {displayError}
                 {displayError === AUTH_UNAVAILABLE_MESSAGE && <AuthDeployerHint />}
-                {(error && isEmailNotConfirmedMessage(error)) && (
+                {authErrorCode === "email_not_confirmed" && (
                   <>
                     <button
                       type="button"
