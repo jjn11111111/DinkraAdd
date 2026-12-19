@@ -35,7 +35,10 @@ import {
 } from "lucide-react";
 import { DATA_PLEDGE, GUEST_YEARLY_READINGS, PRODUCTS } from "@/lib/products";
 import { GUEST_PITCH, MEMBER_PROMISE } from "@/lib/site-brand";
-import { mapAuthErrorMessage } from "@/lib/auth/map-auth-error";
+import {
+  mapAuthErrorMessage,
+} from "@/lib/auth/map-auth-error";
+import { AuthSmtpHint } from "@/components/auth-smtp-hint";
 import { REGISTRATION_INTENT_MEMBER } from "@/lib/auth/registration-intent";
 
 function RegisterContent() {
@@ -130,7 +133,8 @@ function RegisterContent() {
     });
 
     if (error) {
-      setError(mapAuthErrorMessage(error.message));
+      const msg = mapAuthErrorMessage(error.message);
+      setError(msg);
       setLoading(false);
       return;
     }
@@ -423,6 +427,9 @@ function RegisterContent() {
               <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/30 text-destructive text-sm">
                 {displayError}
                 {displayError === AUTH_UNAVAILABLE_MESSAGE && <AuthDeployerHint />}
+                {displayError.toLowerCase().includes("confirmation email") && (
+                  <AuthSmtpHint />
+                )}
               </div>
             )}
 

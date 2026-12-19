@@ -24,11 +24,18 @@ export function mapAuthErrorMessage(raw: string): string {
   }
 
   if (lower.includes("invalid login credentials")) {
-    return "Email or password is incorrect. If you just registered, confirm your email first, or use Forgot password.";
+    return "Email or password is incorrect. Use Forgot password if you need to reset your password.";
   }
 
   if (lower.includes("email not confirmed")) {
     return "Please confirm your email before signing in. Check your inbox and spam folder for the confirmation link.";
+  }
+
+  if (
+    lower.includes("error sending confirmation email") ||
+    lower.includes("sending confirmation email")
+  ) {
+    return "We could not send a confirmation email. The site operator must configure SMTP in Supabase (see Authentication → Emails). Until then, they can confirm your account manually in Supabase → Users.";
   }
 
   if (lower.includes("rate limit") || lower.includes("too many requests")) {
