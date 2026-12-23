@@ -1,7 +1,9 @@
 "use client";
 
+import { memo } from "react";
+
 /** Dual portal wheels — CSS spin (stable-friendly, keeps the hero identity). */
-export function HeroPortalSpinner({ className = "" }: { className?: string }) {
+function HeroPortalSpinnerInner({ className = "" }: { className?: string }) {
   return (
     <div
       className={`hero-portal-spinner-outer w-72 h-72 md:w-96 md:h-96 lg:w-[28rem] lg:h-[28rem] mx-auto overflow-visible ${className}`}
@@ -29,3 +31,5 @@ export function HeroPortalSpinner({ className = "" }: { className?: string }) {
     </div>
   );
 }
+
+export const HeroPortalSpinner = memo(HeroPortalSpinnerInner);

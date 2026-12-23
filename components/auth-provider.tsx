@@ -7,6 +7,7 @@ import {
   useState,
   useCallback,
   useRef,
+  useMemo,
   type ReactNode,
 } from "react";
 import { usePathname } from "next/navigation";
@@ -78,6 +79,19 @@ function optimisticProfileFromUser(u: User): UserProfile {
   };
 }
 
+function profilesEqual(a: UserProfile | null, b: UserProfile | null): boolean {
+  if (a === b) return true;
+  if (!a || !b) return false;
+  return (
+    a.id === b.id &&
+    a.email === b.email &&
+    a.accountType === b.accountType &&
+    a.readingsThisYear === b.readingsThisYear &&
+    a.lastReadingDate === b.lastReadingDate &&
+    a.yearStarted === b.yearStarted
+  );
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [user, setUser] = useState<User | null>(null);
@@ -86,6 +100,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
   /** One automatic Stripe→profile check per page session for guests (avoids duplicate calls). */
   const guestMembershipSyncDone = useRef(false);
+  const initAuthFinished = useRef(false);
+  const profileHydrateInFlight = useRef<string | null>(null);
 
   const onPkceCallback =
     pathname === "/auth/callback" ||
@@ -184,7 +200,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const result = await syncMembershipFromStripe();
         if (result.ok && result.status === "updated_member") {
           guestMembershipSyncDone.current = true;
-          setProfile(await fetchProfile(currentUser));
+          applyProfile(await fetchProfile(currentUser));
         } else if (result.ok) {
           guestMembershipSyncDone.current = true;
         } else if (!force) {
@@ -220,17 +236,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
   }, [user, supabase]);
 
+  const applyProfile = useCallback((next: UserProfile | null) => {
+    setProfile((prev) => (profilesEqual(prev, next) ? prev : next));
+  }, []);
+
+  const hydrateProfile = useCallback(
+    async (sessionUser: User) => {
+      if (profileHydrateInFlight.current === sessionUser.id) return;
+      profileHydrateInFlight.current = sessionUser.id;
+      try {
+        await ensureUserProfile();
+        const userProfile = await fetchProfile(sessionUser);
+        applyProfile(userProfile);
+        void refreshPremiumTrials(sessionUser.id);
+        void tryStripeMembershipSync(sessionUser, userProfile);
+      } finally {
+        profileHydrateInFlight.current = null;
+      }
+    },
+    [applyProfile, fetchProfile, refreshPremiumTrials, tryStripeMembershipSync],
+  );
+
   const refreshProfile = useCallback(async () => {
     if (user) {
       const newProfile = await fetchProfile(user);
-      setProfile(newProfile);
+      applyProfile(newProfile);
       await refreshPremiumTrials();
       if (newProfile.accountType !== "member") {
         guestMembershipSyncDone.current = false;
         void tryStripeMembershipSync(user, newProfile, true);
       }
     }
-  }, [user, fetchProfile, tryStripeMembershipSync, refreshPremiumTrials]);
+  }, [user, fetchProfile, tryStripeMembershipSync, refreshPremiumTrials, applyProfile]);
 
   useEffect(() => {
     if (!supabase) {
@@ -258,24 +295,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setUser(currentUser);
 
           if (currentUser) {
-            setProfile(optimisticProfileFromUser(currentUser));
+            applyProfile(optimisticProfileFromUser(currentUser));
           } else {
-            setProfile(null);
+            applyProfile(null);
           }
         } catch (error) {
           console.error("Auth initialization error:", error);
         } finally {
           setIsLoading(false);
+          initAuthFinished.current = true;
         }
 
         if (currentUser) {
-          void (async () => {
-            await ensureUserProfile();
-            const userProfile = await fetchProfile(currentUser!);
-            setProfile(userProfile);
-            void refreshPremiumTrials(currentUser!.id);
-            void tryStripeMembershipSync(currentUser!, userProfile);
-          })();
+          void hydrateProfile(currentUser);
         }
       }
     };
@@ -284,27 +316,39 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (_event, session) => {
+    } = supabase.auth.onAuthStateChange(async (event, session) => {
+      if (event === "INITIAL_SESSION") {
+        return;
+      }
+      if (event === "TOKEN_REFRESHED") {
+        setUser(session?.user ?? null);
+        return;
+      }
+
       setUser(session?.user ?? null);
 
       if (session?.user) {
-        setProfile(optimisticProfileFromUser(session.user));
-        void (async () => {
-          await ensureUserProfile();
-          const userProfile = await fetchProfile(session.user);
-          setProfile(userProfile);
-          void refreshPremiumTrials(session.user.id);
-          void tryStripeMembershipSync(session.user, userProfile);
-        })();
+        setProfile((prev) => {
+          if (prev?.id === session.user.id) return prev;
+          const next = optimisticProfileFromUser(session.user);
+          return profilesEqual(prev, next) ? prev! : next;
+        });
+        if (event === "SIGNED_IN" && initAuthFinished.current) {
+          void hydrateProfile(session.user);
+        } else if (event === "SIGNED_IN" && !initAuthFinished.current) {
+          /* initAuth will hydrate */
+        } else if (event !== "SIGNED_IN") {
+          void hydrateProfile(session.user);
+        }
       } else {
         guestMembershipSyncDone.current = false;
-        setProfile(null);
+        applyProfile(null);
         setPremiumTrials(EMPTY_TRIALS);
       }
     });
 
     return () => subscription.unsubscribe();
-  }, [supabase, fetchProfile, tryStripeMembershipSync, refreshPremiumTrials]);
+  }, [supabase, hydrateProfile, applyProfile]);
 
   const signOut = async () => {
     guestMembershipSyncDone.current = false;
@@ -312,7 +356,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await supabase.auth.signOut();
     }
     setUser(null);
-    setProfile(null);
+    applyProfile(null);
     setPremiumTrials(EMPTY_TRIALS);
   };
 
@@ -391,7 +435,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return readingData?.id || false;
   };
 
-  const calculateReadingPermissions = () => {
+  const readingPermissions = useMemo(() => {
     if (!profile) {
       return {
         canPerformReading: false,
@@ -399,24 +443,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         readingMessage: "Please sign in to perform readings",
       };
     }
-
     const currentYear = new Date().getFullYear();
     const today = new Date().toISOString().split("T")[0];
-
     if (profile.accountType === "guest") {
-      const yearlyCount = profile.yearStarted === currentYear
-        ? profile.readingsThisYear
-        : 0;
+      const yearlyCount =
+        profile.yearStarted === currentYear ? profile.readingsThisYear : 0;
       const remaining = Math.max(0, 7 - yearlyCount);
       return {
         canPerformReading: remaining > 0,
         remainingReadings: remaining,
-        readingMessage: remaining > 0
-          ? `${remaining} single-card reading${remaining !== 1 ? "s" : ""} remaining this year`
-          : "You have used all guest single-card readings this year. Upgrade for a daily draw plus premium spreads.",
+        readingMessage:
+          remaining > 0
+            ? `${remaining} single-card reading${remaining !== 1 ? "s" : ""} remaining this year`
+            : "You have used all guest single-card readings this year. Upgrade for a daily draw plus premium spreads.",
       };
     }
-
     const lastDate = profile.lastReadingDate?.split("T")[0];
     const canRead = lastDate !== today;
     return {
@@ -426,29 +467,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         ? "1 daily single-card draw available"
         : "Today's daily single-card draw is used. Three-card and Celtic are not daily draws—membership unlocks unlimited use after your one free taste.",
     };
-  };
+  }, [profile]);
 
-  const { canPerformReading, remainingReadings, readingMessage } = calculateReadingPermissions();
+  const contextValue = useMemo<AuthContextType>(
+    () => ({
+      user,
+      profile,
+      isLoading,
+      isAuthenticated: !!user,
+      canPerformReading: readingPermissions.canPerformReading,
+      remainingReadings: readingPermissions.remainingReadings,
+      readingMessage: readingPermissions.readingMessage,
+      refreshProfile,
+      signOut,
+      recordReading,
+      premiumTrials,
+      refreshPremiumTrials,
+    }),
+    [
+      user,
+      profile,
+      isLoading,
+      readingPermissions,
+      refreshProfile,
+      signOut,
+      recordReading,
+      premiumTrials,
+      refreshPremiumTrials,
+    ],
+  );
 
   return (
-    <AuthContext.Provider
-      value={{
-        user,
-        profile,
-        isLoading,
-        isAuthenticated: !!user,
-        canPerformReading,
-        remainingReadings,
-        readingMessage,
-        refreshProfile,
-        signOut,
-        recordReading,
-        premiumTrials,
-        refreshPremiumTrials,
-      }}
-    >
-      {children}
-    </AuthContext.Provider>
+    <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>
   );
 }
 

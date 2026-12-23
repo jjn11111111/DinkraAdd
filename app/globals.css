@@ -349,6 +349,11 @@
 /* Smooth scroll behavior */
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+html[data-stable-ui="1"] {
+  scroll-behavior: auto;
 }
 
 /* Reduce motion for accessibility */

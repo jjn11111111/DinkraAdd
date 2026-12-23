@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import { motion } from "framer-motion";
 import { HeroSection } from "@/components/hero-section";
 import { ParallaxSection, RevealOnScroll } from "@/components/parallax-layers";
@@ -64,7 +65,7 @@ function FeatureCard({
   );
 }
 
-export function DeckHomeView() {
+function DeckHomeViewInner() {
   const { navigate } = useDeckSpa();
   const stableUi = preferStableUi();
 
@@ -155,3 +156,5 @@ export function DeckHomeView() {
     </>
   );
 }
+
+export const DeckHomeView = memo(DeckHomeViewInner);

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Menu, X, Sparkles, User, LogOut, Crown } from "lucide-react";
+import { Menu, X, Sparkles, LogOut } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { AISettingsModal } from "./ai-settings-modal";
@@ -9,6 +9,7 @@ import { useAuth } from "./auth-provider";
 import Link from "next/link";
 import { preferStableUi } from "@/lib/stable-ui";
 import type { DeckView } from "@/lib/deck-routes";
+import { NavAccountCluster } from "@/components/nav-account-cluster";
 
 type View = DeckView;
 
@@ -65,7 +66,7 @@ function NavChrome({
 function NavigationStable({ currentView, onNavigate }: NavigationProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showAISettings, setShowAISettings] = useState(false);
-  const { isAuthenticated, profile, signOut, isLoading } = useAuth();
+  const { isAuthenticated, profile, signOut } = useAuth();
 
   return (
     <NavChrome stable>
@@ -113,53 +114,7 @@ function NavigationStable({ currentView, onNavigate }: NavigationProps) {
         </div>
 
         <div className="flex items-center gap-2 min-h-9 justify-end shrink-0">
-          {profile?.accountType !== "member" && (
-            <Link href="/pricing" className="hidden md:block">
-              <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-primary">
-                Membership
-              </Button>
-            </Link>
-          )}
-          {isLoading ? (
-            <div
-              className="hidden md:block h-9 w-[5.5rem] rounded-md bg-muted/40"
-              aria-hidden
-            />
-          ) : (
-            <>
-              {isAuthenticated ? (
-                <div className="flex items-center gap-2">
-                  <Link href="/portal">
-                    <Button variant="ghost" size="sm" className="gap-2">
-                      {profile?.accountType === "member" ? (
-                        <Crown className="w-4 h-4 text-primary" />
-                      ) : (
-                        <User className="w-4 h-4" />
-                      )}
-                      <span className="hidden sm:inline">
-                        {profile?.email?.split("@")[0] || "Portal"}
-                      </span>
-                    </Button>
-                  </Link>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={signOut}
-                    className="hidden sm:flex"
-                  >
-                    <LogOut className="w-4 h-4" />
-                  </Button>
-                </div>
-              ) : (
-                <Link href="/auth/login">
-                  <Button variant="ghost" size="sm">
-                    Sign In
-                  </Button>
-                </Link>
-              )}
-            </>
-          )}
-
+          <NavAccountCluster />
           <Button
             variant="ghost"
             size="icon"
@@ -238,7 +193,7 @@ function NavigationStable({ currentView, onNavigate }: NavigationProps) {
 function NavigationMotion({ currentView, onNavigate }: NavigationProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showAISettings, setShowAISettings] = useState(false);
-  const { isAuthenticated, profile, signOut, isLoading } = useAuth();
+  const { isAuthenticated, profile, signOut } = useAuth();
 
   return (
     <NavChrome stable={false}>
@@ -310,53 +265,7 @@ function NavigationMotion({ currentView, onNavigate }: NavigationProps) {
         </div>
 
         <div className="flex items-center gap-2 min-h-9 justify-end shrink-0">
-          {profile?.accountType !== "member" && (
-            <Link href="/pricing" className="hidden md:block">
-              <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-primary">
-                Membership
-              </Button>
-            </Link>
-          )}
-          {isLoading ? (
-            <div
-              className="hidden md:block h-9 w-[5.5rem] rounded-md bg-muted/40"
-              aria-hidden
-            />
-          ) : (
-            <>
-              {isAuthenticated ? (
-                <div className="flex items-center gap-2">
-                  <Link href="/portal">
-                    <Button variant="ghost" size="sm" className="gap-2">
-                      {profile?.accountType === "member" ? (
-                        <Crown className="w-4 h-4 text-primary" />
-                      ) : (
-                        <User className="w-4 h-4" />
-                      )}
-                      <span className="hidden sm:inline">
-                        {profile?.email?.split("@")[0] || "Portal"}
-                      </span>
-                    </Button>
-                  </Link>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={signOut}
-                    className="hidden sm:flex"
-                  >
-                    <LogOut className="w-4 h-4" />
-                  </Button>
-                </div>
-              ) : (
-                <Link href="/auth/login">
-                  <Button variant="ghost" size="sm">
-                    Sign In
-                  </Button>
-                </Link>
-              )}
-            </>
-          )}
-
+          <NavAccountCluster />
           <Button
             variant="ghost"
             size="icon"
