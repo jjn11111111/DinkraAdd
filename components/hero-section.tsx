@@ -15,6 +15,7 @@ import {
 import { isHolographicaEnabled } from "@/lib/holographica";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { preferStableUi } from "@/lib/stable-ui";
+import { HeroPortalSpinner } from "@/components/hero-portal-spinner";
 
 interface HeroSectionProps {
   onExplore: () => void;
@@ -26,8 +27,9 @@ function HeroSectionStable({ onExplore, onReading, onSpinCycle }: HeroSectionPro
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20">
       <div className="absolute inset-0 opacity-10 pointer-events-none bg-[url(/images/guidebook/adinkra-symbols-grid.jpeg)] bg-cover bg-center" />
-      <div className="relative z-10 text-center max-w-3xl">
-        <h1 className="text-5xl md:text-7xl font-bold tracking-wider gold-shimmer mb-6">
+      <div className="relative z-10 text-center max-w-4xl">
+        <HeroPortalSpinner className="mb-6" />
+        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-wider gold-shimmer mb-6">
           ADINKRAROTA
         </h1>
         <p className="text-lg text-muted-foreground font-serif mb-4 italic">

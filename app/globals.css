@@ -437,6 +437,64 @@ html[data-stable-ui="1"] nav.fixed {
   background-color: hsl(var(--background) / 0.95);
 }
 
+/* Hero portal wheels — CSS rotation (stable UI keeps this; no Framer parallax) */
+.hero-portal-spinner {
+  contain: layout style;
+}
+
+.hero-portal-wheel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 9999px;
+}
+
+.hero-portal-wheel--back {
+  filter: drop-shadow(0 0 30px rgba(233, 30, 140, 0.3))
+    drop-shadow(0 0 60px rgba(0, 184, 148, 0.2));
+}
+
+.hero-portal-wheel--front {
+  opacity: 0.45;
+  filter: drop-shadow(0 0 20px rgba(0, 184, 148, 0.4)) brightness(1.08);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-portal-spinner {
+    animation: hero-portal-float 4s ease-in-out infinite;
+  }
+
+  .hero-portal-wheel--back {
+    animation: hero-portal-rotate-cw 90s linear infinite;
+  }
+
+  .hero-portal-wheel--front {
+    animation: hero-portal-rotate-ccw 60s linear infinite;
+  }
+}
+
+@keyframes hero-portal-float {
+  0%,
+  100% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes hero-portal-rotate-cw {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hero-portal-rotate-ccw {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
 /* Enhanced 3D card hover effect */
 .card-3d-hover {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
