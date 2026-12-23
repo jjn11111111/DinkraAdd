@@ -1,7 +1,10 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { mapAuthErrorMessage } from "@/lib/auth/map-auth-error";
+import {
+  isEmailNotConfirmedMessage,
+  mapAuthErrorMessage,
+} from "@/lib/auth/map-auth-error";
 import { isLikelyNetworkAuthError } from "@/lib/auth/map-network-error";
 import { getServerAuthCookieOptions } from "@/lib/supabase/auth-cookie-options";
 import { getSupabaseConfig } from "@/lib/supabase/env";
@@ -47,11 +50,9 @@ export async function POST(request: Request) {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) {
       const message = mapAuthErrorMessage(error.message);
-      const code =
-        error.message.toLowerCase().includes("email not confirmed") ||
-        message.toLowerCase().includes("confirm your email")
-          ? "email_not_confirmed"
-          : null;
+      const code = isEmailNotConfirmedMessage(error.message)
+        ? "email_not_confirmed"
+        : null;
       return NextResponse.json({ error: message, code }, { status: 401 });
     }
 
