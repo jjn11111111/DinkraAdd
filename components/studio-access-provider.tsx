@@ -5,9 +5,11 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useState,
   type ReactNode,
 } from "react";
+import { ContextSubtree } from "@/components/context-subtree";
 
 interface StudioAccessContextValue {
   studioUnlocked: boolean;
@@ -76,18 +78,28 @@ export function StudioAccessProvider({ children }: { children: ReactNode }) {
     setStudioUnlocked(false);
   }, []);
 
+  const value = useMemo(
+    () => ({
+      studioUnlocked,
+      configured,
+      isChecking,
+      refreshStudioStatus,
+      unlockWithCode,
+      lockStudio,
+    }),
+    [
+      studioUnlocked,
+      configured,
+      isChecking,
+      refreshStudioStatus,
+      unlockWithCode,
+      lockStudio,
+    ],
+  );
+
   return (
-    <StudioAccessContext.Provider
-      value={{
-        studioUnlocked,
-        configured,
-        isChecking,
-        refreshStudioStatus,
-        unlockWithCode,
-        lockStudio,
-      }}
-    >
-      {children}
+    <StudioAccessContext.Provider value={value}>
+      <ContextSubtree>{children}</ContextSubtree>
     </StudioAccessContext.Provider>
   );
 }

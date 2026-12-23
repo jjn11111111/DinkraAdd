@@ -6,7 +6,9 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/components/auth-provider";
 
 /** Fixed-width auth controls so sign-in does not shift the whole header. */
-export function NavAccountCluster({ className = "" }: { className?: string }) {
+import { memo } from "react";
+
+function NavAccountClusterInner({ className = "" }: { className?: string }) {
   const { isAuthenticated, profile, signOut, isLoading } = useAuth();
   const showMembership = profile?.accountType !== "member";
 
@@ -65,3 +67,5 @@ export function NavAccountCluster({ className = "" }: { className?: string }) {
     </div>
   );
 }
+
+export const NavAccountCluster = memo(NavAccountClusterInner);

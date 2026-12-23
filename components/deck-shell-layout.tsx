@@ -1,11 +1,16 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import { Navigation } from "@/components/navigation";
+import { ContextSubtree } from "@/components/context-subtree";
 import { ParallaxStarfield, CosmicOrbs } from "@/components/parallax-layers";
 import { FOOTER_LINE } from "@/lib/site-brand";
 import { preferStableUi } from "@/lib/stable-ui";
 import { DeckSpaProvider, useDeckSpa } from "@/components/deck-spa-provider";
+
+const DeckMain = memo(function DeckMain({ children }: { children: ReactNode }) {
+  return <main className="relative z-10 pt-16">{children}</main>;
+});
 
 function DeckShellInner({ children }: { children: ReactNode }) {
   const { currentView, navigate } = useDeckSpa();
@@ -22,7 +27,9 @@ function DeckShellInner({ children }: { children: ReactNode }) {
 
       <Navigation currentView={currentView} onNavigate={navigate} />
 
-      <main className="relative z-10 pt-16">{children}</main>
+      <DeckMain>
+        <ContextSubtree>{children}</ContextSubtree>
+      </DeckMain>
 
       <footer className="relative z-10 py-8 px-6 border-t border-border bg-background/50">
         <div className="max-w-6xl mx-auto text-center">

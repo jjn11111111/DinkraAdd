@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { ContextSubtree } from "@/components/context-subtree";
 import { usePathname, useRouter } from "next/navigation";
 import type { CustomSpread } from "@/components/spread-builder";
 import {
@@ -157,6 +158,8 @@ export function DeckSpaProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <DeckSpaContext.Provider value={value}>{children}</DeckSpaContext.Provider>
+    <DeckSpaContext.Provider value={value}>
+      <ContextSubtree>{children}</ContextSubtree>
+    </DeckSpaContext.Provider>
   );
 }
