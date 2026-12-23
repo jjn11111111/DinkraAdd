@@ -195,19 +195,22 @@ export default function AdinkrarotaApp() {
 
               {/* About section with parallax */}
               <section className="py-20 px-6 bg-secondary/30 relative overflow-hidden">
-                {/* Parallax background elements */}
-                <motion.div 
-                  className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl"
-                  style={{ y: -50 }}
-                  animate={{ y: [-50, -30, -50], x: [0, 20, 0] }}
-                  transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-                />
-                <motion.div 
-                  className="absolute bottom-0 left-0 w-80 h-80 bg-accent/5 rounded-full blur-3xl"
-                  animate={{ y: [0, -30, 0], x: [0, -20, 0] }}
-                  transition={{ duration: 15, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-                />
-                
+                {!stableUi && (
+                  <>
+                    <motion.div
+                      className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl"
+                      style={{ y: -50 }}
+                      animate={{ y: [-50, -30, -50], x: [0, 20, 0] }}
+                      transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+                    />
+                    <motion.div
+                      className="absolute bottom-0 left-0 w-80 h-80 bg-accent/5 rounded-full blur-3xl"
+                      animate={{ y: [0, -30, 0], x: [0, -20, 0] }}
+                      transition={{ duration: 15, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+                    />
+                  </>
+                )}
+
                 <div className="max-w-4xl mx-auto text-center relative z-10">
                   <RevealOnScroll>
                     <h2 className="text-3xl font-bold text-gold-gradient mb-6">
@@ -335,6 +338,19 @@ function FeatureCard({
   description: string;
   symbol: string;
 }) {
+  if (preferStableUi()) {
+    return (
+      <div className="p-8 rounded-xl mystical-border bg-card/50 text-center h-full">
+        <div className="w-16 h-16 mx-auto mb-6 rounded-full border border-primary/30 flex items-center justify-center">
+          <span className="text-2xl font-serif text-gold-gradient">{symbol}</span>
+        </div>
+        <h3 className="text-xl font-semibold text-primary mb-3">{title}</h3>
+        <p className="text-muted-foreground font-serif text-sm leading-relaxed">
+          {description}
+        </p>
+      </div>
+    );
+  }
   return (
     <motion.div
       whileHover={{ 

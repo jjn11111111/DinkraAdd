@@ -3,6 +3,7 @@
 import { useRef, useEffect } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { useMouseParallax, useScrollParallax } from "@/hooks/use-parallax";
+import { preferStableUi } from "@/lib/stable-ui";
 
 // Floating cosmic orbs with mouse parallax
 export function CosmicOrbs() {
@@ -145,7 +146,7 @@ interface ParallaxSectionProps {
   direction?: "up" | "down";
 }
 
-export function ParallaxSection({ children, className = "", speed = 0.3, direction = "up" }: ParallaxSectionProps) {
+function ParallaxSectionMotion({ children, className = "", speed = 0.3, direction = "up" }: ParallaxSectionProps) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -161,6 +162,13 @@ export function ParallaxSection({ children, className = "", speed = 0.3, directi
       {children}
     </motion.div>
   );
+}
+
+export function ParallaxSection(props: ParallaxSectionProps) {
+  if (preferStableUi()) {
+    return <div className={props.className}>{props.children}</div>;
+  }
+  return <ParallaxSectionMotion {...props} />;
 }
 
 // Floating element with gentle drift
@@ -210,7 +218,7 @@ interface RevealOnScrollProps {
   delay?: number;
 }
 
-export function RevealOnScroll({ children, className = "", delay = 0 }: RevealOnScrollProps) {
+function RevealOnScrollMotion({ children, className = "", delay = 0 }: RevealOnScrollProps) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -231,4 +239,11 @@ export function RevealOnScroll({ children, className = "", delay = 0 }: RevealOn
       {children}
     </motion.div>
   );
+}
+
+export function RevealOnScroll(props: RevealOnScrollProps) {
+  if (preferStableUi()) {
+    return <div className={props.className}>{props.children}</div>;
+  }
+  return <RevealOnScrollMotion {...props} />;
 }

@@ -4,6 +4,7 @@ import { Bebas_Neue, Jost, Oswald } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { AuthProvider } from '@/components/auth-provider'
+import { StableUiRoot } from '@/components/stable-ui-root'
 import { StudioAccessProvider } from '@/components/studio-access-provider'
 import { AuthReturnRedirect } from '@/components/auth-return-redirect'
 import { SupabaseRuntimeConfig } from '@/components/supabase-runtime-config'
@@ -78,10 +79,12 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const stableUi = process.env.NEXT_PUBLIC_ADINKRAROTA_STABLE_UI !== "0";
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" {...(stableUi ? { "data-stable-ui": "1" } : {})}>
       <body className={`${bebasNeue.variable} ${oswald.variable} ${jost.variable} font-sans antialiased`}>
         <SupabaseRuntimeConfig />
+        <StableUiRoot />
         <AuthReturnRedirect />
         <AuthProvider>
           <StudioAccessProvider>{children}</StudioAccessProvider>

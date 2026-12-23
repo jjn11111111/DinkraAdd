@@ -14,6 +14,7 @@ import {
 } from "@/lib/site-brand";
 import { isHolographicaEnabled } from "@/lib/holographica";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { preferStableUi } from "@/lib/stable-ui";
 
 interface HeroSectionProps {
   onExplore: () => void;
@@ -21,11 +22,61 @@ interface HeroSectionProps {
   onSpinCycle?: () => void;
 }
 
-export function HeroSection({ onExplore, onReading, onSpinCycle }: HeroSectionProps) {
+function HeroSectionStable({ onExplore, onReading, onSpinCycle }: HeroSectionProps) {
+  return (
+    <section className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20">
+      <div className="absolute inset-0 opacity-10 pointer-events-none bg-[url(/images/guidebook/adinkra-symbols-grid.jpeg)] bg-cover bg-center" />
+      <div className="relative z-10 text-center max-w-3xl">
+        <h1 className="text-5xl md:text-7xl font-bold tracking-wider gold-shimmer mb-6">
+          ADINKRAROTA
+        </h1>
+        <p className="text-lg text-muted-foreground font-serif mb-4 italic">
+          Error-correcting wisdom
+        </p>
+        <p className="text-sm md:text-base text-muted-foreground/90 font-serif mb-8">
+          {FUSION_TAGLINE}
+        </p>
+        <p className="text-sm text-foreground/90 font-serif mb-10">
+          {HOME_INSTRUMENT_LINE}
+        </p>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <Button size="lg" onClick={onReading} className="gap-2 px-8">
+            <Sparkles className="w-5 h-5" />
+            Begin Reading
+          </Button>
+          <Button size="lg" variant="outline" onClick={onExplore} className="gap-2 px-8">
+            <BookOpen className="w-5 h-5" />
+            Explore the Deck
+          </Button>
+          <Button size="lg" variant="secondary" asChild className="gap-2 px-8">
+            <Link href="/pricing">
+              <Crown className="w-5 h-5" />
+              Member · $2.22/mo
+            </Link>
+          </Button>
+        </div>
+        {onSpinCycle && (
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={onSpinCycle}
+            className="mt-4 gap-2 text-muted-foreground font-serif"
+          >
+            <RefreshCw className="w-4 h-4" />
+            Spin Cycle
+          </Button>
+        )}
+        <p className="mt-12 text-xs text-muted-foreground font-serif">{CULTURAL_ATTRIBUTION}</p>
+      </div>
+    </section>
+  );
+}
+
+function HeroSectionMotion({ onExplore, onReading, onSpinCycle }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const mousePosition = useMouseParallax({ strength: 25, easing: 0.04 });
   const heroHolo = isHolographicaEnabled() && !usePrefersReducedMotion();
-  
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
@@ -391,4 +442,11 @@ export function HeroSection({ onExplore, onReading, onSpinCycle }: HeroSectionPr
       </motion.div>
     </section>
   );
+}
+
+export function HeroSection(props: HeroSectionProps) {
+  if (preferStableUi()) {
+    return <HeroSectionStable {...props} />;
+  }
+  return <HeroSectionMotion {...props} />;
 }

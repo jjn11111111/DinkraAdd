@@ -14,6 +14,7 @@ import { NodalConvergencePanel } from "./nodal-convergence-panel";
 import { isHolographicaEnabled } from "@/lib/holographica";
 import { useHolographicaOrbit } from "@/hooks/use-holographica-orbit";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { preferStableUi } from "@/lib/stable-ui";
 
 // Helper to check if card has polarity (is a DrawnCard)
 function hasPolarity(card: CardType | DrawnCard): card is DrawnCard {
@@ -36,9 +37,10 @@ export function ImmersiveCardViewer({
   const [zoom, setZoom] = useState(1);
   const [isFlipped, setIsFlipped] = useState(false);
   const [showDetails, setShowDetails] = useState(true); // Auto-show details by default
+  const stableUi = preferStableUi();
   const holographica = isHolographicaEnabled();
   const reducedMotion = usePrefersReducedMotion();
-  const holoFx = holographica && !reducedMotion;
+  const holoFx = !stableUi && holographica && !reducedMotion;
   const { orbitYaw, onPointerDown, onPointerMove, onPointerUp } = useHolographicaOrbit(
     holoFx && !isFlipped
   );
@@ -235,8 +237,8 @@ export function ImmersiveCardViewer({
         <div
           ref={containerRef}
           className="flex-1 flex items-center justify-center perspective-1000"
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
+          onMouseMove={stableUi ? undefined : handleMouseMove}
+          onMouseLeave={stableUi ? undefined : handleMouseLeave}
         >
           <motion.div
             animate={holoFx ? { y: [0, -8, 0] } : { y: 0 }}
@@ -249,16 +251,16 @@ export function ImmersiveCardViewer({
           <motion.div
             className="relative preserve-3d cursor-grab active:cursor-grabbing"
             style={{
-              rotateX: isFlipped ? 0 : rotateX,
-              rotateY: isFlipped ? 180 : rotateY,
+              rotateX: stableUi || isFlipped ? 0 : rotateX,
+              rotateY: stableUi ? 0 : isFlipped ? 180 : rotateY,
               scale: zoom,
               transformStyle: "preserve-3d",
             }}
             transition={{ type: "spring", damping: 20, stiffness: 100 }}
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={onPointerUp}
-            onPointerCancel={onPointerUp}
+            onPointerDown={stableUi ? undefined : onPointerDown}
+            onPointerMove={stableUi ? undefined : onPointerMove}
+            onPointerUp={stableUi ? undefined : onPointerUp}
+            onPointerCancel={stableUi ? undefined : onPointerUp}
           >
             {/* Card Front */}
             <motion.div

@@ -426,6 +426,17 @@ html {
   }
 }
 
+/* Stable UI (lib/stable-ui.ts default) — less GPU churn */
+html[data-stable-ui="1"] .backdrop-blur-md,
+html[data-stable-ui="1"] .backdrop-blur-sm {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-stable-ui="1"] nav.fixed {
+  background-color: hsl(var(--background) / 0.95);
+}
+
 /* Enhanced 3D card hover effect */
 .card-3d-hover {
   transition: transform 0.3s ease, box-shadow 0.3s ease;

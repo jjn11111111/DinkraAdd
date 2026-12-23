@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { AISettingsModal } from "./ai-settings-modal";
 import { useAuth } from "./auth-provider";
 import Link from "next/link";
+import { preferStableUi } from "@/lib/stable-ui";
 
 type View = "home" | "gallery" | "reading" | "guidebook" | "spread-builder" | "spin-cycle";
 
@@ -16,6 +17,15 @@ interface NavigationProps {
 }
 
 export function Navigation({ currentView, onNavigate }: NavigationProps) {
+  const stable = preferStableUi();
+  const Nav = stable ? "nav" : motion.nav;
+  const navShellProps = stable
+    ? {}
+    : {
+        initial: { y: -100, opacity: 0 } as const,
+        animate: { y: 0, opacity: 1 } as const,
+        transition: { delay: 0.2 },
+      };
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showAISettings, setShowAISettings] = useState(false);
   const { isAuthenticated, profile, signOut, isLoading } = useAuth();
@@ -30,11 +40,11 @@ export function Navigation({ currentView, onNavigate }: NavigationProps) {
   ];
 
   return (
-    <motion.nav
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ delay: 0.2 }}
-      className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border"
+    <Nav
+      {...navShellProps}
+      className={`fixed top-0 left-0 right-0 z-50 border-b border-border ${
+        stable ? "bg-background/95" : "bg-background/80 backdrop-blur-md"
+      }`}
     >
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Logo with hover effect */}
@@ -239,6 +249,6 @@ export function Navigation({ currentView, onNavigate }: NavigationProps) {
         isOpen={showAISettings}
         onClose={() => setShowAISettings(false)}
       />
-    </motion.nav>
+    </Nav>
   );
 }

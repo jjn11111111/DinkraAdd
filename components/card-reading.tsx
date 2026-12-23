@@ -8,6 +8,7 @@ import { CardThumbnail } from "./card-thumbnail";
 import { ImmersiveCardViewer } from "./immersive-card-viewer";
 import { isHolographicaEnabled } from "@/lib/holographica";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { preferStableUi } from "@/lib/stable-ui";
 import { AIReadingChat } from "./ai-reading-chat";
 import { CardPicker } from "./card-picker";
 import { ReadingGate } from "./reading-gate";
@@ -539,8 +540,88 @@ function SpreadCard({
 }: SpreadCardProps) {
   const suitData = suitInfo[card.suit];
   const isReversed = card.polarity === "reversed";
+  const stableUi = preferStableUi();
   const holoSpread =
-    isHolographicaEnabled() && !usePrefersReducedMotion() && isRevealed;
+    !stableUi &&
+    isHolographicaEnabled() &&
+    !usePrefersReducedMotion() &&
+    isRevealed;
+
+  const interpretationBody = isRevealed ? (
+    <>
+      <div className="flex justify-center mb-2">
+        <span
+          className={`px-3 py-1 text-xs font-semibold rounded-full ${
+            isReversed
+              ? "bg-purple-900/30 text-purple-300 border border-purple-700/50"
+              : "bg-primary/20 text-primary border border-primary/30"
+          }`}
+        >
+          {isReversed ? "Shadow Aspect" : "Light Aspect"}
+        </span>
+      </div>
+      <p className="text-sm font-serif text-foreground/80">
+        <span style={{ color: suitData.color }}>{card.adinkraSymbol}</span>
+        {" — "}
+        {card.polarityKeywords.join(", ")}
+      </p>
+    </>
+  ) : null;
+
+  const cardFlip = (
+    <div className="perspective-1000 w-full max-w-[200px]">
+      <div
+        className="relative preserve-3d cursor-pointer transition-transform duration-500 ease-out"
+        style={{ transform: isRevealed ? "rotateY(0deg)" : "rotateY(180deg)" }}
+        onClick={() => (isRevealed ? onSelect() : onReveal())}
+      >
+        <div
+          className="w-full aspect-[2/3] rounded-lg overflow-hidden backface-hidden"
+          style={{
+            backfaceVisibility: "hidden",
+            transform: isRevealed && isReversed ? "rotate(180deg)" : undefined,
+          }}
+        >
+          <CardThumbnail card={card} interactive={false} />
+        </div>
+        <div
+          className="absolute inset-0 w-full aspect-[2/3] rounded-lg overflow-hidden backface-hidden mystical-border bg-card"
+          style={{
+            backfaceVisibility: "hidden",
+            transform: "rotateY(180deg)",
+          }}
+        >
+          <Image
+            src={CARD_BACK_IMAGE}
+            alt="Card back"
+            fill
+            className="object-contain"
+          />
+          <div className="absolute inset-1 border border-primary/30 rounded-md" />
+          <p className="absolute bottom-4 left-0 right-0 text-center text-xs text-white font-serif drop-shadow-lg">
+            Click to reveal
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+
+  if (stableUi) {
+    return (
+      <div className="flex flex-col items-center">
+        <div className="text-center mb-4">
+          <h3 className="text-lg font-semibold text-primary">{position.name}</h3>
+          <p className="text-sm text-muted-foreground font-serif">
+            {position.description}
+          </p>
+        </div>
+        {cardFlip}
+        {interpretationBody && (
+          <div className="mt-4 text-center max-w-xs">{interpretationBody}</div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <motion.div
@@ -617,23 +698,7 @@ function SpreadCard({
             exit={{ opacity: 0, height: 0 }}
             className="mt-4 text-center max-w-xs"
           >
-            {/* Polarity badge */}
-            <div className="flex justify-center mb-2">
-              <span 
-                className={`px-3 py-1 text-xs font-semibold rounded-full ${
-                  isReversed 
-                    ? "bg-purple-900/30 text-purple-300 border border-purple-700/50" 
-                    : "bg-primary/20 text-primary border border-primary/30"
-                }`}
-              >
-                {isReversed ? "Shadow Aspect" : "Light Aspect"}
-              </span>
-            </div>
-            <p className="text-sm font-serif text-foreground/80">
-              <span style={{ color: suitData.color }}>{card.adinkraSymbol}</span>
-              {" — "}
-              {card.polarityKeywords.join(", ")}
-            </p>
+            {interpretationBody}
           </motion.div>
         )}
       </AnimatePresence>

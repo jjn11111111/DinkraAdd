@@ -56,6 +56,9 @@ export function useMouseParallax(options: MouseParallaxOptions = {}) {
   const rafId = useRef<number | null>(null);
 
   useEffect(() => {
+    if (strength <= 0) {
+      return;
+    }
     const handleMouseMove = (e: MouseEvent) => {
       const centerX = window.innerWidth / 2;
       const centerY = window.innerHeight / 2;
