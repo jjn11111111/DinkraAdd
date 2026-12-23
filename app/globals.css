@@ -435,6 +435,9 @@ html[data-stable-ui="1"] .backdrop-blur-sm {
 
 html[data-stable-ui="1"] nav.fixed {
   background-color: hsl(var(--background) / 0.95);
+  transform: none !important;
+  opacity: 1 !important;
+  will-change: auto;
 }
 
 /* Less full-page shimmer jank in stable mode */
