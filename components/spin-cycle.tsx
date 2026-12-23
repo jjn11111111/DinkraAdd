@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { preferStableUi } from "@/lib/stable-ui";
+import { presenceMode } from "@/components/view-frame";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -228,6 +230,19 @@ function SpinCycleCaseStudy() {
 }
 
 export function SpinCycle({ accessState }: SpinCycleProps) {
+  const stableUi = preferStableUi();
+  const stepPanel = stableUi
+    ? {
+        initial: false as const,
+        animate: { opacity: 1, x: 0 } as const,
+        transition: { duration: 0 } as const,
+      }
+    : {
+        initial: { opacity: 0, x: 12 } as const,
+        animate: { opacity: 1, x: 0 } as const,
+        exit: { opacity: 0, x: -12 } as const,
+        transition: { duration: 0.25 } as const,
+      };
   const [step, setStep] = useState(0);
   const [fields, setFields] = useState<SpinCycleFields>(emptyFields);
   const [copied, setCopied] = useState(false);
@@ -460,15 +475,9 @@ export function SpinCycle({ accessState }: SpinCycleProps) {
       </nav>
 
       <div className="rounded-xl mystical-border bg-card/50 backdrop-blur-sm p-6 md:p-8">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode={presenceMode()}>
           {step === 0 && (
-            <motion.div
-              key="situation"
-              initial={{ opacity: 0, x: 12 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -12 }}
-              className="space-y-6"
-            >
+            <motion.div key="situation" {...stepPanel} className="space-y-6">
               <div>
                 <Label htmlFor="cycle-title" className="font-serif">
                   Name this cycle
@@ -499,9 +508,7 @@ export function SpinCycle({ accessState }: SpinCycleProps) {
           {step === 1 && (
             <motion.div
               key="polarity"
-              initial={{ opacity: 0, x: 12 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -12 }}
+              {...stepPanel}
               className="space-y-6"
             >
               <p className="text-sm text-muted-foreground font-serif">
@@ -618,13 +625,7 @@ export function SpinCycle({ accessState }: SpinCycleProps) {
           )}
 
           {step === 2 && (
-            <motion.div
-              key="transits"
-              initial={{ opacity: 0, x: 12 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -12 }}
-              className="space-y-6"
-            >
+            <motion.div key="transits" {...stepPanel} className="space-y-6">
               <p className="text-sm text-muted-foreground font-serif">
                 What is moving in the sky or in your life timeline right now? Rough dates, houses you
                 watch, or outer-planet passes—all of it helps compare “weather” to “terrain.”
@@ -727,13 +728,7 @@ export function SpinCycle({ accessState }: SpinCycleProps) {
           )}
 
           {step === 3 && (
-            <motion.div
-              key="synthesis"
-              initial={{ opacity: 0, x: 12 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -12 }}
-              className="space-y-6"
-            >
+            <motion.div key="synthesis" {...stepPanel} className="space-y-6">
               <div className="flex items-start gap-3 p-4 rounded-lg bg-primary/5 border border-primary/20">
                 <CircleDot className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>

@@ -111,7 +111,7 @@ function NavigationStable({ currentView, onNavigate }: NavigationProps) {
           </Button>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 min-h-9 justify-end shrink-0">
           {profile?.accountType !== "member" && (
             <Link href="/pricing" className="hidden md:block">
               <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-primary">
@@ -119,7 +119,12 @@ function NavigationStable({ currentView, onNavigate }: NavigationProps) {
               </Button>
             </Link>
           )}
-          {!isLoading && (
+          {isLoading ? (
+            <div
+              className="hidden md:block h-9 w-[5.5rem] rounded-md bg-muted/40"
+              aria-hidden
+            />
+          ) : (
             <>
               {isAuthenticated ? (
                 <div className="flex items-center gap-2">
@@ -303,7 +308,7 @@ function NavigationMotion({ currentView, onNavigate }: NavigationProps) {
           </Button>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 min-h-9 justify-end shrink-0">
           {profile?.accountType !== "member" && (
             <Link href="/pricing" className="hidden md:block">
               <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-primary">
@@ -311,7 +316,12 @@ function NavigationMotion({ currentView, onNavigate }: NavigationProps) {
               </Button>
             </Link>
           )}
-          {!isLoading && (
+          {isLoading ? (
+            <div
+              className="hidden md:block h-9 w-[5.5rem] rounded-md bg-muted/40"
+              aria-hidden
+            />
+          ) : (
             <>
               {isAuthenticated ? (
                 <div className="flex items-center gap-2">

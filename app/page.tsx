@@ -1,7 +1,7 @@
 "use client";
 
 // ADINKRAROTA - Tarot + Adinkra Portal
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Navigation } from "@/components/navigation";
@@ -50,24 +50,34 @@ function viewFromPathname(pathname: string): View {
   return PATH_TO_VIEW[normalized] || "home";
 }
 
+function appViewPanel(
+  stableUi: boolean,
+  id: View,
+  show: boolean,
+  children: ReactNode,
+) {
+  if (!show) return null;
+  if (stableUi) {
+    return <div data-app-view={id}>{children}</div>;
+  }
+  return (
+    <motion.div key={id} initial={false}>
+      {children}
+    </motion.div>
+  );
+}
+
 export default function AdinkrarotaApp() {
   const router = useRouter();
   const pathname = usePathname();
   const { profile, isAuthenticated, isLoading } = useAuth();
-  const [currentView, setCurrentView] = useState<View>(() =>
-    viewFromPathname(pathname),
-  );
+  const currentView = viewFromPathname(pathname);
   const contentRef = useRef<HTMLDivElement>(null);
   
   // Custom spread state
   const [customSpreads, setCustomSpreads] = useState<CustomSpread[]>([]);
   const [activeSpread, setActiveSpread] = useState<CustomSpread | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
-
-  // Sync view with URL on mount and when pathname changes (including back/forward)
-  useEffect(() => {
-    setCurrentView(viewFromPathname(pathname));
-  }, [pathname]);
 
   // Load spreads from localStorage on mount (client-side only)
   useEffect(() => {
@@ -129,25 +139,31 @@ export default function AdinkrarotaApp() {
   };
 
   const handleNavigate = (view: View) => {
-    setCurrentView(view);
     setActiveSpread(null); // Reset active spread when navigating
-    
-    // Update URL to match view (without page reload)
+
     const path = view === "home" ? "/" : `/${view}`;
-    if (typeof window !== "undefined" && window.location.pathname !== path) {
-      router.push(path, { scroll: false });
-    }
-    
-    // Scroll to top when navigating (client-side only)
     if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      const normalized =
+        window.location.pathname.length > 1 &&
+        window.location.pathname.endsWith("/")
+          ? window.location.pathname.slice(0, -1)
+          : window.location.pathname;
+      if (normalized !== path) {
+        router.push(path, { scroll: false });
+      }
+      window.scrollTo({
+        top: 0,
+        behavior: preferStableUi() ? "auto" : "smooth",
+      });
+    } else {
+      router.push(path, { scroll: false });
     }
   };
 
   const stableUi = preferStableUi();
 
   return (
-    <div className="min-h-screen cosmic-bg">
+    <div className={`min-h-screen ${stableUi ? "cosmic-bg-static" : "cosmic-bg"}`}>
       {!stableUi && (
         <>
           <ParallaxStarfield />
@@ -160,162 +176,160 @@ export default function AdinkrarotaApp() {
 
       {/* Main content */}
       <main ref={contentRef} className="relative z-10 pt-16">
-        <AnimatePresence initial={false}>
-          {currentView === "home" && (
-            <motion.div key="home" initial={false}>
-              <HeroSection
-                onExplore={() => handleNavigate("gallery")}
-                onReading={() => handleNavigate("reading")}
-                onSpinCycle={() => handleNavigate("spin-cycle")}
-              />
+        {(() => {
+          const spinAccessState = isLoading
+            ? "loading"
+            : isAuthenticated && profile?.accountType === "member"
+              ? "member"
+              : "public";
 
-              {/* Feature highlights with parallax reveal */}
-              <section className="py-20 px-6 relative">
-                <div className="max-w-6xl mx-auto">
-                  <RevealOnScroll>
-                    <h2 className="text-3xl font-bold text-center text-gold-gradient mb-12">
-                      What you get
-                    </h2>
-                  </RevealOnScroll>
-                  <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    {HOME_FEATURES.map((feature, i) => (
-                      <RevealOnScroll key={feature.title} delay={i * 0.1}>
-                        <ParallaxSection speed={0.1 + i * 0.05}>
-                          <FeatureCard
-                            title={feature.title}
-                            description={feature.description}
-                            symbol={feature.symbol}
-                          />
-                        </ParallaxSection>
-                      </RevealOnScroll>
-                    ))}
+          const panels = (
+            <>
+              {appViewPanel(
+                stableUi,
+                "home",
+                currentView === "home",
+                <>
+                <HeroSection
+                  onExplore={() => handleNavigate("gallery")}
+                  onReading={() => handleNavigate("reading")}
+                  onSpinCycle={() => handleNavigate("spin-cycle")}
+                />
+
+                <section className="py-20 px-6 relative">
+                  <div className="max-w-6xl mx-auto">
+                    <RevealOnScroll>
+                      <h2 className="text-3xl font-bold text-center text-gold-gradient mb-12">
+                        What you get
+                      </h2>
+                    </RevealOnScroll>
+                    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                      {HOME_FEATURES.map((feature, i) => (
+                        <RevealOnScroll key={feature.title} delay={i * 0.1}>
+                          <ParallaxSection speed={0.1 + i * 0.05}>
+                            <FeatureCard
+                              title={feature.title}
+                              description={feature.description}
+                              symbol={feature.symbol}
+                            />
+                          </ParallaxSection>
+                        </RevealOnScroll>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </section>
+                </section>
 
-              {/* About section with parallax */}
-              <section className="py-20 px-6 bg-secondary/30 relative overflow-hidden">
-                {!stableUi && (
-                  <>
-                    <motion.div
-                      className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl"
-                      style={{ y: -50 }}
-                      animate={{ y: [-50, -30, -50], x: [0, 20, 0] }}
-                      transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-                    />
-                    <motion.div
-                      className="absolute bottom-0 left-0 w-80 h-80 bg-accent/5 rounded-full blur-3xl"
-                      animate={{ y: [0, -30, 0], x: [0, -20, 0] }}
-                      transition={{ duration: 15, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-                    />
-                  </>
-                )}
+                <section className="py-20 px-6 bg-secondary/30 relative overflow-hidden">
+                  {!stableUi && (
+                    <>
+                      <motion.div
+                        className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl"
+                        style={{ y: -50 }}
+                        animate={{ y: [-50, -30, -50], x: [0, 20, 0] }}
+                        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+                      />
+                      <motion.div
+                        className="absolute bottom-0 left-0 w-80 h-80 bg-accent/5 rounded-full blur-3xl"
+                        animate={{ y: [0, -30, 0], x: [0, -20, 0] }}
+                        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+                      />
+                    </>
+                  )}
 
-                <div className="max-w-4xl mx-auto text-center relative z-10">
-                  <RevealOnScroll>
-                    <h2 className="text-3xl font-bold text-gold-gradient mb-6">
-                      {HOME_WHY_TITLE}
-                    </h2>
-                  </RevealOnScroll>
-                  <RevealOnScroll delay={0.1}>
-                    <ParallaxSection speed={0.08}>
-                      <p className="text-muted-foreground font-serif leading-relaxed mb-6">
-                        {HOME_WHY_BODY}
-                      </p>
-                    </ParallaxSection>
-                  </RevealOnScroll>
-                  <RevealOnScroll delay={0.2}>
-                    <ParallaxSection speed={0.12}>
-                      <div className="p-6 rounded-xl bg-card/50 border border-primary/30 mb-6 backdrop-blur-sm">
-                        <p className="text-foreground font-serif leading-relaxed italic">
-                          {HOME_WHY_QUOTE}
+                  <div className="max-w-4xl mx-auto text-center relative z-10">
+                    <RevealOnScroll>
+                      <h2 className="text-3xl font-bold text-gold-gradient mb-6">
+                        {HOME_WHY_TITLE}
+                      </h2>
+                    </RevealOnScroll>
+                    <RevealOnScroll delay={0.1}>
+                      <ParallaxSection speed={0.08}>
+                        <p className="text-muted-foreground font-serif leading-relaxed mb-6">
+                          {HOME_WHY_BODY}
                         </p>
-                      </div>
-                    </ParallaxSection>
-                  </RevealOnScroll>
-                  <RevealOnScroll delay={0.3}>
-                    <p className="text-muted-foreground font-serif text-sm leading-relaxed">
-                      {HOME_GUIDEBOOK_CTA}{" "}
-                      <button
-                        type="button"
-                        onClick={() => handleNavigate("guidebook")}
-                        className="text-primary hover:underline font-medium"
-                      >
-                        Open Guidebook →
-                      </button>
+                      </ParallaxSection>
+                    </RevealOnScroll>
+                    <RevealOnScroll delay={0.2}>
+                      <ParallaxSection speed={0.12}>
+                        <div className="p-6 rounded-xl bg-card/50 border border-primary/30 mb-6 backdrop-blur-sm">
+                          <p className="text-foreground font-serif leading-relaxed italic">
+                            {HOME_WHY_QUOTE}
+                          </p>
+                        </div>
+                      </ParallaxSection>
+                    </RevealOnScroll>
+                    <RevealOnScroll delay={0.3}>
+                      <p className="text-muted-foreground font-serif text-sm leading-relaxed">
+                        {HOME_GUIDEBOOK_CTA}{" "}
+                        <button
+                          type="button"
+                          onClick={() => handleNavigate("guidebook")}
+                          className="text-primary hover:underline font-medium"
+                        >
+                          Open Guidebook →
+                        </button>
+                      </p>
+                    </RevealOnScroll>
+                  </div>
+                </section>
+                </>,
+              )}
+
+              {appViewPanel(stableUi, "gallery", currentView === "gallery",
+                <div className="pt-8">
+                  <div className="text-center mb-8 px-6">
+                    <h1 className="text-4xl font-bold text-gold-gradient mb-4">
+                      The Deck
+                    </h1>
+                    <p className="text-muted-foreground font-serif max-w-2xl mx-auto">
+                      {COIN_PAIRING_LINE}
                     </p>
-                  </RevealOnScroll>
+                  </div>
+                  <CardGallery onAnchorReading={handleAnchorReading} />
                 </div>
-              </section>
-            </motion.div>
-          )}
+              )}
 
-          {currentView === "gallery" && (
-            <motion.div key="gallery" initial={false}>
-              <div className="pt-8">
-                <div className="text-center mb-8 px-6">
-                  <h1 className="text-4xl font-bold text-gold-gradient mb-4">
-                    The Deck
-                  </h1>
-                  <p className="text-muted-foreground font-serif max-w-2xl mx-auto">
-                    {COIN_PAIRING_LINE}
-                  </p>
+              {appViewPanel(stableUi, "reading", currentView === "reading",
+                <div className="pt-8">
+                  <CardReading />
                 </div>
-                <CardGallery onAnchorReading={handleAnchorReading} />
-              </div>
-            </motion.div>
-          )}
+              )}
 
-          {currentView === "reading" && (
-            <motion.div key="reading" initial={false}>
-              <div className="pt-8">
-                <CardReading />
-              </div>
-            </motion.div>
-          )}
+              {appViewPanel(stableUi, "guidebook", currentView === "guidebook",
+                <div className="pt-8">
+                  <Guidebook />
+                </div>
+              )}
 
-          {currentView === "guidebook" && (
-            <motion.div key="guidebook" initial={false}>
-              <div className="pt-8">
-                <Guidebook />
-              </div>
-            </motion.div>
-          )}
+              {appViewPanel(stableUi, "spin-cycle", currentView === "spin-cycle",
+                <SpinCycle accessState={spinAccessState} />,
+              )}
 
-          {currentView === "spin-cycle" && (
-            <motion.div key="spin-cycle" initial={false}>
-              <SpinCycle
-                accessState={
-                  isLoading
-                    ? "loading"
-                    : isAuthenticated && profile?.accountType === "member"
-                      ? "member"
-                      : "public"
-                }
-              />
-            </motion.div>
-          )}
+              {appViewPanel(stableUi, "spread-builder", currentView === "spread-builder",
+                <div className="pt-8 px-6">
+                  {activeSpread ? (
+                    <CardReading
+                      customSpread={activeSpread}
+                      onBackToBuilder={handleBackToBuilder}
+                    />
+                  ) : (
+                    <SpreadBuilder
+                      existingSpreads={customSpreads}
+                      onSave={handleSaveSpread}
+                      onDeleteSpread={handleDeleteSpread}
+                      onUseSpread={handleUseSpread}
+                    />
+                  )}
+                </div>
+              )}
+            </>
+          );
 
-          {currentView === "spread-builder" && (
-            <motion.div key="spread-builder" initial={false}>
-              <div className="pt-8 px-6">
-                {activeSpread ? (
-                  <CardReading
-                    customSpread={activeSpread}
-                    onBackToBuilder={handleBackToBuilder}
-                  />
-                ) : (
-                  <SpreadBuilder
-                    existingSpreads={customSpreads}
-                    onSave={handleSaveSpread}
-                    onDeleteSpread={handleDeleteSpread}
-                    onUseSpread={handleUseSpread}
-                  />
-                )}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+          if (stableUi) {
+            return panels;
+          }
+          return <AnimatePresence initial={false}>{panels}</AnimatePresence>;
+        })()}
       </main>
 
       {/* Footer */}

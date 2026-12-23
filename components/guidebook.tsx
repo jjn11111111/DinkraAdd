@@ -9,6 +9,8 @@ import { getGuidebookEntry } from "@/lib/guidebook-data";
 import Image from "next/image";
 import { useMouseParallax } from "@/hooks/use-parallax";
 import { GUIDEBOOK_INDEX_BLURB } from "@/lib/site-brand";
+import { preferStableUi } from "@/lib/stable-ui";
+import { presenceMode, stablePanelMotion } from "@/components/view-frame";
 
 type GuidebookView = "index" | "introduction" | "symbols" | "card-detail";
 
@@ -22,7 +24,11 @@ export function Guidebook({ initialCardId }: GuidebookProps) {
     initialCardId ? cards.find(c => c.id === initialCardId) || null : null
   );
   const [selectedSuit, setSelectedSuit] = useState<string | null>(null);
-  const mousePosition = useMouseParallax({ strength: 15, easing: 0.05 });
+  const stableUi = preferStableUi();
+  const panelMotion = stablePanelMotion();
+  const mousePosition = useMouseParallax(
+    stableUi ? { strength: 0 } : { strength: 15, easing: 0.05 },
+  );
 
   const majorArcana = cards.filter(c => c.suit === "major");
   const wands = cards.filter(c => c.suit === "wands");
@@ -56,39 +62,36 @@ export function Guidebook({ initialCardId }: GuidebookProps) {
 
   return (
     <div className="min-h-screen px-4 py-8 max-w-6xl mx-auto relative overflow-hidden">
-      {/* Floating parallax background orbs */}
-      <motion.div
-        className="fixed top-20 left-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none"
-        style={{
-          transform: `translate(${mousePosition.x * 0.4}px, ${mousePosition.y * 0.4}px)`,
-        }}
-        animate={{
-          scale: [1, 1.2, 1],
-          opacity: [0.3, 0.5, 0.3],
-        }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="fixed bottom-40 right-10 w-80 h-80 bg-accent/5 rounded-full blur-3xl pointer-events-none"
-        style={{
-          transform: `translate(${mousePosition.x * -0.3}px, ${mousePosition.y * -0.3}px)`,
-        }}
-        animate={{
-          scale: [1.1, 1, 1.1],
-          opacity: [0.2, 0.4, 0.2],
-        }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-      />
-
-      <AnimatePresence mode="wait">
-        {view === "index" && (
+      {!stableUi && (
+        <>
           <motion.div
-            key="index"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-          >
+            className="fixed top-20 left-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none"
+            style={{
+              transform: `translate(${mousePosition.x * 0.4}px, ${mousePosition.y * 0.4}px)`,
+            }}
+            animate={{
+              scale: [1, 1.2, 1],
+              opacity: [0.3, 0.5, 0.3],
+            }}
+            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.div
+            className="fixed bottom-40 right-10 w-80 h-80 bg-accent/5 rounded-full blur-3xl pointer-events-none"
+            style={{
+              transform: `translate(${mousePosition.x * -0.3}px, ${mousePosition.y * -0.3}px)`,
+            }}
+            animate={{
+              scale: [1.1, 1, 1.1],
+              opacity: [0.2, 0.4, 0.2],
+            }}
+            transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          />
+        </>
+      )}
+
+      <AnimatePresence mode={presenceMode()}>
+        {view === "index" && (
+          <motion.div key="index" {...panelMotion}>
             {/* Header with subtle parallax */}
             <motion.div 
               className="text-center mb-12"
@@ -222,10 +225,7 @@ export function Guidebook({ initialCardId }: GuidebookProps) {
         {view === "introduction" && (
           <motion.div
             key="introduction"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
+            {...panelMotion}
           >
             <Button
               variant="ghost"
@@ -305,10 +305,7 @@ export function Guidebook({ initialCardId }: GuidebookProps) {
         {view === "symbols" && (
           <motion.div
             key="symbols"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
+            {...panelMotion}
           >
             <Button
               variant="ghost"
@@ -454,10 +451,7 @@ export function Guidebook({ initialCardId }: GuidebookProps) {
         {view === "card-detail" && selectedCard && (
           <motion.div
             key="card-detail"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
+            {...panelMotion}
           >
             <Button
               variant="ghost"

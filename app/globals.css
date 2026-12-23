@@ -165,6 +165,35 @@
   }
 }
 
+.cosmic-bg-static {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(
+      ellipse 85% 55% at 20% 28%,
+      var(--jewel-ruby-mist) 0%,
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 75% 50% at 82% 72%,
+      var(--jewel-sapphire-mist) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 95% 45% at 52% 98%,
+      var(--jewel-emerald-mist) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse 65% 48% at 78% 12%,
+      var(--jewel-amethyst-mist) 0%,
+      transparent 48%
+    ),
+    radial-gradient(ellipse 120% 80% at 50% -20%, #12101c 0%, transparent 55%);
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
 .cosmic-bg {
   background-color: var(--background);
   background-image:
