@@ -2,7 +2,9 @@
 
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, Filter, Grid3X3, LayoutList } from "lucide-react";
+import { Search, Filter, Grid3X3, LayoutList, Crown } from "lucide-react";
+import Link from "next/link";
+import { MEMBER_UPSELL } from "@/lib/site-brand";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,6 +18,7 @@ import { ImmersiveCardViewer } from "./immersive-card-viewer";
 import { allCards, type CardType, type CardSuit, suitInfo } from "@/lib/card-data";
 import type { ReadingHandoffIntent } from "@/lib/reading-handoff";
 import { useMouseParallax } from "@/hooks/use-parallax";
+import { preferStableUi } from "@/lib/stable-ui";
 
 const suits: CardSuit[] = ["major", "wands", "cups", "swords", "pentacles"];
 
@@ -28,7 +31,10 @@ export function CardGallery({ onAnchorReading }: CardGalleryProps) {
   const [selectedSuits, setSelectedSuits] = useState<CardSuit[]>(suits);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [selectedCard, setSelectedCard] = useState<CardType | null>(null);
-  const mousePosition = useMouseParallax({ strength: 15, easing: 0.05 });
+  const stableUi = preferStableUi();
+  const mousePosition = useMouseParallax(
+    stableUi ? { strength: 0, easing: 1 } : { strength: 15, easing: 0.05 },
+  );
 
   const filteredCards = useMemo(() => {
     return allCards.filter((card) => {
@@ -137,10 +143,23 @@ export function CardGallery({ onAnchorReading }: CardGalleryProps) {
           </div>
 
           {/* Results count */}
-          <p className="text-sm text-muted-foreground font-serif">
+          <p className="text-sm text-muted-foreground font-serif whitespace-nowrap">
             {filteredCards.length} of {allCards.length} cards
           </p>
+
+          <Button asChild className="font-serif whitespace-nowrap shrink-0">
+            <Link href="/pricing">
+              <Crown className="w-4 h-4 mr-2" />
+              Member · $2.22/mo
+            </Link>
+          </Button>
         </div>
+        <p className="max-w-7xl mx-auto px-6 -mt-2 mb-2 text-xs text-muted-foreground font-serif text-center md:text-left">
+          {MEMBER_UPSELL} ·{" "}
+          <Link href="/auth/register" className="text-primary hover:underline">
+            Free guest account
+          </Link>
+        </p>
       </div>
 
       {/* Cards Display */}
@@ -152,31 +171,11 @@ export function CardGallery({ onAnchorReading }: CardGalleryProps) {
               if (cards.length === 0) return null;
 
               return (
-                <motion.section 
-                  key={suit}
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-100px" }}
-                  transition={{ duration: 0.6, ease: "easeOut" }}
-                >
-                  <motion.div 
-                    className="flex items-center gap-4 mb-8"
-                    style={{
-                      transform: `translateX(${mousePosition.x * 0.03}px)`,
-                    }}
-                  >
-                    <motion.div
-                      className="w-4 h-4 rounded-full"
+                <section key={suit}>
+                  <div className="flex items-center gap-4 mb-8">
+                    <div
+                      className="w-4 h-4 rounded-full shrink-0"
                       style={{ backgroundColor: suitInfo[suit].color }}
-                      whileHover={{ scale: 1.5 }}
-                      animate={{
-                        boxShadow: [
-                          `0 0 10px ${suitInfo[suit].color}40`,
-                          `0 0 20px ${suitInfo[suit].color}60`,
-                          `0 0 10px ${suitInfo[suit].color}40`,
-                        ],
-                      }}
-                      transition={{ duration: 2, repeat: Infinity }}
                     />
                     <h2 className="text-2xl font-semibold text-gold-gradient">
                       {suitInfo[suit].name}
@@ -184,44 +183,20 @@ export function CardGallery({ onAnchorReading }: CardGalleryProps) {
                     <span className="text-sm text-muted-foreground font-serif">
                       {suitInfo[suit].element} • {cards.length} cards
                     </span>
-                  </motion.div>
-                  <motion.p 
-                    className="text-muted-foreground font-serif mb-6 max-w-2xl"
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.2, duration: 0.5 }}
-                  >
+                  </div>
+                  <p className="text-muted-foreground font-serif mb-6 max-w-2xl">
                     {suitInfo[suit].description}
-                  </motion.p>
-                  <motion.div
-                    className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4"
-                    initial="hidden"
-                    animate="visible"
-                    variants={{
-                      visible: {
-                        transition: {
-                          staggerChildren: 0.03,
-                        },
-                      },
-                    }}
-                  >
+                  </p>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
                     {cards.map((card) => (
-                      <motion.div
+                      <CardThumbnail
                         key={card.id}
-                        variants={{
-                          hidden: { opacity: 0, y: 20 },
-                          visible: { opacity: 1, y: 0 },
-                        }}
-                      >
-                        <CardThumbnail
-                          card={card}
-                          onClick={() => setSelectedCard(card)}
-                        />
-                      </motion.div>
+                        card={card}
+                        onClick={() => setSelectedCard(card)}
+                      />
                     ))}
-                  </motion.div>
-                </motion.section>
+                  </div>
+                </section>
               );
             })}
           </div>

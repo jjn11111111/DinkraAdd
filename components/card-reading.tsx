@@ -6,6 +6,8 @@ import { Shuffle, Eye, RotateCcw, Sparkles, HelpCircle, ArrowLeft, MessageCircle
 import { Button } from "@/components/ui/button";
 import { CardThumbnail } from "./card-thumbnail";
 import { ImmersiveCardViewer } from "./immersive-card-viewer";
+import { isHolographicaEnabled } from "@/lib/holographica";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { AIReadingChat } from "./ai-reading-chat";
 import { CardPicker } from "./card-picker";
 import { ReadingGate } from "./reading-gate";
@@ -537,12 +539,25 @@ function SpreadCard({
 }: SpreadCardProps) {
   const suitData = suitInfo[card.suit];
   const isReversed = card.polarity === "reversed";
+  const holoSpread =
+    isHolographicaEnabled() && !usePrefersReducedMotion() && isRevealed;
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 30, rotateY: 180 }}
-      animate={{ opacity: 1, y: 0, rotateY: isRevealed ? 0 : 180 }}
-      transition={{ delay, duration: 0.6, type: "spring" }}
+      animate={{
+        opacity: 1,
+        y: holoSpread ? [0, -5, 0] : 0,
+        rotateY: isRevealed ? 0 : 180,
+      }}
+      transition={{
+        delay,
+        rotateY: { duration: 0.6, type: "spring" },
+        y: holoSpread
+          ? { duration: 4.5, repeat: Infinity, ease: "easeInOut" }
+          : { duration: 0.6, type: "spring" },
+        opacity: { duration: 0.6, type: "spring" },
+      }}
       className="flex flex-col items-center"
     >
       {/* Position label */}

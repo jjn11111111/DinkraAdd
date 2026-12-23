@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { preferStableUi } from "@/lib/stable-ui";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import type { CardType } from "@/lib/card-data";
@@ -15,6 +16,7 @@ interface CardThumbnailProps {
 
 export function CardThumbnail({ card, onClick, interactive = true }: CardThumbnailProps) {
   const suitData = suitInfo[card.suit];
+  const stableUi = preferStableUi();
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
@@ -32,13 +34,16 @@ export function CardThumbnail({ card, onClick, interactive = true }: CardThumbna
     onMouseMove: handleMouseMove,
     onMouseLeave: handleMouseLeave,
     className: "relative w-full aspect-[2/3] rounded-lg overflow-hidden card-glow group perspective-1000",
-    whileHover: interactive ? { scale: 1.05, y: -8 } : undefined,
-    whileTap: interactive ? { scale: 0.98 } : undefined,
+    whileHover:
+      interactive && !stableUi ? { scale: 1.03, y: -4 } : undefined,
+    whileTap: interactive && !stableUi ? { scale: 0.98 } : undefined,
     transition: { type: "spring" as const, stiffness: 300, damping: 20 },
-    style: {
-      transform: `perspective(1000px) rotateX(${mousePosition.y * -10}deg) rotateY(${mousePosition.x * 10}deg)`,
-      transformStyle: "preserve-3d" as const,
-    },
+    style: stableUi
+      ? undefined
+      : {
+          transform: `perspective(1000px) rotateX(${mousePosition.y * -10}deg) rotateY(${mousePosition.x * 10}deg)`,
+          transformStyle: "preserve-3d" as const,
+        },
   };
 
   const content = (

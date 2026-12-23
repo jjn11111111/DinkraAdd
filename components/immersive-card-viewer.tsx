@@ -11,6 +11,9 @@ import type { CardType, DrawnCard } from "@/lib/card-data";
 import { suitInfo, CARD_BACK_IMAGE } from "@/lib/card-data";
 import { VIEWER_EPISTEMIC_LABELS } from "@/lib/site-brand";
 import { NodalConvergencePanel } from "./nodal-convergence-panel";
+import { isHolographicaEnabled } from "@/lib/holographica";
+import { useHolographicaOrbit } from "@/hooks/use-holographica-orbit";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
 // Helper to check if card has polarity (is a DrawnCard)
 function hasPolarity(card: CardType | DrawnCard): card is DrawnCard {
@@ -33,6 +36,12 @@ export function ImmersiveCardViewer({
   const [zoom, setZoom] = useState(1);
   const [isFlipped, setIsFlipped] = useState(false);
   const [showDetails, setShowDetails] = useState(true); // Auto-show details by default
+  const holographica = isHolographicaEnabled();
+  const reducedMotion = usePrefersReducedMotion();
+  const holoFx = holographica && !reducedMotion;
+  const { orbitYaw, onPointerDown, onPointerMove, onPointerUp } = useHolographicaOrbit(
+    holoFx && !isFlipped
+  );
 
   // Mouse tracking for 3D rotation
   const mouseX = useMotionValue(0);
@@ -41,7 +50,13 @@ export function ImmersiveCardViewer({
   // Spring animation for smooth rotation
   const springConfig = { damping: 25, stiffness: 150 };
   const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [15, -15]), springConfig);
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-15, 15]), springConfig);
+  const tiltY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-15, 15]), springConfig);
+  const combinedYaw = useTransform([tiltY, orbitYaw], ([tilt, orbit]) => {
+    const t = typeof tilt === "number" ? tilt : 0;
+    const o = typeof orbit === "number" ? orbit : 0;
+    return t + o;
+  });
+  const rotateY = useSpring(combinedYaw, springConfig);
 
   // Handle mouse movement for 3D effect
   const handleMouseMove = useCallback(
@@ -209,6 +224,9 @@ export function ImmersiveCardViewer({
         <span>
           <kbd className="px-1.5 py-0.5 bg-muted rounded text-foreground">Esc</kbd> Close
         </span>
+        {holoFx && (
+          <span className="text-primary/80">Drag card to orbit</span>
+        )}
       </div>
 
       {/* Main card container */}
@@ -221,6 +239,14 @@ export function ImmersiveCardViewer({
           onMouseLeave={handleMouseLeave}
         >
           <motion.div
+            animate={holoFx ? { y: [0, -8, 0] } : { y: 0 }}
+            transition={
+              holoFx
+                ? { y: { duration: 5, repeat: Infinity, ease: "easeInOut" } }
+                : { duration: 0.2 }
+            }
+          >
+          <motion.div
             className="relative preserve-3d cursor-grab active:cursor-grabbing"
             style={{
               rotateX: isFlipped ? 0 : rotateX,
@@ -229,10 +255,16 @@ export function ImmersiveCardViewer({
               transformStyle: "preserve-3d",
             }}
             transition={{ type: "spring", damping: 20, stiffness: 100 }}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerUp}
           >
             {/* Card Front */}
             <motion.div
-              className="relative w-[300px] h-[480px] md:w-[350px] md:h-[560px] rounded-xl overflow-hidden backface-hidden"
+              className={`relative w-[300px] h-[480px] md:w-[350px] md:h-[560px] rounded-xl overflow-hidden backface-hidden ${
+                holoFx ? "holographica-foil" : ""
+              }`}
               style={{
                 backfaceVisibility: "hidden",
                 boxShadow: `
@@ -347,6 +379,7 @@ export function ImmersiveCardViewer({
               <div className="absolute inset-2 border border-primary/30 rounded-lg" />
               <div className="absolute inset-4 border border-primary/20 rounded-lg" />
             </motion.div>
+          </motion.div>
           </motion.div>
         </div>
 

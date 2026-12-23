@@ -68,11 +68,19 @@ export function useMouseParallax(options: MouseParallaxOptions = {}) {
     };
 
     const animate = () => {
+      const prevX = currentPosition.current.x;
+      const prevY = currentPosition.current.y;
       currentPosition.current = {
-        x: currentPosition.current.x + (targetPosition.current.x - currentPosition.current.x) * easing,
-        y: currentPosition.current.y + (targetPosition.current.y - currentPosition.current.y) * easing,
+        x: prevX + (targetPosition.current.x - prevX) * easing,
+        y: prevY + (targetPosition.current.y - prevY) * easing,
       };
-      setPosition({ ...currentPosition.current });
+      // Avoid 60fps React re-renders (major source of whole-app jank).
+      if (
+        Math.abs(currentPosition.current.x - prevX) > 0.35 ||
+        Math.abs(currentPosition.current.y - prevY) > 0.35
+      ) {
+        setPosition({ ...currentPosition.current });
+      }
       rafId.current = requestAnimationFrame(animate);
     };
 

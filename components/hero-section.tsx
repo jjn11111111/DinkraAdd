@@ -1,7 +1,8 @@
 "use client";
 
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
-import { ChevronDown, BookOpen, Sparkles, RefreshCw } from "lucide-react";
+import { ChevronDown, BookOpen, Sparkles, RefreshCw, Crown } from "lucide-react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { useMouseParallax } from "@/hooks/use-parallax";
 import { FloatingElement } from "@/components/parallax-layers";
@@ -11,6 +12,8 @@ import {
   FUSION_TAGLINE,
   HOME_INSTRUMENT_LINE,
 } from "@/lib/site-brand";
+import { isHolographicaEnabled } from "@/lib/holographica";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
 interface HeroSectionProps {
   onExplore: () => void;
@@ -21,6 +24,7 @@ interface HeroSectionProps {
 export function HeroSection({ onExplore, onReading, onSpinCycle }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const mousePosition = useMouseParallax({ strength: 25, easing: 0.04 });
+  const heroHolo = isHolographicaEnabled() && !usePrefersReducedMotion();
   
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -173,7 +177,7 @@ export function HeroSection({ onExplore, onReading, onSpinCycle }: HeroSectionPr
             
             {/* Portal wheels — centered on image midpoint (original img approach) */}
             <motion.div
-              className="absolute inset-0"
+              className={`absolute inset-0 ${heroHolo ? "holographica-hero-foil" : ""}`}
               animate={{ y: [-6, 6, -6] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               style={{
@@ -304,6 +308,17 @@ export function HeroSection({ onExplore, onReading, onSpinCycle }: HeroSectionPr
             >
               <BookOpen className="w-5 h-5" />
               Explore the Deck
+            </Button>
+            <Button
+              size="lg"
+              variant="secondary"
+              asChild
+              className="gap-2 text-base px-8"
+            >
+              <Link href="/pricing">
+                <Crown className="w-5 h-5" />
+                Member · $2.22/mo
+              </Link>
             </Button>
           </div>
           {onSpinCycle && (

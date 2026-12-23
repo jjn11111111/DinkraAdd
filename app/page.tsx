@@ -26,6 +26,7 @@ import {
   setReadingHandoff,
   type ReadingHandoffIntent,
 } from "@/lib/reading-handoff";
+import { preferStableUi } from "@/lib/stable-ui";
 
 type View = "home" | "gallery" | "reading" | "guidebook" | "spread-builder" | "spin-cycle";
 
@@ -41,11 +42,21 @@ const PATH_TO_VIEW: Record<string, View> = {
   "/spin-cycle": "spin-cycle",
 };
 
+function viewFromPathname(pathname: string): View {
+  const normalized =
+    pathname.length > 1 && pathname.endsWith("/")
+      ? pathname.slice(0, -1)
+      : pathname;
+  return PATH_TO_VIEW[normalized] || "home";
+}
+
 export default function AdinkrarotaApp() {
   const router = useRouter();
   const pathname = usePathname();
   const { profile, isAuthenticated, isLoading } = useAuth();
-  const [currentView, setCurrentView] = useState<View>("home");
+  const [currentView, setCurrentView] = useState<View>(() =>
+    viewFromPathname(pathname),
+  );
   const contentRef = useRef<HTMLDivElement>(null);
   
   // Custom spread state
@@ -55,12 +66,7 @@ export default function AdinkrarotaApp() {
 
   // Sync view with URL on mount and when pathname changes (including back/forward)
   useEffect(() => {
-    const normalized =
-      pathname.length > 1 && pathname.endsWith("/")
-        ? pathname.slice(0, -1)
-        : pathname;
-    const viewFromPath = PATH_TO_VIEW[normalized] || "home";
-    setCurrentView(viewFromPath);
+    setCurrentView(viewFromPathname(pathname));
   }, [pathname]);
 
   // Load spreads from localStorage on mount (client-side only)
@@ -138,28 +144,25 @@ export default function AdinkrarotaApp() {
     }
   };
 
+  const stableUi = preferStableUi();
+
   return (
     <div className="min-h-screen cosmic-bg">
-      {/* Parallax starfield background with depth layers */}
-      <ParallaxStarfield />
-      
-      {/* Floating cosmic orbs with mouse parallax */}
-      <CosmicOrbs />
+      {!stableUi && (
+        <>
+          <ParallaxStarfield />
+          <CosmicOrbs />
+        </>
+      )}
 
       {/* Navigation */}
       <Navigation currentView={currentView} onNavigate={handleNavigate} />
 
       {/* Main content */}
       <main ref={contentRef} className="relative z-10 pt-16">
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false}>
           {currentView === "home" && (
-            <motion.div
-              key="home"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-            >
+            <motion.div key="home" initial={false}>
               <HeroSection
                 onExplore={() => handleNavigate("gallery")}
                 onReading={() => handleNavigate("reading")}
@@ -245,13 +248,7 @@ export default function AdinkrarotaApp() {
           )}
 
           {currentView === "gallery" && (
-            <motion.div
-              key="gallery"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-            >
+            <motion.div key="gallery" initial={false}>
               <div className="pt-8">
                 <div className="text-center mb-8 px-6">
                   <h1 className="text-4xl font-bold text-gold-gradient mb-4">
@@ -267,13 +264,7 @@ export default function AdinkrarotaApp() {
           )}
 
           {currentView === "reading" && (
-            <motion.div
-              key="reading"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-            >
+            <motion.div key="reading" initial={false}>
               <div className="pt-8">
                 <CardReading />
               </div>
@@ -281,13 +272,7 @@ export default function AdinkrarotaApp() {
           )}
 
           {currentView === "guidebook" && (
-            <motion.div
-              key="guidebook"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-            >
+            <motion.div key="guidebook" initial={false}>
               <div className="pt-8">
                 <Guidebook />
               </div>
@@ -295,13 +280,7 @@ export default function AdinkrarotaApp() {
           )}
 
           {currentView === "spin-cycle" && (
-            <motion.div
-              key="spin-cycle"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-            >
+            <motion.div key="spin-cycle" initial={false}>
               <SpinCycle
                 accessState={
                   isLoading
@@ -315,13 +294,7 @@ export default function AdinkrarotaApp() {
           )}
 
           {currentView === "spread-builder" && (
-            <motion.div
-              key="spread-builder"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-            >
+            <motion.div key="spread-builder" initial={false}>
               <div className="pt-8 px-6">
                 {activeSpread ? (
                   <CardReading
