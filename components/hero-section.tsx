@@ -25,9 +25,12 @@ interface HeroSectionProps {
 
 function HeroSectionStable({ onExplore, onReading, onSpinCycle }: HeroSectionProps) {
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20">
-      <div className="absolute inset-0 opacity-10 pointer-events-none bg-[url(/images/guidebook/adinkra-symbols-grid.jpeg)] bg-cover bg-center" />
-      <div className="relative z-10 text-center max-w-4xl">
+    <section className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 overflow-x-hidden">
+      <div
+        className="hero-stable-grid absolute inset-0 pointer-events-none opacity-10 bg-[url(/images/guidebook/adinkra-symbols-grid.jpeg)] bg-cover bg-center"
+        aria-hidden
+      />
+      <div className="relative z-10 w-full text-center max-w-4xl">
         <HeroPortalSpinner className="mb-6" />
         <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-wider gold-shimmer mb-6">
           ADINKRAROTA
