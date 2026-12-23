@@ -8,8 +8,9 @@ import { AISettingsModal } from "./ai-settings-modal";
 import { useAuth } from "./auth-provider";
 import Link from "next/link";
 import { preferStableUi } from "@/lib/stable-ui";
+import type { DeckView } from "@/lib/deck-routes";
 
-type View = "home" | "gallery" | "reading" | "guidebook" | "spread-builder" | "spin-cycle";
+type View = DeckView;
 
 interface NavigationProps {
   currentView: View;
